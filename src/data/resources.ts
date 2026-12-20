@@ -1,3 +1,4 @@
+import { antidetectGrowthGuides202612 } from "./antidetect-growth-2026-12";
 import { aiTasksGuides27 } from "./ai-tasks-2026-10-27";
 import { aiApplicationsGuides28 } from "./ai-applications-2026-10-28";
 import { aiCycleGuides29 } from "./ai-cycle-2026-10-29";
@@ -292,7 +293,7 @@ export const technologies: TechnologyResource[] = technologyRows.map(item => ({
 
 export const useCases: UseCaseResource[] = (useCaseCatalog.useCases as Array<{ id: string; name: string; recommendedCategories: string[] }>).map(item => ({ ...item, slug: item.id }));
 
-export const guides: GuideResource[] = [...aiCycleGuides26, ...aiCycleGuides25, ...aiCycleGuides14, ...aiCycleGuides13, ...aiCycleGuides12, ...aiCycleGuides11, ...aiCycleGuides10, ...aiCycleGuides09, ...aiCycleGuides08, ...aiCycleGuides07, ...aiCycleGuides06, ...aiCycleGuides05, ...aiCycleGuides04, ...aiCycleGuides03, ...aiCycleGuides02, ...aiCycleGuides01, ...aiCycleGuides31, ...aiCycleGuides30, ...aiCycleGuides29, ...aiApplicationsGuides28, ...aiTasksGuides27, ...aiUsageGuides26, ...aiReadinessGuides26, ...aiChoicesGuides25, ...aiControlsGuides25, ...aiNavigationGuides25, ...aiChoicesGuides24, ...aiHandoffGuides, ...aiContextGuides, ...aiResearchGuides, ...aiToolsGuides, ...aiActionsGuides, ...aiChoicesGuides, ...aiSecurityGuides, ...aiDataGuides, ...aiSelectionGuides, ...aiSessionGuides, ...aiPlaywrightGuides, ...dailyGuides, ...environmentGuidesA, ...environmentGuidesB, ...editorialGuides, ...refreshedGuidesA, ...refreshedGuidesB];
+export const guides: GuideResource[] = [...antidetectGrowthGuides202612, ...editorialGuides, ...environmentGuidesA, ...environmentGuidesB, ...refreshedGuidesA, ...refreshedGuidesB, ...dailyGuides, ...aiCycleGuides26, ...aiCycleGuides25, ...aiCycleGuides14, ...aiCycleGuides13, ...aiCycleGuides12, ...aiCycleGuides11, ...aiCycleGuides10, ...aiCycleGuides09, ...aiCycleGuides08, ...aiCycleGuides07, ...aiCycleGuides06, ...aiCycleGuides05, ...aiCycleGuides04, ...aiCycleGuides03, ...aiCycleGuides02, ...aiCycleGuides01, ...aiCycleGuides31, ...aiCycleGuides30, ...aiCycleGuides29, ...aiApplicationsGuides28, ...aiTasksGuides27, ...aiUsageGuides26, ...aiReadinessGuides26, ...aiChoicesGuides25, ...aiControlsGuides25, ...aiNavigationGuides25, ...aiChoicesGuides24, ...aiHandoffGuides, ...aiContextGuides, ...aiResearchGuides, ...aiToolsGuides, ...aiActionsGuides, ...aiChoicesGuides, ...aiSecurityGuides, ...aiDataGuides, ...aiSelectionGuides, ...aiSessionGuides, ...aiPlaywrightGuides];
 
 const rawComparisons: ComparisonResource[] = [
 	{ title: "EasyBR vs AdsPower", slug: "easybr-vs-adspower", description: "比较本地优先与电商自动化工作流。", browsers: ["easybr", "adspower"] },
@@ -324,7 +325,17 @@ const rawComparisons: ComparisonResource[] = [
 	{ title: "MoreLogin vs BitBrowser", slug: "morelogin-vs-bitbrowser", description: "比较亚洲市场常见方案的环境与自动化能力。", browsers: ["morelogin", "bitbrowser"] },
 	{ title: "Octo Browser vs Undetectable", slug: "octo-browser-vs-undetectable", description: "比较多账号环境、代理配置与自动化工作流。", browsers: ["octo-browser", "undetectable"] },
 	{ title: "Kameleo vs Octo Browser", slug: "kameleo-vs-octo-browser", description: "比较指纹配置、平台和自动化工作流。", browsers: ["kameleo", "octo-browser"] },
-	{ title: "Undetectable vs GoLogin", slug: "undetectable-vs-gologin", description: "比较多账号浏览器的价格、环境和自动化能力。", browsers: ["undetectable", "gologin"] }
+	{ title: "Undetectable vs GoLogin", slug: "undetectable-vs-gologin", description: "比较多账号浏览器的价格、环境和自动化能力。", browsers: ["undetectable", "gologin"] },
+	{ title: "Dolphin Anty vs Octo Browser", slug: "dolphin-anty-vs-octo-browser", description: "比较营销团队多账号隔离、定价模型与代理工作流。", browsers: ["dolphin-anty", "octo-browser"] },
+	{ title: "Multilogin vs Octo Browser", slug: "multilogin-vs-octo-browser", description: "比较企业团队管理、浏览器内核与授权模式。", browsers: ["multilogin", "octo-browser"] },
+	{ title: "AdsPower vs Octo Browser", slug: "adspower-vs-octo-browser", description: "比较电商自动化、团队权限与桌面平台支持。", browsers: ["adspower", "octo-browser"] },
+	{ title: "Camoufox vs GoLogin", slug: "camoufox-vs-gologin", description: "比较开源 Firefox C++ 修改内核与商用云端管理方案。", browsers: ["camoufox", "gologin"] },
+	{ title: "Camoufox vs AdsPower", slug: "camoufox-vs-adspower", description: "比较开源自动化引擎与可视化电商多账号浏览器。", browsers: ["camoufox", "adspower"] },
+	{ title: "GoLogin vs HideMyAcc", slug: "gologin-vs-hidemyacc", description: "比较云端环境同步、平台覆盖与入门价格方案。", browsers: ["gologin", "hidemyacc"] },
+	{ title: "AdsPower vs DICloak", slug: "adspower-vs-dicloak", description: "比较团队多账号管理、自动化接口与运营工作流。", browsers: ["adspower", "dicloak"] },
+	{ title: "EasyBR vs Octo Browser", slug: "easybr-vs-octo-browser", description: "比较本地优先存储与团队多账号环境管理方案。", browsers: ["easybr", "octo-browser"] },
+	{ title: "EasyBR vs Incogniton", slug: "easybr-vs-incogniton", description: "比较免费额度、本地存储与轻量多账号办公方案。", browsers: ["easybr", "incogniton"] },
+	{ title: "EasyBR vs Kameleo", slug: "easybr-vs-kameleo", description: "比较桌面多账号工作流、代理支持与自动化接入。", browsers: ["easybr", "kameleo"] }
 ];
 
 // Derive prose and tables from the same reviewed resource fields.

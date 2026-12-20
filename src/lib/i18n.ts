@@ -62,13 +62,30 @@ export function pageMeta(locale: Locale, path: string) {
 		const a = browsers.find(browser => browser.slug === resource.browsers[0]) ?? browsers[0];
 		const b = browsers.find(browser => browser.slug === resource.browsers[1]) ?? browsers[1];
 		const comparison = comparisonCopy(locale, a, b);
-		const title = locale === "en" ? `${a.name} vs ${b.name}: Features & Pricing` : locale === "zh-cn" ? `${a.name} vs ${b.name}：功能、价格与适用场景对比` : `${a.name} vs ${b.name} — ${labels.compare}`;
+		const enPair = `${a.name} vs ${b.name} (2026): Specs & Pricing`;
+		const title = locale === "en"
+			? (enPair.length <= 54 ? enPair : `${a.name} vs ${b.name} (2026)`)
+			: locale === "zh-cn"
+				? `${a.name} vs ${b.name}：功能与价格对比`
+				: `${a.name} vs ${b.name} — ${labels.compare}`;
 		return { title, description: comparison.overview };
 	}
 	if (kind === "guides" && resource && "content" in resource) {
 		const guide = resource as GuideResource;
 		const copy = localizedGuideCopy(locale, guide.slug, { title: guide.title, description: guide.description });
 		return { title: copy.title, description: copy.description };
+	}
+	if (kind === "fingerprint") {
+		const title = locale === "en" ? `${name}: Fingerprint Guide` : locale === "zh-cn" ? `${name} 指纹原理与检测` : `${name} | ${section}`;
+		return { title, description: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}` };
+	}
+	if (kind === "browsers") {
+		const title = locale === "en" ? `${name}: Review, Pricing & Specs` : locale === "zh-cn" ? `${name} 评测、价格与免费额度` : `${name} | ${section}`;
+		return { title, description: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}` };
+	}
+	if (kind === "tools") {
+		const title = locale === "en" ? `${name}: Fingerprint & Proxy Tool` : locale === "zh-cn" ? `${name} 检测与自动化工具说明` : `${name} | ${section}`;
+		return { title, description: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}` };
 	}
 	return {
 		title: `${name} | ${section}`,
@@ -172,7 +189,20 @@ export function guideCategoryLabel(locale: Locale, category: string): string {
 		"技术指南": { en: "Technical guide", ja: "技術ガイド", ko: "기술 가이드", es: "Guía técnica", pt: "Guia técnico", ru: "Техническое руководство" },
 		"排查指南": { en: "Troubleshooting guide", ja: "トラブルシューティング", ko: "문제 해결 가이드", es: "Guía de diagnóstico", pt: "Guia de diagnóstico", ru: "Руководство по диагностике" },
 		"检测指南": { en: "Detection guide", ja: "検出ガイド", ko: "탐지 가이드", es: "Guía de detección", pt: "Guia de detecção", ru: "Руководство по проверке" },
-		"网络指南": { en: "Network guide", ja: "ネットワークガイド", ko: "네트워크 가이드", es: "Guía de red", pt: "Guia de rede", ru: "Руководство по сети" }
+		"网络指南": { en: "Network guide", ja: "ネットワークガイド", ko: "네트워크 가이드", es: "Guía de red", pt: "Guia de rede", ru: "Руководство по сети" },
+		"AI 浏览器指南": { en: "AI browser guide", ja: "AI ブラウザガイド", ko: "AI 브라우저 가이드", es: "Guía de navegadores IA", pt: "Guia de navegadores IA", ru: "Руководство по ИИ-браузерам" },
+		"AI 浏览器开发指南": { en: "AI browser dev guide", ja: "AI ブラウザ開発ガイド", ko: "AI 브라우저 개발 가이드", es: "Guía de desarrollo IA", pt: "Guia de desenvolvimento IA", ru: "Руководство по разработке ИИ-браузеров" },
+		"浏览器智能体开发": { en: "Browser agent dev", ja: "ブラウザエージェント開発", ko: "브라우저 에이전트 개발", es: "Desarrollo de agentes", pt: "Desenvolvimento de agentes", ru: "Разработка браузерных агентов" },
+		"浏览器智能体开发指南": { en: "Browser agent dev guide", ja: "エージェント開発ガイド", ko: "에이전트 개발 가이드", es: "Guía de agentes web", pt: "Guia de agentes web", ru: "Руководство по веб-агентам" },
+		"AI 浏览器开发": { en: "AI browser development", ja: "AI ブラウザ開発", ko: "AI 브라우저 개발", es: "Desarrollo de navegadores IA", pt: "Desenvolvimento IA", ru: "Разработка ИИ-браузеров" },
+		"AI 浏览器对比": { en: "AI browser comparison", ja: "AI ブラウザ比較", ko: "AI 브라우저 비교", es: "Comparativa IA", pt: "Comparativo IA", ru: "Сравнение ИИ-браузеров" },
+		"AI 浏览器使用指南": { en: "AI browser user guide", ja: "AI ブラウザ活用ガイド", ko: "AI 브라우저 사용 가이드", es: "Guía de uso IA", pt: "Guia de uso IA", ru: "Руководство пользователя ИИ" },
+		"AI 浏览器工作流": { en: "AI browser workflow", ja: "AI ブラウザワークフロー", ko: "AI 브라우저 워크플로", es: "Flujos con IA", pt: "Fluxos com IA", ru: "Рабочие процессы ИИ" },
+		"浏览器自动化": { en: "Browser automation", ja: "ブラウザ自動化", ko: "브라우저 자동화", es: "Automatización web", pt: "Automação web", ru: "Автоматизация браузера" },
+		"浏览器智能体指南": { en: "Browser agent guide", ja: "エージェントガイド", ko: "에이전트 가이드", es: "Guía de agentes", pt: "Guia de agentes", ru: "Руководство по агентам" },
+		"平台指南": { en: "Platform guide", ja: "プラットフォームガイド", ko: "플랫폼 가이드", es: "Guía de plataforma", pt: "Guia de plataforma", ru: "Руководство по платформе" },
+		"团队实践": { en: "Team workflow", ja: "チーム運用", ko: "팀 워크플로", es: "Trabajo en equipo", pt: "Fluxo em equipe", ru: "Командная работа" },
+		"自动化指南": { en: "Automation guide", ja: "自動化ガイド", ko: "자동화 가이드", es: "Guía de automatización", pt: "Guia de automação", ru: "Руководство по автоматизации" }
 	};
 	const entry = map[category];
 	if (!entry) return category;

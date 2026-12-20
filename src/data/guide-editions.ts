@@ -1,3 +1,4 @@
+import { antidetectGrowthTranslations202612 } from "./antidetect-growth-2026-12";
 import { aiTasksTranslations27 } from "./ai-tasks-2026-10-27";
 import { aiApplicationsTranslations28 } from "./ai-applications-2026-10-28";
 import { aiCycleTranslations29 } from "./ai-cycle-2026-10-29";
@@ -45,6 +46,7 @@ import { dailyGuideTranslations } from "./daily-guides-2026-10-20";
 
 /** Complete editions only; untranslated legacy URLs retain labelled English. */
 export const guideEditions = {
+  ...antidetectGrowthTranslations202612,
   ...aiCycleTranslations26,
   ...aiCycleTranslations25,
   ...aiCycleTranslations14,

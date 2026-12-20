@@ -89,7 +89,7 @@ try {
 		const match = line.match(/browsers: \["([a-z0-9-]+)", "([a-z0-9-]+)"\]/);
 		if (match) pairs.push([match[1], match[2]]);
 	}
-	check("comparison pair list is readable", pairs.length === 29, `found ${pairs.length} pairs`);
+	check("comparison pair list is readable", pairs.length === 39, `found ${pairs.length} pairs`);
 
 	// Every pair must reference products that exist, otherwise a section would
 	// interpolate `undefined` into the page.

@@ -6,6 +6,12 @@ import { localizedGuideCopy, localizedGuideSections } from "@/data/guide-transla
 import { guideCategoryLabel, localePath, type Locale } from "@/lib/i18n";
 import { SectionBody } from "@/components/section-body";
 import { Badge } from "@/components/ui/badge";
+import { BrowserFingerprintLab } from "@/components/lab/browser-fingerprint-lab";
+import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
+import { FontStackLab } from "@/components/lab/font-stack-lab";
+import { ProxyCidrLab } from "@/components/lab/proxy-cidr-lab";
+import { CookieConverterLab } from "@/components/lab/cookie-converter-lab";
+import { Ja4TlsLab } from "@/components/lab/ja4-tls-lab";
 
 export function guideFaq(guide: GuideResource, locale: Locale) {
 	return guideEditions[guide.slug]?.[locale === "zh-cn" ? "zh-cn" : "en"].faq ?? guide.faq ?? [];
@@ -17,14 +23,29 @@ export function GuideArticle({ guide, locale }: { guide: GuideResource; locale: 
 	const sections = localizedGuideSections(locale, guide.slug) ?? guide.sections ?? [{ heading: en ? "Overview" : "概述", body: guide.content }];
 	const questions = guideFaq(guide, locale);
 	const edition = guideEditions[guide.slug]?.[en ? "en" : "zh-cn"];
+	const labLocale: Locale = locale === "zh-cn" ? "zh-cn" : "en";
+	const embeddedLab = ["canvas-fingerprint-test", "webgl-fingerprint-test", "user-agent-client-hints-check", "browser-timezone-language-check", "browser-fingerprint-testing-checklist"].includes(guide.slug)
+		? <BrowserFingerprintLab locale={labLocale} />
+		: guide.slug === "webrtc-leak-check"
+			? <WebrtcLeakLab locale={labLocale} />
+			: guide.slug === "browser-font-fingerprint-os-leak-check"
+				? <FontStackLab locale={labLocale} />
+				: guide.slug === "proxy-format-converter-cidr-checker"
+					? <ProxyCidrLab locale={labLocale} />
+					: guide.slug === "cookie-json-netscape-converter-guide"
+						? <CookieConverterLab locale={labLocale} />
+						: guide.slug === "ja3-ja4-tls-fingerprint-checker-guide"
+							? <Ja4TlsLab locale={labLocale} />
+							: null;
 	return <article className="mx-auto max-w-3xl" lang={en ? "en" : "zh-CN"}>
 		<header className="mb-8">
 			<Badge variant="secondary">{edition?.category ?? guideCategoryLabel(locale, guide.category)}</Badge>
-			<h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{copy.title}</h1>
+			<h1 className="mt-4 break-words text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{copy.title}</h1>
 			<p className="mt-5 text-lg leading-8 text-muted-foreground">{copy.description}</p>
 			<p className="mt-4 text-xs leading-6 text-muted-foreground">BrowserHub {en ? "editorial team · Updated" : "编辑团队 · 更新于"} <time dateTime={guide.date}>{guide.date}</time> · <Link href={localePath(en ? "en" : "zh-cn", "about")} className="underline underline-offset-4">{en ? "Sources & editorial policy" : "来源与编辑政策"}</Link></p>
 		</header>
 		<div className="mb-8"><SectionBody body={edition?.content ?? guide.content} /></div>
+		{embeddedLab && <div className="mb-8">{embeddedLab}</div>}
 		{!["en", "zh-cn"].includes(locale) && <p className="mb-6 rounded-lg border p-4 text-sm">English edition. This guide has not yet been translated into {locale}.</p>}
 		<nav aria-label={en ? "On this page" : "本文目录"} className="mb-10 rounded-xl border bg-muted/40 p-5">
 			<p className="font-semibold">{en ? "On this page" : "本文目录"}</p>

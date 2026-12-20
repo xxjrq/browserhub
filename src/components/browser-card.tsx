@@ -19,7 +19,7 @@ export function BrowserCard({ browser, className }: { browser: BrowserResource; 
 		<Link
 			href={`/browsers/${browser.slug}/`}
 			className={cn(
-				"group flex h-full flex-col rounded-xl border bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.18)] dark:hover:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.7)]",
+				"group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.18)] dark:hover:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.7)]",
 				className
 			)}
 		>
@@ -38,7 +38,7 @@ export function BrowserCard({ browser, className }: { browser: BrowserResource; 
 				<Capability ok={browser.proxy} label="Proxy" />
 			</div>
 			<div className="mt-auto flex flex-col items-start gap-3 border-t pt-3">
-				<span className="truncate text-xs text-muted-foreground">{browser.platforms.join(" · ")}</span>
+				<span className="max-w-full truncate text-xs text-muted-foreground">{browser.platforms.join(" · ")}</span>
 				<span className="flex min-w-0 max-w-full items-start gap-2">
 					<span className="min-w-0 font-mono text-xs leading-5 font-medium break-words">{browser.price}</span>
 					<ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />

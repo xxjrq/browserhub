@@ -19,13 +19,37 @@ const categories = [
 
 export function HomePage() {
 	const featured = browsers.find(browser => browser.featured) ?? browsers[0];
-	const featuredGuides = ["ai-browser-trip-planning", "ai-browser-expense-report-reconciliation", "ai-browser-job-application-status", "browser-agent-drag-and-drop", "browser-agent-request-mocking-har"].map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
+	const featuredGuides = [
+		"best-antidetect-browsers-2026",
+		"free-antidetect-browser-quotas-2026",
+		"open-source-antidetect-browsers",
+		"browser-fingerprint-testing-checklist",
+		"webrtc-leak-check",
+		"configure-socks5-proxy",
+		"proxy-vs-vpn-vs-antidetect-browser",
+		"chrome-profiles-vs-antidetect-browser"
+	].map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
+	const hotCompareSlugs = [
+		"adspower-vs-gologin",
+		"gologin-vs-multilogin",
+		"adspower-vs-multilogin",
+		"dolphin-anty-vs-octo-browser",
+		"camoufox-vs-gologin",
+		"easybr-vs-adspower"
+	];
+	const hotComparisons = hotCompareSlugs.map(slug => comparisons.find(c => c.slug === slug)).filter((c): c is (typeof comparisons)[number] => Boolean(c));
 	const featuredRest = browsers.filter(browser => browser.slug !== featured.slug && ["gologin", "adspower", "multilogin"].includes(browser.slug)).slice(0, 3);
 	const stats = [
 		{ value: `${browsers.length}+`, label: "浏览器及相关资源" },
 		{ value: `${tools.length}+`, label: "检测与自动化工具" },
 		{ value: `${technologies.length}+`, label: "指纹技术" },
 		{ value: `${comparisons.length}+`, label: "浏览器对比" }
+	];
+	const labCards = [
+		{ href: "/zh-cn/tools/#interactive-lab", title: "全项指纹体检", desc: "Canvas / WebGL / Audio / Client Hints 本地双次哈希检测" },
+		{ href: "/zh-cn/guides/proxy-format-converter-cidr-checker/", title: "代理格式 & /24 检测", desc: "批量互转代理格式，标出同 C 段关联风险与 Chrome 启动参数" },
+		{ href: "/zh-cn/guides/cookie-json-netscape-converter-guide/", title: "Cookie JSON↔Netscape", desc: "100% 本地内存互转，不上传任何生产会话 Cookie" },
+		{ href: "/zh-cn/guides/ja3-ja4-tls-fingerprint-checker-guide/", title: "JA4 TLS 指纹解码", desc: "解析 TLS 1.3、SNI、Cipher 数量与 h2 ALPN 降级告警" }
 	];
 
 	return (
@@ -59,8 +83,8 @@ export function HomePage() {
 					</form>
 					<div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
 						<span className="font-mono text-[11px] tracking-widest uppercase">热门对比</span>
-						{comparisons.slice(0, 3).map(item => (
-							<Link key={item.slug} href={`/compare/${item.slug}/`} className="underline-offset-4 transition-colors hover:text-primary hover:underline">{item.title}</Link>
+						{hotComparisons.slice(0, 3).map(item => (
+							<Link key={item.slug} href={`/zh-cn/compare/${item.slug}/`} className="underline-offset-4 transition-colors hover:text-primary hover:underline">{item.title}</Link>
 						))}
 					</div>
 					<dl className="mt-14 grid w-full max-w-3xl grid-cols-2 gap-y-8 border-t pt-10 sm:grid-cols-4 sm:divide-x sm:divide-border">
@@ -71,6 +95,21 @@ export function HomePage() {
 							</div>
 						))}
 					</dl>
+				</div>
+			</section>
+
+			{/* FREE LOCAL LAB */}
+			<section className="border-b bg-primary/[0.03] py-12">
+				<div className="container">
+					<SectionHeader eyebrow="Free Local Lab" title="免费本地指纹与代理诊断工具箱" description="100% 浏览器本地运算，零数据上传。一键体检指纹一致性、WebRTC 泄漏、代理 C 段与 JA4。" href="/zh-cn/tools/#interactive-lab" action="打开工具箱" />
+					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+						{labCards.map(card => (
+							<Link key={card.href} href={card.href} className="group rounded-xl border border-primary/25 bg-card p-5 transition-colors hover:border-primary">
+								<h3 className="font-semibold tracking-tight group-hover:text-primary">{card.title}</h3>
+								<p className="mt-2 text-xs leading-6 text-muted-foreground">{card.desc}</p>
+							</Link>
+						))}
+					</div>
 				</div>
 			</section>
 
@@ -165,12 +204,12 @@ export function HomePage() {
 				<div className="container">
 					<SectionHeader eyebrow="Compare" title="浏览器对比" description="同一组字段展示差异，价格和功能以官方页面为准。" href="/compare/" action="全部对比" />
 					<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-						{comparisons.slice(0, 6).map(comparison => {
+						{hotComparisons.map(comparison => {
 							const [slugA, slugB] = comparison.browsers;
 							const browserA = browsers.find(browser => browser.slug === slugA);
 							const browserB = browsers.find(browser => browser.slug === slugB);
 							return (
-								<Link key={comparison.slug} href={`/compare/${comparison.slug}/`} className="group flex items-center gap-3 rounded-xl border bg-card p-4 transition-all duration-200 hover:border-foreground/25 hover:shadow-[0_8px_24px_-12px_rgb(0_0_0/0.15)] dark:hover:shadow-none">
+								<Link key={comparison.slug} href={`/zh-cn/compare/${comparison.slug}/`} className="group flex min-w-0 items-center gap-3 overflow-hidden rounded-xl border bg-card p-4 transition-all duration-200 hover:border-foreground/25 hover:shadow-[0_8px_24px_-12px_rgb(0_0_0/0.15)] dark:hover:shadow-none">
 									<span className="flex shrink-0 -space-x-2">
 										{browserA && <ResourceIcon name={browserA.name} src={browserA.icon} website={browserA.website} size={32} className="ring-2 ring-card" />}
 										{browserB && <ResourceIcon name={browserB.name} src={browserB.icon} website={browserB.website} size={32} className="ring-2 ring-card" />}
@@ -204,9 +243,9 @@ export function HomePage() {
 
 			{/* GUIDES + USE CASES */}
 			<section className="border-t py-16 md:py-20">
-				<div className="container grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-					<div>
-						<SectionHeader eyebrow="Guides" title="AI 浏览器与智能体开发" description="比较 AI 浏览器与智能体工具，核验提取数据和下载结果，理解网页提示注入的边界。" href="/guides/" action="全部指南" />
+				<div className="container grid min-w-0 gap-12 lg:grid-cols-[1.6fr_1fr]">
+					<div className="min-w-0">
+						<SectionHeader eyebrow="Guides" title="指纹浏览器与环境检测核心指南" description="覆盖选型对比、2026 免费额度、代理与 /24 C 段排查、WebRTC/字体/JA4 检测及 Cloudflare Turnstile 排错。" href="/zh-cn/guides/" action="全部指南" />
 						<div className="border-t">
 							{featuredGuides.map(guide => (
 								<Link key={guide.slug} href={`/zh-cn/guides/${guide.slug}/`} className="group flex items-center gap-4 border-b py-4 transition-colors hover:bg-muted/40 sm:gap-6">
@@ -221,7 +260,7 @@ export function HomePage() {
 							))}
 						</div>
 					</div>
-					<div>
+					<div className="min-w-0">
 						<SectionHeader eyebrow="Use Cases" title="按使用场景探索" description="跨境电商、社媒营销、网站测试、AI Agent 等入口。" />
 						<div className="flex flex-wrap gap-2">
 							{useCases.map(item => (

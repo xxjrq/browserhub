@@ -29,11 +29,11 @@ const copy = {
 		homeDescription: "BrowserHub 整理指纹浏览器、检测与自动化工具、代理与隐私资源，帮助跨境电商、社媒运营与开发者对比多账号浏览器的免费额度、价格与能力。",
 		browsers: "指纹浏览器大全", tools: "检测与自动化工具", fingerprint: "浏览器指纹技术", guides: "指南与教程", compare: "浏览器对比",
 		browse: "浏览资源", details: "查看详情", official: "访问官网", entries: "条目", updated: "更新于", sourceNote: "价格、套餐和功能请以官方页面为准。",
-		browserIntro: "收录公开的反检测浏览器和多账号浏览器，统一比较平台、免费额度、价格、API、自动化与代理能力。",
-		toolIntro: "整理浏览器指纹检测、网络测试、自动化和隐私工具，帮助你选择合适的验证路径。",
-		fingerprintIntro: "理解 Canvas、WebGL、WebRTC、TLS、语言、时区和存储等浏览器环境信号。",
-		guideIntro: "从产品选型、环境隔离、代理配置到指纹排查，提供可执行的公开资料整理。",
-		compareIntro: "使用统一字段比较免费额度、价格、平台、内核、存储、API、自动化和代理。",
+		browserIntro: "收录公开的反检测浏览器和多账号指纹浏览器，按统一字段横向比较平台覆盖、免费额度、套餐价格、Local API、自动化与代理协议支持，帮助个人与团队快速选型。",
+		toolIntro: "提供免费本地浏览器指纹检测、WebRTC 泄漏测试、代理格式与 /24 C 段检查、Cookie 转换及 JA4 解码工具，并整理主流检测与自动化资源。",
+		fingerprintIntro: "系统解读 Canvas、WebGL、WebRTC、AudioContext、字体栈、JA3/JA4 TLS、语言、时区与存储隔离等浏览器指纹核心识别信号。",
+		guideIntro: "涵盖指纹浏览器选型、2026 免费额度对比、代理排错、Cloudflare Turnstile 验证排查、指纹检测与多账号隔离的实操指南。",
+		compareIntro: "用统一字段横向比较 AdsPower、GoLogin、Multilogin、Octo Browser、Dolphin Anty、Camoufox 与 EasyBR 等浏览器的免费额度、价格、平台与自动化。",
 		browseByCategory: "按分类浏览", about: "关于项目", contact: "联系与贡献", privacy: "隐私说明", home: "首页", related: "相关资源", features: "主要能力", specs: "规格信息", bestFor: "适用场景", limitations: "限制与注意事项", faq: "常见问题", howTo: "使用方法", detection: "检测方式", mitigation: "合规防护思路", comparisonTable: "统一字段对比"
 	},
 	en: {

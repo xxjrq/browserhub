@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { tools } from "@/data/resources";
 import { ResourceIcon } from "@/components/resource-icon";
 import { StatusBadge } from "@/components/status-badge";
+import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { cn } from "@/lib/utils";
 
 export default function ToolsPage() {
@@ -33,6 +34,8 @@ export default function ToolsPage() {
 				</div>
 				<p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">{tools.length} Entries</p>
 			</div>
+
+			<WorkbenchLab locale="zh-cn" />
 
 			<div className="mb-6 grid gap-3 rounded-xl border bg-card p-3 md:grid-cols-[1fr_auto_auto] md:items-center">
 				<label className="relative block">

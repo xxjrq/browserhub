@@ -52,6 +52,8 @@ const copyLocales = ["zh-cn", "en"];
 const bodyFloor = locale => (locale === "zh-cn" ? 180 : 700);
 
 const workDir = mkdtempSync(join(tmpdir(), "browserhub-comparison-editorial-"));
+let generatedPairCount = 0;
+let totalPairCount = 0;
 // The display name comes from the catalogue, not from the product slug.
 const catalogRows = JSON.parse(readFileSync(join(root, "src/data/catalog/readme-browsers.json"), "utf8")).browsers;
 const productName = slug => catalogRows.find(row => row.id === slug)?.name ?? slug;
@@ -94,7 +96,7 @@ try {
 		const match = line.match(/browsers: \["([a-z0-9-]+)", "([a-z0-9-]+)"\]/);
 		if (match) pairs.push([match[1], match[2]]);
 	}
-	check("comparison pair list is readable", pairs.length === 29, `found ${pairs.length} pairs`);
+	check("comparison pair list is readable", pairs.length === 39, `found ${pairs.length} pairs`);
 
 	// The generated module must cover every pair that the hand-written
 	// editorial does not. The hand-written slugs are the ones declared as
@@ -104,7 +106,9 @@ try {
 		for (const match of source.matchAll(/"?([a-z0-9-]+-vs-[a-z0-9-]+)"?\s*:\s*\{/g)) handWrittenSlugs.add(match[1]);
 	}
 	const generatedSlugs = Object.keys(generated);
-	check("generated research covers 19 pairs", generatedSlugs.length === 19, `found ${generatedSlugs.length}`);
+	generatedPairCount = generatedSlugs.length;
+	totalPairCount = pairs.length;
+	check("generated research covers 29 pairs", generatedSlugs.length === 29, `found ${generatedSlugs.length}`);
 	for (const slug of generatedSlugs) {
 		check(`generated slug ${slug} is not hand-written`, !handWrittenSlugs.has(slug));
 	}
@@ -388,4 +392,4 @@ if (failures.length) {
 	process.exit(1);
 }
 
-console.log("comparison-editorial PASS: 19 generated pairs x 2 copy locales; all 29 pairs carry research, sections aligned and above the length floor, every body names both products and is distinct across pairs, English free of CJK, zh-cn and en separate copy, every source URL is a reviewed official page with its review date, unconfirmed fields reported as unconfirmed.");
+console.log(`comparison-editorial PASS: ${generatedPairCount} generated pairs x 2 copy locales; all ${totalPairCount} pairs carry research, sections aligned and above the length floor, every body names both products and is distinct across pairs, English free of CJK, zh-cn and en separate copy, every source URL is a reviewed official page with its review date, unconfirmed fields reported as unconfirmed.`);

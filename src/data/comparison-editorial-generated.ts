@@ -85,7 +85,17 @@ const pairs: PairSpec[] = [
 	{ slug: "multilogin-vs-incogniton", left: "multilogin", right: "incogniton" },
 	{ slug: "multilogin-vs-kameleo", left: "multilogin", right: "kameleo" },
 	{ slug: "octo-browser-vs-undetectable", left: "octo-browser", right: "undetectable" },
-	{ slug: "undetectable-vs-gologin", left: "undetectable", right: "gologin" }
+	{ slug: "undetectable-vs-gologin", left: "undetectable", right: "gologin" },
+	{ slug: "dolphin-anty-vs-octo-browser", left: "dolphin-anty", right: "octo-browser" },
+	{ slug: "multilogin-vs-octo-browser", left: "multilogin", right: "octo-browser" },
+	{ slug: "adspower-vs-octo-browser", left: "adspower", right: "octo-browser" },
+	{ slug: "camoufox-vs-gologin", left: "camoufox", right: "gologin" },
+	{ slug: "camoufox-vs-adspower", left: "camoufox", right: "adspower" },
+	{ slug: "gologin-vs-hidemyacc", left: "gologin", right: "hidemyacc" },
+	{ slug: "adspower-vs-dicloak", left: "adspower", right: "dicloak" },
+	{ slug: "easybr-vs-octo-browser", left: "easybr", right: "octo-browser" },
+	{ slug: "easybr-vs-incogniton", left: "easybr", right: "incogniton" },
+	{ slug: "easybr-vs-kameleo", left: "easybr", right: "kameleo" }
 ];
 
 const catalogNames = new Map(
