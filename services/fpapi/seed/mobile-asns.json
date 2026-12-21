@@ -1,0 +1,30 @@
+{
+  "asns": {
+    "22394": "Verizon Wireless",
+    "6167": "Verizon Wireless",
+    "21928": "T-Mobile USA",
+    "9808": "China Mobile",
+    "56040": "China Mobile Guangdong",
+    "24400": "China Mobile Shanghai",
+    "2516": "KDDI Mobile",
+    "17676": "SoftBank Mobile",
+    "4713": "NTT DOCOMO",
+    "4766": "KT Mobile",
+    "9644": "SK Telecom",
+    "17858": "LG Uplus",
+    "1257": "Tele2 Mobile",
+    "55836": "Reliance Jio",
+    "24560": "Bharti Airtel"
+  },
+  "keywords": [
+    "wireless",
+    "mobile",
+    "cellular",
+    "lte",
+    "5g",
+    "telecom mobile",
+    "mobility",
+    "gprs",
+    "3gpp"
+  ]
+}

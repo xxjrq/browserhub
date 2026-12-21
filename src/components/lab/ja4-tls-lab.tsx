@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { AlertTriangle, ShieldCheck, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AlertTriangle, ShieldCheck, Search, Server } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
@@ -44,11 +44,45 @@ function decodeJa4(raw: string, zh: boolean): Ja4Decoded | null {
 	return { protocol, tlsVersion, sni, cipherCount, extensionCount, alpn, hashB: parts[1], hashC: parts[2], warnings };
 }
 
+type LiveEchoState = {
+	ip: string;
+	version: string;
+	tls: string | null;
+	cipher: string | null;
+	headers: Array<[string, string]>;
+};
+
 export function Ja4TlsLab({ locale = "en" }: { locale?: Locale }) {
 	const zh = locale === "zh-cn";
 	const [input, setInput] = useState(SAMPLE_JA4);
 	const [decoded, setDecoded] = useState<Ja4Decoded | null>(null);
 	const [error, setError] = useState("");
+	const [liveEcho, setLiveEcho] = useState<LiveEchoState | null>(null);
+
+	useEffect(() => {
+		let cancelled = false;
+		const ctrl = new AbortController();
+		const timer = window.setTimeout(() => ctrl.abort(), 3500);
+		fetch("/fpapi/echo", { cache: "no-store", signal: ctrl.signal })
+			.then(res => (res.ok ? res.json() : null))
+			.then(data => {
+				if (cancelled || !data || !data.ok) return;
+				setLiveEcho({
+					ip: String(data.ip || ""),
+					version: String(data.http?.version || ""),
+					tls: data.http?.tls ? String(data.http.tls) : null,
+					cipher: data.http?.cipher ? String(data.http.cipher) : null,
+					headers: Array.isArray(data.headers) ? data.headers.slice(0, 14) : []
+				});
+			})
+			.catch(() => {})
+			.finally(() => window.clearTimeout(timer));
+		return () => {
+			cancelled = true;
+			window.clearTimeout(timer);
+			ctrl.abort();
+		};
+	}, []);
 
 	const handleDecode = () => {
 		const res = decodeJa4(input, zh);
@@ -62,7 +96,30 @@ export function Ja4TlsLab({ locale = "en" }: { locale?: Locale }) {
 	};
 
 	return (
-		<div className="rounded-2xl border bg-card p-5 sm:p-6" data-lab="ja4">
+		<div className="space-y-4" data-lab="ja4">
+			{liveEcho && (
+				<div className="rounded-2xl border border-primary/25 bg-card p-5 sm:p-6" data-testid="ja4-live-echo">
+					<div className="flex flex-wrap items-center gap-2">
+						<Server className="h-4 w-4 text-primary" />
+						<h3 className="text-base font-semibold tracking-tight">{zh ? "当前连接服务端实测（HTTP / TLS / 请求头）" : "Live Server Echo (HTTP / TLS / Headers)"}</h3>
+					</div>
+					<p className="mt-2 font-mono text-xs text-muted-foreground">
+						IP: <span className="text-foreground">{liveEcho.ip}</span> · Protocol: <span className="text-foreground">{liveEcho.version}</span>
+						{liveEcho.tls ? <> · TLS: <span className="text-foreground">{liveEcho.tls}</span></> : null}
+						{liveEcho.cipher ? <> · Cipher: <span className="text-foreground">{liveEcho.cipher}</span></> : null}
+					</p>
+					{liveEcho.headers.length > 0 && (
+						<div className="mt-3 max-h-48 overflow-auto rounded-lg border bg-background p-3 font-mono text-[11px] leading-5">
+							{liveEcho.headers.map(([k, v], i) => (
+								<div key={`${k}-${i}`} className="break-all">
+									<span className="text-primary">{k}</span>: <span className="text-muted-foreground">{v}</span>
+								</div>
+							))}
+						</div>
+					)}
+				</div>
+			)}
+			<div className="rounded-2xl border bg-card p-5 sm:p-6">
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
 					<h3 className="text-lg font-semibold tracking-tight">{zh ? "JA4 TLS 指纹解码与降级排查器" : "JA4 TLS Fingerprint Decoder"}</h3>
@@ -96,6 +153,7 @@ export function Ja4TlsLab({ locale = "en" }: { locale?: Locale }) {
 					</div>
 				</div>
 			)}
+			</div>
 		</div>
 	);
 }

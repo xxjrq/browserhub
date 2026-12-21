@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ping0",
+    "name": "ping0.cc",
+    "descZh": "风控值 · 共享人数",
+    "descEn": "Risk score & shared users",
+    "url": "https://ping0.cc/ip/{ip}"
+  },
+  {
+    "id": "pingip",
+    "name": "pingip.cn",
+    "descZh": "平台适用性 · 举报",
+    "descEn": "Platform suitability",
+    "url": "https://pingip.cn/?ip={ip}"
+  },
+  {
+    "id": "scamalytics",
+    "name": "Scamalytics",
+    "descZh": "欺诈评分",
+    "descEn": "Fraud risk score",
+    "url": "https://scamalytics.com/ip/{ip}"
+  },
+  {
+    "id": "ipqs",
+    "name": "IPQualityScore",
+    "descZh": "代理 / 欺诈检测",
+    "descEn": "Proxy & fraud lookup",
+    "url": "https://www.ipqualityscore.com/free-ip-lookup-proxy-vpn-test/lookup/{ip}"
+  },
+  {
+    "id": "abuseipdb",
+    "name": "AbuseIPDB",
+    "descZh": "滥用举报记录",
+    "descEn": "Abuse reports",
+    "url": "https://www.abuseipdb.com/check/{ip}"
+  },
+  {
+    "id": "ipscore",
+    "name": "ip-score.com",
+    "descZh": "黑名单汇总",
+    "descEn": "Blacklist summary",
+    "url": "https://ip-score.com/ip/{ip}"
+  },
+  {
+    "id": "ipinfo",
+    "name": "ipinfo.io",
+    "descZh": "ASN · 隐私标记",
+    "descEn": "ASN & privacy flags",
+    "url": "https://ipinfo.io/{ip}"
+  },
+  {
+    "id": "bgptools",
+    "name": "bgp.tools",
+    "descZh": "路由与前缀",
+    "descEn": "BGP route & prefix",
+    "url": "https://bgp.tools/prefix/{ip}"
+  }
+]

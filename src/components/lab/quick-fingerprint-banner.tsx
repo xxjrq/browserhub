@@ -17,6 +17,15 @@ type QuickSignals = {
 	webdriver: boolean;
 };
 
+type LiveIpSnapshot = {
+	ip: string;
+	score: number | null;
+	country: string | null;
+	ipTz: string | null;
+	type: string | null;
+	tzMatch: boolean | null;
+};
+
 function fnv1a(input: string): string {
 	let hash = 0x811c9dc5;
 	for (let i = 0; i < input.length; i++) {
@@ -57,20 +66,23 @@ const copyMap: Record<Locale, {
 	loading: string;
 	note: string;
 }> = {
-	"zh-cn": { badge: "实时本地体检 · 零上传", heading: "当前浏览器指纹快检", cta: "进入 6 合 1 完整工具箱", canvas: "Canvas 稳定性", webgl: "WebGL 渲染器", tz: "时区 / 语言", wd: "自动化标志", ok: "正常", warn: "需留意", loading: "正在本机读取浏览器信号…", note: "100% 本地运算，仅展示当前 API 返回值" },
-	en: { badge: "Live local check · Zero uploads", heading: "Instant browser signal check", cta: "Open full 6-tool lab", canvas: "Canvas", webgl: "WebGL GPU", tz: "Timezone / Lang", wd: "WebDriver", ok: "Consistent", warn: "Check", loading: "Reading local browser signals…", note: "Runs locally in your browser; API snapshot only" },
-	ja: { badge: "ローカル即時チェック", heading: "ブラウザ信号クイック診断", cta: "6 ツール診断ラボを開く", canvas: "Canvas", webgl: "WebGL GPU", tz: "タイムゾーン", wd: "WebDriver", ok: "一致", warn: "要確認", loading: "ローカル信号を取得中…", note: "アップロード不要・ブラウザ内で完結" },
-	ko: { badge: "로컬 실시간 점검", heading: "브라우저 신호 빠른 진단", cta: "6종 진단 랩 열기", canvas: "Canvas", webgl: "WebGL GPU", tz: "시간대 / 언어", wd: "WebDriver", ok: "정상", warn: "확인", loading: "로컬 신호 확인 중…", note: "업로드 없음 · 브라우저 내 로컬 실행" },
-	es: { badge: "Comprobación local · Sin envíos", heading: "Diagnóstico rápido del navegador", cta: "Abrir laboratorio (6 herramientas)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Zona / Idioma", wd: "WebDriver", ok: "Coherente", warn: "Revisar", loading: "Leyendo señales locales…", note: "Se ejecuta localmente en tu navegador" },
-	pt: { badge: "Teste local · Sem envios", heading: "Verificação rápida do navegador", cta: "Abrir laboratório (6 ferramentas)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Fuso / Idioma", wd: "WebDriver", ok: "Consistente", warn: "Verificar", loading: "Lendo sinais locais…", note: "Executado localmente no navegador" },
-	ru: { badge: "Локальная проверка", heading: "Быстрая диагностика браузера", cta: "Открыть лабораторию (6 инструментов)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Часовой пояс", wd: "WebDriver", ok: "Совпадает", warn: "Проверить", loading: "Чтение локальных сигналов…", note: "Работает локально без отправки данных" }
+	"zh-cn": { badge: "实时检测 · 12 套离线库", heading: "当前浏览器与出口 IP 快检", cta: "进入 7 合 1 完整工具箱", canvas: "Canvas 稳定性", webgl: "WebGL 渲染器", tz: "时区 / 语言", wd: "自动化标志", ok: "正常", warn: "需留意", loading: "正在本机读取浏览器信号…", note: "本地 JS + 实时 /fpapi/ IP 纯净度检测，不留存任何结果" },
+	en: { badge: "Live check · 12 offline DBs", heading: "Instant browser & IP purity check", cta: "Open full 7-tool lab", canvas: "Canvas", webgl: "WebGL GPU", tz: "Timezone / Lang", wd: "WebDriver", ok: "Consistent", warn: "Check", loading: "Reading local browser signals…", note: "Local JS signals + live /fpapi/ IP purity check; zero logs stored" },
+	ja: { badge: "ローカル即時チェック", heading: "ブラウザ信号クイック診断", cta: "7 ツール診断ラボを開く", canvas: "Canvas", webgl: "WebGL GPU", tz: "タイムゾーン", wd: "WebDriver", ok: "一致", warn: "要確認", loading: "ローカル信号を取得中…", note: "アップロード不要・ブラウザ内で完結" },
+	ko: { badge: "로컬 실시간 점검", heading: "브라우저 신호 빠른 진단", cta: "7종 진단 랩 열기", canvas: "Canvas", webgl: "WebGL GPU", tz: "시간대 / 언어", wd: "WebDriver", ok: "정상", warn: "확인", loading: "로컬 신호 확인 중…", note: "업로드 없음 · 브라우저 내 로컬 실행" },
+	es: { badge: "Comprobación en vivo", heading: "Diagnóstico rápido del navegador", cta: "Abrir laboratorio (7 herramientas)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Zona / Idioma", wd: "WebDriver", ok: "Coherente", warn: "Revisar", loading: "Leyendo señales locales…", note: "Señales locales + comprobación IP en vivo" },
+	pt: { badge: "Teste ao vivo", heading: "Verificação rápida do navegador", cta: "Abrir laboratório (7 ferramentas)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Fuso / Idioma", wd: "WebDriver", ok: "Consistente", warn: "Verificar", loading: "Lendo sinais locais…", note: "Sinais locais + verificação de IP ao vivo" },
+	ru: { badge: "Онлайн-проверка", heading: "Быстрая диагностика браузера", cta: "Открыть лабораторию (7 инструментов)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Часовой пояс", wd: "WebDriver", ok: "Совпадает", warn: "Проверить", loading: "Чтение локальных сигналов…", note: "Локальные сигналы и онлайн-проверка IP" }
 };
 
 export function QuickFingerprintBanner({ locale = "en" }: { locale?: Locale }) {
 	const c = copyMap[locale] ?? copyMap.en;
 	const [signals, setSignals] = useState<QuickSignals | null>(null);
+	const [liveIp, setLiveIp] = useState<LiveIpSnapshot | null>(null);
 
 	useEffect(() => {
+		let cancelled = false;
+		const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown";
 		const id = window.setTimeout(() => {
 			const h1 = quickCanvasHash();
 			const h2 = quickCanvasHash();
@@ -97,12 +109,38 @@ export function QuickFingerprintBanner({ locale = "en" }: { locale?: Locale }) {
 				canvasHash: h1,
 				webglOk: !isBadGpu,
 				webglRenderer: renderer.length > 34 ? `${renderer.slice(0, 32)}…` : renderer,
-				timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown",
+				timeZone: localTz,
 				language: navigator.language || "unknown",
 				webdriver: Boolean(navigator.webdriver)
 			});
 		}, 60);
-		return () => window.clearTimeout(id);
+
+		const ctrl = new AbortController();
+		const abortTimer = window.setTimeout(() => ctrl.abort(), 3500);
+		fetch("/fpapi/ip", { cache: "no-store", signal: ctrl.signal })
+			.then(res => (res.ok ? res.json() : null))
+			.then(data => {
+				if (cancelled || !data || !data.ok || data.private || !data.ip) return;
+				const g = Array.isArray(data.geo) && data.geo[0] ? data.geo[0] : null;
+				const ipTz = g && g.tz ? String(g.tz) : null;
+				setLiveIp({
+					ip: String(data.ip),
+					score: data.purity && typeof data.purity.score === "number" ? data.purity.score : null,
+					country: g && g.country ? String(g.country) : null,
+					ipTz,
+					type: data.type ? String(data.type) : null,
+					tzMatch: ipTz ? ipTz.toLowerCase() === localTz.toLowerCase() : null
+				});
+			})
+			.catch(() => {})
+			.finally(() => window.clearTimeout(abortTimer));
+
+		return () => {
+			cancelled = true;
+			window.clearTimeout(id);
+			window.clearTimeout(abortTimer);
+			ctrl.abort();
+		};
 	}, []);
 
 	const pill = (ok: boolean) => (
@@ -159,6 +197,35 @@ export function QuickFingerprintBanner({ locale = "en" }: { locale?: Locale }) {
 							{pill(!signals.webdriver)}
 						</div>
 						<p className="mt-1 font-mono text-xs font-medium">{String(signals.webdriver)}</p>
+					</div>
+				</div>
+			)}
+			{liveIp && (
+				<div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/25 bg-primary/5 px-3 py-2 text-xs" data-testid="quick-ip-row">
+					<div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono">
+						<span className="font-semibold text-foreground">IP: {liveIp.ip}</span>
+						{liveIp.country && <span className="text-muted-foreground">{liveIp.country}</span>}
+						{liveIp.type && <span className="uppercase text-muted-foreground">{liveIp.type}</span>}
+					</div>
+					<div className="flex flex-wrap items-center gap-2">
+						{liveIp.score !== null && (
+							<span className={cn(
+								"rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold",
+								liveIp.score >= 70 ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-amber-500/12 text-amber-700 dark:text-amber-400"
+							)}>
+								{locale === "zh-cn" ? `纯净度 ${liveIp.score}/100` : `Purity ${liveIp.score}/100`}
+							</span>
+						)}
+						{liveIp.tzMatch !== null && (
+							<span className={cn(
+								"rounded-full px-2 py-0.5 text-[11px] font-medium",
+								liveIp.tzMatch ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-amber-500/12 text-amber-700 dark:text-amber-400"
+							)}>
+								{liveIp.tzMatch
+									? (locale === "zh-cn" ? "IP 与时区一致" : "TZ aligned")
+									: (locale === "zh-cn" ? `时区偏差 (${liveIp.ipTz})` : `TZ mismatch (${liveIp.ipTz})`)}
+							</span>
+						)}
 					</div>
 				</div>
 			)}

@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Download, RefreshCw, ShieldCheck, AlertTriangle, Copy, Check } from "lucide-react";
+import Link from "next/link";
+import { Download, RefreshCw, ShieldCheck, AlertTriangle, Copy, Check, ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/lib/locale-ui";
+import { localePath, type Locale } from "@/lib/locale-ui";
 
 type CheckItem = {
 	id: string;
@@ -34,6 +35,11 @@ type FingerprintReport = {
 	languages: string[];
 	clientHints: string;
 	userAgent: string;
+	consistencyScore: number;
+	nativeCanvasOk: boolean;
+	nativeWebglOk: boolean;
+	windowChromePresent: boolean;
+	pluginsCount: number;
 };
 
 function fnv1a(input: string): string {
@@ -195,6 +201,30 @@ export function BrowserFingerprintLab({ locale = "en" }: { locale?: Locale }) {
 			}
 		}
 
+		let nativeCanvasOk = true;
+		let nativeWebglOk = true;
+		try {
+			nativeCanvasOk = /\[native code\]/.test(Function.prototype.toString.call(HTMLCanvasElement.prototype.toDataURL));
+		} catch {
+			nativeCanvasOk = false;
+		}
+		try {
+			nativeWebglOk = /\[native code\]/.test(Function.prototype.toString.call(WebGLRenderingContext.prototype.getParameter));
+		} catch {
+			nativeWebglOk = false;
+		}
+		const windowChromePresent = "chrome" in window;
+		const pluginsCount = navigator.plugins ? navigator.plugins.length : 0;
+		const wd = Boolean(nav.webdriver);
+		let consistencyScore = 100;
+		if (!canvasStable) consistencyScore -= 15;
+		if (!audioStable) consistencyScore -= 12;
+		if (webglFlag === "warn") consistencyScore -= 20;
+		if (wd) consistencyScore -= 25;
+		if (!nativeCanvasOk) consistencyScore -= 15;
+		if (!nativeWebglOk) consistencyScore -= 13;
+		consistencyScore = Math.max(0, consistencyScore);
+
 		setReport({
 			generatedAt: new Date().toISOString(),
 			canvasHash1,
@@ -206,7 +236,7 @@ export function BrowserFingerprintLab({ locale = "en" }: { locale?: Locale }) {
 			audioHash1,
 			audioHash2,
 			audioStable,
-			webdriver: Boolean(nav.webdriver),
+			webdriver: wd,
 			platform,
 			hardwareConcurrency: String(nav.hardwareConcurrency ?? "unknown"),
 			deviceMemory: nav.deviceMemory ? `${nav.deviceMemory} GB` : "not exposed",
@@ -214,7 +244,12 @@ export function BrowserFingerprintLab({ locale = "en" }: { locale?: Locale }) {
 			timezoneOffsetMin: new Date().getTimezoneOffset(),
 			languages: Array.from(nav.languages ?? [nav.language]),
 			clientHints,
-			userAgent: nav.userAgent
+			userAgent: nav.userAgent,
+			consistencyScore,
+			nativeCanvasOk,
+			nativeWebglOk,
+			windowChromePresent,
+			pluginsCount
 		});
 		setRunning(false);
 	}, []);
@@ -266,6 +301,13 @@ export function BrowserFingerprintLab({ locale = "en" }: { locale?: Locale }) {
 			value: `${report.timeZone} (UTC offset ${report.timezoneOffsetMin}m) · [${report.languages.join(", ")}]`,
 			status: "info",
 			note: report.clientHints
+		},
+		{
+			id: "proto",
+			label: locale === "zh-cn" ? "原型链防伪 (CreepJS Lie Check)" : "Prototype Integrity (Lie Check)",
+			value: `toDataURL: ${report.nativeCanvasOk ? "native" : "hooked"} · getParameter: ${report.nativeWebglOk ? "native" : "hooked"}`,
+			status: report.nativeCanvasOk && report.nativeWebglOk ? "ok" : "warn",
+			note: `window.chrome: ${String(report.windowChromePresent)} · plugins: ${report.pluginsCount}`
 		}
 	] : [];
 
@@ -311,7 +353,27 @@ export function BrowserFingerprintLab({ locale = "en" }: { locale?: Locale }) {
 			</div>
 
 			{report && (
-				<div className="mt-5 grid gap-3 sm:grid-cols-2" data-testid="fp-results">
+				<>
+					<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-background px-4 py-3">
+						<div>
+							<p className="text-[11px] font-medium text-muted-foreground">
+								{locale === "zh-cn" ? "本地指纹一致性参考分" : "Local Consistency Score"}
+							</p>
+							<p className="font-mono text-2xl font-bold tracking-tight" data-testid="fp-consistency-score">
+								{report.consistencyScore} <span className="text-xs font-normal text-muted-foreground">/ 100</span>
+							</p>
+						</div>
+						<div className="flex flex-wrap gap-2">
+							<Link href={localePath(locale, "compare")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 text-xs")}>
+								{locale === "zh-cn" ? "对比指纹浏览器" : "Compare browsers"}
+							</Link>
+							<Link href={localePath(locale, "browsers/easybr")} className={cn(buttonVariants({ size: "sm" }), "h-8 text-xs")}>
+								{locale === "zh-cn" ? "了解 EasyBR" : "EasyBR"}
+								<ArrowRight className="ml-1 h-3 w-3" />
+							</Link>
+						</div>
+					</div>
+					<div className="mt-4 grid gap-3 sm:grid-cols-2" data-testid="fp-results">
 					{items.map(item => (
 						<div key={item.id} className="rounded-xl border bg-background p-4">
 							<div className="flex items-center justify-between gap-2">
@@ -323,7 +385,8 @@ export function BrowserFingerprintLab({ locale = "en" }: { locale?: Locale }) {
 							<p className="mt-1.5 break-all text-xs leading-5 text-muted-foreground">{item.note}</p>
 						</div>
 					))}
-				</div>
+					</div>
+				</>
 			)}
 		</div>
 	);

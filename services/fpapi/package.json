@@ -1,0 +1,15 @@
+{
+  "name": "browserhub-fpapi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted offline IP purity & HTTP/TLS echo service for BrowserHub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "update-data": "bash update-data.sh"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "maxmind": "^4.3.11"
+  }
+}
