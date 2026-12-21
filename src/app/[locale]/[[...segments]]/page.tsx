@@ -165,7 +165,7 @@ function Home({ locale }: { locale: Locale }) {
 		{ href: contentPath(locale, "guides/ja3-ja4-tls-fingerprint-checker-guide"), title: "JA4 TLS Decoder", desc: "Inspect TLS 1.3 & ALPN h2 traits" }
 	];
 	return <div className="flex flex-col">
-		<section className="relative overflow-hidden border-b">
+		<section className="hero-mesh relative overflow-hidden border-b">
 			<div className="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true" />
 			<div className="container relative flex flex-col items-center py-16 text-center md:py-24">
 				<p className="eyebrow inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5">

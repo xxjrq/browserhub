@@ -30,7 +30,7 @@ const copy = {
 		browsers: "指纹浏览器大全", tools: "检测与自动化工具", fingerprint: "浏览器指纹技术", guides: "指南与教程", compare: "浏览器对比",
 		browse: "浏览资源", details: "查看详情", official: "访问官网", entries: "条目", updated: "更新于", sourceNote: "价格、套餐和功能请以官方页面为准。",
 		browserIntro: "收录公开的反检测浏览器和多账号指纹浏览器，按统一字段横向比较平台覆盖、免费额度、套餐价格、Local API、自动化与代理协议支持，帮助个人与团队快速选型。",
-		toolIntro: "7 合 1 免费在线实验室：12 套离线库 IP 纯净度检测、HTTP/TLS 服务端回显、指纹与原型链防伪、WebRTC 泄漏、字体栈、代理 /24 C 段、Cookie 转换及 JA4 解码。",
+		toolIntro: "8 合 1 精密指纹与 IP 诊断指挥台：11 套离线库 IP 纯净度速度表、全球点阵航线、Canvas/WebGL/Audio 实拍、12 项 CreepJS/CDP/Brotector 反自动化、5 上下文隔离矩阵、WebRTC、代理 /24、Cookie 与 TLS/JA4。",
 		fingerprintIntro: "系统解读 Canvas、WebGL、WebRTC、AudioContext、字体栈、JA3/JA4 TLS、语言、时区与存储隔离等浏览器指纹核心识别信号。",
 		guideIntro: "涵盖指纹浏览器选型、2026 免费额度对比、代理排错、Cloudflare Turnstile 验证排查、指纹检测与多账号隔离的实操指南。",
 		compareIntro: "用统一字段横向比较 AdsPower、GoLogin、Multilogin、Octo Browser、Dolphin Anty、Camoufox 与 EasyBR 等浏览器的免费额度、价格、平台与自动化。",
@@ -40,7 +40,7 @@ const copy = {
 		homeTitle: "Anti-Detect Browser & Privacy Resource Hub", homeDescription: "Free live IP purity test (12 offline DBs), browser fingerprint & WebRTC leak lab, plus comparisons of 36+ anti-detect browsers, free plans and pricing.",
 		browsers: "Anti-Detect Browsers", tools: "Detection & Automation Tools", fingerprint: "Browser Fingerprint Technology", guides: "Guides & Tutorials", compare: "Browser Comparisons",
 		browse: "Browse resources", details: "View details", official: "Official website", entries: "entries", updated: "Updated", sourceNote: "Verify current pricing, plans and features on the official website.",
-		browserIntro: "Compare public anti-detect and multi-account browsers by platforms, free plans, pricing, APIs, automation and proxy support.", toolIntro: "Free 7-in-1 lab: live IP purity test (12 offline DBs), HTTP/TLS server echo, browser fingerprint & prototype integrity checks, WebRTC leak test, /24 proxy checker, cookie converter and JA4 decoder.", fingerprintIntro: "Learn how Canvas, WebGL, WebRTC, TLS, language, timezone and storage signals identify browser environments.", guideIntro: "Practical, source-based guides for browser selection, profile isolation, proxy setup and fingerprint checks.", compareIntro: "Compare free plans, pricing, platforms, engines, storage, APIs, automation and proxy support using the same fields.",
+		browserIntro: "Compare public anti-detect and multi-account browsers by platforms, free plans, pricing, APIs, automation and proxy support.", toolIntro: "Free 8-in-1 telemetry lab: live IP purity gauge (11 offline DBs), dotted world route map, real Canvas/WebGL/Audio specimens, 12 CreepJS/CDP/Brotector anti-bot probes, 5-context Worker/Iframe isolation matrix, WebRTC, /24 proxy checker, cookies & TLS/JA4.", fingerprintIntro: "Learn how Canvas, WebGL, WebRTC, TLS, language, timezone and storage signals identify browser environments.", guideIntro: "Practical, source-based guides for browser selection, profile isolation, proxy setup and fingerprint checks.", compareIntro: "Compare free plans, pricing, platforms, engines, storage, APIs, automation and proxy support using the same fields.",
 		browseByCategory: "Browse by category", about: "About", contact: "Contact & contribute", privacy: "Privacy", home: "Home", related: "Related resources", features: "Key capabilities", specs: "Specifications", bestFor: "Best for", limitations: "Limitations", faq: "FAQ", howTo: "How to use", detection: "Detection", mitigation: "Responsible use", comparisonTable: "Comparison table"
 	},
 	ja: {

@@ -15,6 +15,7 @@ type QuickSignals = {
 	timeZone: string;
 	language: string;
 	webdriver: boolean;
+	quickScore: number;
 };
 
 type LiveIpSnapshot = {
@@ -66,13 +67,13 @@ const copyMap: Record<Locale, {
 	loading: string;
 	note: string;
 }> = {
-	"zh-cn": { badge: "实时检测 · 12 套离线库", heading: "当前浏览器与出口 IP 快检", cta: "进入 7 合 1 完整工具箱", canvas: "Canvas 稳定性", webgl: "WebGL 渲染器", tz: "时区 / 语言", wd: "自动化标志", ok: "正常", warn: "需留意", loading: "正在本机读取浏览器信号…", note: "本地 JS + 实时 /fpapi/ IP 纯净度检测，不留存任何结果" },
-	en: { badge: "Live check · 12 offline DBs", heading: "Instant browser & IP purity check", cta: "Open full 7-tool lab", canvas: "Canvas", webgl: "WebGL GPU", tz: "Timezone / Lang", wd: "WebDriver", ok: "Consistent", warn: "Check", loading: "Reading local browser signals…", note: "Local JS signals + live /fpapi/ IP purity check; zero logs stored" },
-	ja: { badge: "ローカル即時チェック", heading: "ブラウザ信号クイック診断", cta: "7 ツール診断ラボを開く", canvas: "Canvas", webgl: "WebGL GPU", tz: "タイムゾーン", wd: "WebDriver", ok: "一致", warn: "要確認", loading: "ローカル信号を取得中…", note: "アップロード不要・ブラウザ内で完結" },
-	ko: { badge: "로컬 실시간 점검", heading: "브라우저 신호 빠른 진단", cta: "7종 진단 랩 열기", canvas: "Canvas", webgl: "WebGL GPU", tz: "시간대 / 언어", wd: "WebDriver", ok: "정상", warn: "확인", loading: "로컬 신호 확인 중…", note: "업로드 없음 · 브라우저 내 로컬 실행" },
-	es: { badge: "Comprobación en vivo", heading: "Diagnóstico rápido del navegador", cta: "Abrir laboratorio (7 herramientas)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Zona / Idioma", wd: "WebDriver", ok: "Coherente", warn: "Revisar", loading: "Leyendo señales locales…", note: "Señales locales + comprobación IP en vivo" },
-	pt: { badge: "Teste ao vivo", heading: "Verificação rápida do navegador", cta: "Abrir laboratório (7 ferramentas)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Fuso / Idioma", wd: "WebDriver", ok: "Consistente", warn: "Verificar", loading: "Lendo sinais locais…", note: "Sinais locais + verificação de IP ao vivo" },
-	ru: { badge: "Онлайн-проверка", heading: "Быстрая диагностика браузера", cta: "Открыть лабораторию (7 инструментов)", canvas: "Canvas", webgl: "WebGL GPU", tz: "Часовой пояс", wd: "WebDriver", ok: "Совпадает", warn: "Проверить", loading: "Чтение локальных сигналов…", note: "Локальные сигналы и онлайн-проверка IP" }
+	"zh-cn": { badge: "LIVE TELEMETRY · 11 套离线库", heading: "当前浏览器与出口 IP 实时遥测", cta: "打开 8 合 1 诊断指挥台", canvas: "Canvas", webgl: "WebGL GPU", tz: "时区 / 语言", wd: "WebDriver", ok: "正常", warn: "需留意", loading: "正在探测本机与出口信号…", note: "本地 9 维采集 + /fpapi/ 实时 IP 纯净度，不留存结果" },
+	en: { badge: "LIVE TELEMETRY · 11 OFFLINE DBS", heading: "Real-time browser & IP telemetry", cta: "Open 8-in-1 Command Lab", canvas: "Canvas", webgl: "WebGL GPU", tz: "Timezone / Lang", wd: "WebDriver", ok: "OK", warn: "Alert", loading: "Probing local & exit signals…", note: "9-vector local scan + live /fpapi/ IP purity check; zero logs stored" },
+	ja: { badge: "LIVE TELEMETRY", heading: "ブラウザ・IP リアルタイム診断", cta: "8-in-1 診断ラボを開く", canvas: "Canvas", webgl: "WebGL GPU", tz: "タイムゾーン", wd: "WebDriver", ok: "正常", warn: "要確認", loading: "ローカル信号を取得中…", note: "アップロード不要・リアルタイム判定" },
+	ko: { badge: "LIVE TELEMETRY", heading: "실시간 브라우저 & IP 텔레메트리", cta: "8-in-1 진단 랩 열기", canvas: "Canvas", webgl: "WebGL GPU", tz: "시간대 / 언어", wd: "WebDriver", ok: "정상", warn: "확인", loading: "로컬 신호 확인 중…", note: "업로드 없음 · 실시간 진단" },
+	es: { badge: "LIVE TELEMETRY", heading: "Telemetría en vivo de navegador e IP", cta: "Abrir lab 8 en 1", canvas: "Canvas", webgl: "WebGL GPU", tz: "Zona / Idioma", wd: "WebDriver", ok: "OK", warn: "Alerta", loading: "Sondeando señales…", note: "Diagnóstico local + pureza de IP en vivo" },
+	pt: { badge: "LIVE TELEMETRY", heading: "Telemetria ao vivo de navegador e IP", cta: "Abrir lab 8 em 1", canvas: "Canvas", webgl: "WebGL GPU", tz: "Fuso / Idioma", wd: "WebDriver", ok: "OK", warn: "Alerta", loading: "Coletando sinais…", note: "Diagnóstico local + pureza de IP ao vivo" },
+	ru: { badge: "LIVE TELEMETRY", heading: "Телеметрия браузера и IP в реальном времени", cta: "Открыть 8-в-1 лабораторию", canvas: "Canvas", webgl: "WebGL GPU", tz: "Часовой пояс", wd: "WebDriver", ok: "OK", warn: "Риск", loading: "Сбор сигналов…", note: "Локальные пробы + онлайн-проверка IP" }
 };
 
 export function QuickFingerprintBanner({ locale = "en" }: { locale?: Locale }) {
@@ -104,14 +105,21 @@ export function QuickFingerprintBanner({ locale = "en" }: { locale?: Locale }) {
 			const isBadGpu = /swiftshader|llvmpipe/.test(rLower)
 				|| (/mac/.test(platLower) && /direct3d|d3d11/.test(rLower))
 				|| (/win/.test(platLower) && /apple m[1-9]|apple gpu/.test(rLower));
+			const wd = Boolean(navigator.webdriver);
+			const canvasStable = h1 === h2;
+			let quickScore = 100;
+			if (!canvasStable) quickScore -= 15;
+			if (isBadGpu) quickScore -= 20;
+			if (wd) quickScore -= 25;
 			setSignals({
-				canvasStable: h1 === h2,
+				canvasStable,
 				canvasHash: h1,
 				webglOk: !isBadGpu,
-				webglRenderer: renderer.length > 34 ? `${renderer.slice(0, 32)}…` : renderer,
+				webglRenderer: renderer.length > 26 ? `${renderer.slice(0, 24)}…` : renderer,
 				timeZone: localTz,
 				language: navigator.language || "unknown",
-				webdriver: Boolean(navigator.webdriver)
+				webdriver: wd,
+				quickScore: Math.max(0, quickScore)
 			});
 		}, 60);
 
@@ -143,87 +151,96 @@ export function QuickFingerprintBanner({ locale = "en" }: { locale?: Locale }) {
 		};
 	}, []);
 
+	const ringScore = liveIp?.score !== null && liveIp?.score !== undefined && signals
+		? Math.round((signals.quickScore + liveIp.score) / 2)
+		: (signals?.quickScore ?? 0);
+	const ringColor = ringScore >= 85 ? "#10b981" : ringScore >= 65 ? "#f59e0b" : "#f43f5e";
+	const circ = 2 * Math.PI * 26;
+	const dashOffset = circ * (1 - ringScore / 100);
+
 	const pill = (ok: boolean) => (
 		<span className={cn(
-			"inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium",
-			ok ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-amber-500/12 text-amber-700 dark:text-amber-400"
+			"inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold",
+			ok ? "bg-emerald-500/12 text-emerald-400" : "bg-amber-500/12 text-amber-400"
 		)}>
-			{ok ? <ShieldCheck className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
+			{ok ? <ShieldCheck className="h-2.5 w-2.5" /> : <AlertTriangle className="h-2.5 w-2.5" />}
 			{ok ? c.ok : c.warn}
 		</span>
 	);
 
 	return (
-		<div className="mx-auto mt-10 w-full max-w-4xl rounded-2xl border border-primary/25 bg-card/95 p-4 text-left shadow-[0_12px_36px_-22px_rgb(37_99_235/0.35)] sm:p-5" data-testid="quick-fp-banner">
-			<div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
+		<div className="bento-card mx-auto mt-10 w-full max-w-5xl rounded-2xl p-4 text-left sm:p-5" data-testid="quick-fp-banner">
+			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-3">
 				<div className="flex flex-wrap items-center gap-2">
-					<span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-primary">
+					<span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-primary uppercase">
 						<Activity className="h-3 w-3" />
 						{c.badge}
 					</span>
 					<span className="text-sm font-semibold tracking-tight">{c.heading}</span>
 				</div>
-				<Link href={`${localePath(locale, "tools")}#interactive-lab`} className={cn(buttonVariants({ size: "sm" }), "h-8 rounded-full px-3.5 text-xs")}>
+				<Link href={`${localePath(locale, "tools")}#interactive-lab`} className={cn(buttonVariants({ size: "sm" }), "h-8 rounded-full px-4 text-xs font-semibold shadow-[0_0_20px_-6px_var(--primary)]")}>
 					{c.cta}
 					<ArrowRight className="ml-1.5 h-3.5 w-3.5" />
 				</Link>
 			</div>
 
 			{!signals ? (
-				<p className="pt-3 text-xs text-muted-foreground">{c.loading}</p>
+				<p className="pt-4 font-mono text-xs text-muted-foreground">{c.loading}</p>
 			) : (
-				<div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-					<div className="rounded-xl border bg-background px-3 py-2.5">
-						<div className="flex items-center justify-between gap-2">
-							<span className="text-[11px] font-medium text-muted-foreground">{c.canvas}</span>
-							{pill(signals.canvasStable)}
-						</div>
-						<p className="mt-1 truncate font-mono text-xs font-medium">{signals.canvasHash}</p>
+				<div className="mt-3.5 grid items-center gap-3 md:grid-cols-[88px_1fr]">
+					<div className="relative mx-auto flex h-16 w-16 items-center justify-center md:h-[72px] md:w-[72px]">
+						<svg viewBox="0 0 64 64" className="h-full w-full -rotate-90">
+							<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="5" />
+							<circle cx="32" cy="32" r="26" fill="none" stroke={ringColor} strokeWidth="5" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={dashOffset} className="transition-all duration-500" />
+						</svg>
+						<span className="absolute font-mono text-base font-bold tabular-nums" style={{ color: ringColor }}>{ringScore}</span>
 					</div>
-					<div className="rounded-xl border bg-background px-3 py-2.5">
-						<div className="flex items-center justify-between gap-2">
-							<span className="text-[11px] font-medium text-muted-foreground">{c.webgl}</span>
-							{pill(signals.webglOk)}
+					<div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+						<div className="rounded-xl border border-border/70 bg-background/60 px-3 py-2">
+							<div className="flex items-center justify-between gap-2">
+								<span className="text-[10px] font-medium text-muted-foreground uppercase">{c.canvas}</span>
+								{pill(signals.canvasStable)}
+							</div>
+							<p className="mt-1 truncate font-mono text-xs font-medium">{signals.canvasHash}</p>
 						</div>
-						<p className="mt-1 truncate font-mono text-xs font-medium">{signals.webglRenderer}</p>
-					</div>
-					<div className="rounded-xl border bg-background px-3 py-2.5">
-						<span className="text-[11px] font-medium text-muted-foreground">{c.tz}</span>
-						<p className="mt-1 truncate font-mono text-xs font-medium">{signals.timeZone} · {signals.language}</p>
-					</div>
-					<div className="rounded-xl border bg-background px-3 py-2.5">
-						<div className="flex items-center justify-between gap-2">
-							<span className="text-[11px] font-medium text-muted-foreground">{c.wd}</span>
-							{pill(!signals.webdriver)}
+						<div className="rounded-xl border border-border/70 bg-background/60 px-3 py-2">
+							<div className="flex items-center justify-between gap-2">
+								<span className="text-[10px] font-medium text-muted-foreground uppercase">{c.webgl}</span>
+								{pill(signals.webglOk)}
+							</div>
+							<p className="mt-1 truncate font-mono text-xs font-medium">{signals.webglRenderer}</p>
 						</div>
-						<p className="mt-1 font-mono text-xs font-medium">{String(signals.webdriver)}</p>
+						<div className="rounded-xl border border-border/70 bg-background/60 px-3 py-2">
+							<span className="text-[10px] font-medium text-muted-foreground uppercase">{c.tz}</span>
+							<p className="mt-1 truncate font-mono text-xs font-medium">{signals.timeZone} · {signals.language}</p>
+						</div>
+						<div className="rounded-xl border border-border/70 bg-background/60 px-3 py-2">
+							<div className="flex items-center justify-between gap-2">
+								<span className="text-[10px] font-medium text-muted-foreground uppercase">{c.wd}</span>
+								{pill(!signals.webdriver)}
+							</div>
+							<p className="mt-1 font-mono text-xs font-medium">{String(signals.webdriver)}</p>
+						</div>
 					</div>
 				</div>
 			)}
+
 			{liveIp && (
-				<div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/25 bg-primary/5 px-3 py-2 text-xs" data-testid="quick-ip-row">
+				<div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/25 bg-primary/8 px-3.5 py-2 text-xs" data-testid="quick-ip-row">
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono">
 						<span className="font-semibold text-foreground">IP: {liveIp.ip}</span>
 						{liveIp.country && <span className="text-muted-foreground">{liveIp.country}</span>}
-						{liveIp.type && <span className="uppercase text-muted-foreground">{liveIp.type}</span>}
+						{liveIp.type && <span className="text-primary uppercase">{liveIp.type}</span>}
 					</div>
 					<div className="flex flex-wrap items-center gap-2">
 						{liveIp.score !== null && (
-							<span className={cn(
-								"rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold",
-								liveIp.score >= 70 ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-amber-500/12 text-amber-700 dark:text-amber-400"
-							)}>
+							<span className={cn("rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold", liveIp.score >= 70 ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-400")}>
 								{locale === "zh-cn" ? `纯净度 ${liveIp.score}/100` : `Purity ${liveIp.score}/100`}
 							</span>
 						)}
 						{liveIp.tzMatch !== null && (
-							<span className={cn(
-								"rounded-full px-2 py-0.5 text-[11px] font-medium",
-								liveIp.tzMatch ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-amber-500/12 text-amber-700 dark:text-amber-400"
-							)}>
-								{liveIp.tzMatch
-									? (locale === "zh-cn" ? "IP 与时区一致" : "TZ aligned")
-									: (locale === "zh-cn" ? `时区偏差 (${liveIp.ipTz})` : `TZ mismatch (${liveIp.ipTz})`)}
+							<span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", liveIp.tzMatch ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-400")}>
+								{liveIp.tzMatch ? (locale === "zh-cn" ? "IP 与时区一致" : "TZ aligned") : (locale === "zh-cn" ? `时区偏差 (${liveIp.ipTz})` : `TZ mismatch (${liveIp.ipTz})`)}
 							</span>
 						)}
 					</div>

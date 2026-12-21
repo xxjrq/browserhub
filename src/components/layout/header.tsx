@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 export function Header() {
 	const [open, setOpen] = useState(false);
-	const [dark, setDark] = useState(false);
+	const [dark, setDark] = useState(true);
 	const pathname = usePathname();
 	const isLocalized = locales.some(locale => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`));
 	const locale = localeFromPath(pathname);
@@ -41,8 +41,7 @@ export function Header() {
 
 	useEffect(() => {
 		const saved = window.localStorage.getItem("browsertools-theme");
-		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-		const enabled = saved ? saved === "dark" : prefersDark;
+		const enabled = saved ? saved === "dark" : true;
 		window.requestAnimationFrame(() => setDark(enabled));
 	}, []);
 	useEffect(() => { document.documentElement.classList.toggle("dark", dark); }, [dark]);
@@ -56,12 +55,12 @@ export function Header() {
 
 	const isActive = (path: string) => pathname === hrefFor(path) || pathname.startsWith(`${hrefFor(path).replace(/\/$/, "")}/`);
 
-	return <header className="sticky top-0 z-50 w-full border-b bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+	return <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
 		<div className="container flex h-14 items-center justify-between gap-4">
 			<Link href={homeHref} className="group flex min-w-0 shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-				<Image src="/brand/browserhub-mark.svg" alt="" width={28} height={28} priority className="rounded-lg shadow-sm transition-transform duration-200 group-hover:scale-105" />
+				<Image src="/brand/browserhub-mark.svg" alt="" width={28} height={28} priority className="rounded-lg ring-1 ring-white/10 transition-transform duration-200 group-hover:scale-105" />
 				<span className="truncate text-[16px] font-bold tracking-tight">Browser<span className="text-primary">Hub</span></span>
-				<span className="hidden rounded-full border bg-muted/60 px-2 py-0.5 font-mono text-[10px] tracking-wider text-muted-foreground uppercase lg:inline">Lab & DB</span>
+				<span className="hidden rounded-full border border-primary/25 bg-primary/8 px-2 py-0.5 font-mono text-[10px] tracking-wider text-primary uppercase lg:inline">Lab & DB</span>
 			</Link>
 			<nav className="hidden items-center gap-0.5 md:flex" aria-label={a11yText.mainNav}>
 				{navigation.map(item => (
@@ -80,7 +79,10 @@ export function Header() {
 				))}
 			</nav>
 			<div className="flex items-center gap-1.5">
-				<Link href={`${hrefFor("tools")}#interactive-lab`} className={cn(buttonVariants({ size: "sm" }), "hidden h-8 whitespace-nowrap rounded-full px-3 text-xs font-medium md:inline-flex")}>{locale === "zh-cn" ? "在线检测" : "Free Lab"}</Link>
+				<Link href={`${hrefFor("tools")}#interactive-lab`} className={cn(buttonVariants({ size: "sm" }), "hidden h-8 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold shadow-[0_0_20px_-6px_var(--primary)] md:inline-flex")}>
+					<span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" aria-hidden="true" />
+					{locale === "zh-cn" ? "在线检测" : "Free Lab"}
+				</Link>
 				<Link href={hrefFor("browsers")} className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "hidden text-muted-foreground hover:text-foreground md:inline-flex")} aria-label={labels.browsers}><Search className="h-[18px] w-[18px]" /></Link>
 				<details className="relative hidden md:block">
 					<summary className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "list-none cursor-pointer text-muted-foreground hover:text-foreground")} aria-label={a11yText.language}><Languages className="h-[18px] w-[18px]" /></summary>

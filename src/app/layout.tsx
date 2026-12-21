@@ -72,8 +72,9 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="zh-CN" suppressHydrationWarning>
+		<html lang="zh-CN" className="dark" suppressHydrationWarning>
 			<body className={`${inter.variable} ${geistMono.variable} font-sans antialiased`}>
+				<script dangerouslySetInnerHTML={{ __html: `(function(){try{if(localStorage.getItem("browsertools-theme")==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){}})();` }} />
 				{process.env.NODE_ENV === "production" && <Script id="baidu-analytics" strategy="afterInteractive">{`var _hmt = _hmt || [];
 (function() {
   var h = window.location.hostname;
