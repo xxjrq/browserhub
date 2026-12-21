@@ -83,6 +83,19 @@ export default function RootLayout({
   var s = document.getElementsByTagName("script")[0];
   s.parentNode.insertBefore(hm, s);
 })();`}</Script>}
+				{process.env.NODE_ENV === "production" && <Script id="ga4-analytics" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+window.gtag = gtag;
+(function() {
+  var h = window.location.hostname;
+  if (h !== "browserhub.co" && h !== "www.browserhub.co") return;
+  var gs = document.createElement("script");
+  gs.async = true;
+  gs.src = "https://www.googletagmanager.com/gtag/js?id=G-SD1VPFHTEX";
+  document.head.appendChild(gs);
+  gtag("js", new Date());
+  gtag("config", "G-SD1VPFHTEX");
+})();`}</Script>}
 				<DocumentLanguage />
 				<EngagementTracking />
 				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
