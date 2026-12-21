@@ -36,8 +36,7 @@ export function ResourceIcon({ name, src, website, size = 40, className, alt }: 
 	const domain = getDomain(website);
 	const sources = [
 		src,
-		domain ? `https://${domain}/favicon.ico` : undefined,
-		domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : undefined
+		!src && domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : undefined
 	].filter((value): value is string => Boolean(value));
 	const remote = sources[sourceIndex];
 	const showImage = Boolean(remote);

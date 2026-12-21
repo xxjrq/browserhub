@@ -13,7 +13,7 @@ import { infoFaq } from "@/data/info-sections";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, ExternalLink, Minus, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ExternalLink, Minus, Search, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResourceIcon } from "@/components/resource-icon";
@@ -30,6 +30,9 @@ import { BrowserFingerprintLab } from "@/components/lab/browser-fingerprint-lab"
 import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
 import { FontStackLab } from "@/components/lab/font-stack-lab";
 import { Ja4TlsLab } from "@/components/lab/ja4-tls-lab";
+import { QuickFingerprintBanner } from "@/components/lab/quick-fingerprint-banner";
+import { BrowserDirectoryClient } from "@/components/browser-directory-client";
+import { ComparePickerClient } from "@/components/compare-picker-client";
 import { contentLocales, contentPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { HomePage } from "@/app/page";
@@ -137,28 +140,138 @@ function Home({ locale }: { locale: Locale }) {
 	const coreGuideSlugs = [
 		"best-antidetect-browsers-2026",
 		"free-antidetect-browser-quotas-2026",
+		"antidetect-browser-for-amazon-ecommerce",
+		"antidetect-browser-for-tiktok-facebook-ads",
+		"antidetect-browser-for-crypto-web3-airdrops",
 		"open-source-antidetect-browsers",
-		"browser-fingerprint-testing-checklist",
 		"webrtc-leak-check",
-		"configure-socks5-proxy",
-		"proxy-vs-vpn-vs-antidetect-browser",
-		"chrome-profiles-vs-antidetect-browser"
+		"configure-socks5-proxy"
 	];
 	const homeGuides = coreGuideSlugs.map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 	const featured = browserDisplay(browsers.find(item => item.featured) ?? browsers[0], locale);
+	const featuredRest = browsers.filter(b => b.slug !== featured.slug && ["gologin", "adspower", "multilogin"].includes(b.slug)).slice(0, 3).map(b => browserDisplay(b, locale));
+	const hotCompareSlugs = ["adspower-vs-gologin", "gologin-vs-multilogin", "adspower-vs-multilogin", "dolphin-anty-vs-octo-browser", "camoufox-vs-gologin", "easybr-vs-adspower"];
+	const hotComparisons = hotCompareSlugs.map(slug => comparisons.find(c => c.slug === slug)).filter((c): c is (typeof comparisons)[number] => Boolean(c));
+	const stats = [
+		{ value: `${browsers.length}+`, label: labels.browsers },
+		{ value: `${tools.length}+`, label: labels.tools },
+		{ value: `${technologies.length}+`, label: labels.fingerprint },
+		{ value: `${comparisons.length}+`, label: labels.compare }
+	];
 	const labLinks = [
 		{ href: localePath(locale, "tools") + "#interactive-lab", title: "Fingerprint Lab", desc: "Canvas, WebGL, Audio & Client Hints" },
 		{ href: contentPath(locale, "guides/proxy-format-converter-cidr-checker"), title: "Proxy & /24 CIDR", desc: "Format conversion & subnet overlap" },
 		{ href: contentPath(locale, "guides/cookie-json-netscape-converter-guide"), title: "Cookie Converter", desc: "JSON ↔ Netscape cookies.txt locally" },
 		{ href: contentPath(locale, "guides/ja3-ja4-tls-fingerprint-checker-guide"), title: "JA4 TLS Decoder", desc: "Inspect TLS 1.3 & ALPN h2 traits" }
 	];
-	return <Shell locale={locale} path=""><section className="relative overflow-hidden border-b rounded-2xl border bg-card px-6 py-16 text-center md:px-12 md:py-24"><p className="eyebrow text-primary">BrowserHub · Resource Database</p><h1 className="mx-auto mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{labels.homeTitle}</h1><p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{labels.homeDescription}</p><div className="mt-9 flex flex-wrap justify-center gap-3"><Link href={localePath(locale, "browsers")} className={buttonVariants()}>{labels.browse}<ArrowRight className="ml-2 h-4 w-4" /></Link><Link href={localePath(locale, "tools") + "#interactive-lab"} className={buttonVariants({ variant: "outline" })}>{labels.tools}</Link></div></section><section className="mt-10"><div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.tools}</h2><Link href={localePath(locale, "tools") + "#interactive-lab"} className="text-sm text-primary hover:underline">{labels.browse} →</Link></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{labLinks.map(item => <Link key={item.href} href={item.href} className="rounded-xl border border-primary/25 bg-card p-4 transition-colors hover:border-primary"><h3 className="font-semibold text-sm">{item.title}</h3><p className="mt-1 text-xs text-muted-foreground">{item.desc}</p></Link>)}</div></section><section className="mt-12"><div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.browsers}</h2><Link href={localePath(locale, "browsers")} className="text-sm text-muted-foreground hover:text-primary">{labels.browse} →</Link></div><Link href={localePath(locale, `browsers/${featured.slug}`)} className="grid gap-5 rounded-xl border border-primary/30 bg-card p-6 transition-colors hover:border-primary/60 md:grid-cols-[auto_1fr_auto] md:items-center"><ResourceIcon name={featured.name} src={featured.icon} website={featured.website} size={56} /><div><div className="flex flex-wrap items-center gap-2"><h3 className="text-xl font-semibold">{featured.name}</h3><Star className="h-4 w-4 fill-primary text-primary" /><StatusBadge status={featured.status} locale={locale} /></div><p className="mt-2 leading-7 text-muted-foreground">{localizedResourceDescription(locale, "browsers", featured)}</p></div><div className="text-right"><p className="font-mono font-medium">{featured.price}</p><p className="mt-1 text-xs text-muted-foreground">{featured.free}</p></div></Link></section><section className="mt-12"><h2 className="text-xl font-semibold">{labels.browseByCategory}</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[["browsers", labels.browsers, browsers.length], ["tools", labels.tools, tools.length], ["fingerprint", labels.fingerprint, technologies.length], ["compare", labels.compare, comparisons.length]].map(([path, title, count]) => <Link key={path} href={localePath(locale, path as string)} className="rounded-xl border bg-card p-5 transition-colors hover:border-foreground/30"><p className="font-mono text-3xl font-medium">{count}+</p><h3 className="mt-3 font-semibold">{title}</h3><p className="mt-1 text-sm text-muted-foreground">{labels.browse}</p></Link>)}</div></section><section className="mt-12"><h2 className="text-xl font-semibold">{labels.guides}</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{homeGuides.map(guide => <Link key={guide.slug} href={contentPath(locale, `guides/${guide.slug}`)} className="rounded-xl border p-5 hover:border-primary"><h3 className="font-semibold">{localizedGuideCopy(locale, guide.slug, guide).title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{localizedGuideCopy(locale, guide.slug, guide).description}</p></Link>)}</div></section></Shell>;
+	return <div className="flex flex-col">
+		<section className="relative overflow-hidden border-b">
+			<div className="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true" />
+			<div className="container relative flex flex-col items-center py-16 text-center md:py-24">
+				<p className="eyebrow inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5">
+					<span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+					BrowserHub · Anti-Detect Browser Database
+				</p>
+				<h1 className="mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">{labels.homeTitle}</h1>
+				<p className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{labels.homeDescription}</p>
+				<form action={localePath(locale, "browsers")} method="get" className="mt-8 flex w-full max-w-xl items-center gap-2">
+					<div className="relative flex-1">
+						<Search className="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+						<input name="q" type="search" placeholder="AdsPower, GoLogin, Camoufox…" aria-label={labels.browsers} className="h-12 w-full rounded-xl border bg-card pr-3 pl-11 text-sm shadow-sm outline-none focus-visible:border-primary/50 focus-visible:ring-4 focus-visible:ring-primary/10" />
+					</div>
+					<button type="submit" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-xl px-5")}>{labels.browse}</button>
+				</form>
+				<dl className="mt-10 grid w-full max-w-3xl grid-cols-2 gap-y-6 border-t pt-8 sm:grid-cols-4 sm:divide-x sm:divide-border">
+					{stats.map(stat => <div key={stat.label} className="px-3"><dd className="font-mono text-2xl font-semibold tracking-tight md:text-3xl">{stat.value}</dd><dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt></div>)}
+				</dl>
+				<QuickFingerprintBanner locale={locale} />
+			</div>
+		</section>
+
+		<div className="container py-14 space-y-14">
+			<section>
+				<div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.tools}</h2><Link href={localePath(locale, "tools") + "#interactive-lab"} className="text-sm text-primary hover:underline">{labels.browse} →</Link></div>
+				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{labLinks.map(item => <Link key={item.href} href={item.href} className="rounded-xl border border-primary/25 bg-card p-4 transition-colors hover:border-primary"><h3 className="text-sm font-semibold">{item.title}</h3><p className="mt-1 text-xs text-muted-foreground">{item.desc}</p></Link>)}</div>
+			</section>
+
+			<section>
+				<div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.browsers}</h2><Link href={localePath(locale, "browsers")} className="text-sm text-muted-foreground hover:text-primary">{labels.browse} →</Link></div>
+				<Link href={localePath(locale, `browsers/${featured.slug}`)} className="mb-5 grid gap-5 rounded-xl border border-primary/30 bg-card p-6 transition-colors hover:border-primary/60 md:grid-cols-[auto_1fr_auto] md:items-center">
+					<ResourceIcon name={featured.name} src={featured.icon} website={featured.website} size={56} />
+					<div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><h3 className="text-xl font-semibold">{featured.name}</h3><Star className="h-4 w-4 fill-primary text-primary" /><StatusBadge status={featured.status} locale={locale} /></div><p className="mt-2 leading-7 text-muted-foreground">{localizedResourceDescription(locale, "browsers", featured)}</p></div>
+					<div className="text-right"><p className="font-mono font-medium">{featured.price}</p><p className="mt-1 text-xs text-muted-foreground">{featured.free}</p></div>
+				</Link>
+				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					{featuredRest.map(browser => <Link key={browser.slug} href={localePath(locale, `browsers/${browser.slug}`)} className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card p-5 transition-colors hover:border-primary/40"><div className="flex items-start gap-3"><ResourceIcon name={browser.name} src={browser.icon} website={browser.website} size={40} /><div className="min-w-0 flex-1"><h3 className="truncate font-semibold">{browser.name}</h3><p className="truncate font-mono text-[11px] text-muted-foreground">{browser.engine}</p></div><StatusBadge status={browser.status} locale={locale} /></div><p className="mt-3 line-clamp-2 flex-1 text-sm text-muted-foreground">{localizedResourceDescription(locale, "browsers", browser)}</p><p className="mt-3 border-t pt-2.5 font-mono text-xs text-muted-foreground">{browser.price}</p></Link>)}
+				</div>
+			</section>
+
+			<section>
+				<div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.compare}</h2><Link href={localePath(locale, "compare")} className="text-sm text-muted-foreground hover:text-primary">{labels.browse} →</Link></div>
+				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+					{hotComparisons.map(comparison => {
+						const [slugA, slugB] = comparison.browsers;
+						const browserA = browsers.find(b => b.slug === slugA);
+						const browserB = browsers.find(b => b.slug === slugB);
+						return <Link key={comparison.slug} href={localePath(locale, `compare/${comparison.slug}`)} className="group flex min-w-0 items-center gap-3 overflow-hidden rounded-xl border bg-card p-4 transition-colors hover:border-primary/40">
+							<span className="flex shrink-0 -space-x-2">{browserA && <ResourceIcon name={browserA.name} src={browserA.icon} website={browserA.website} size={32} className="ring-2 ring-card" />}{browserB && <ResourceIcon name={browserB.name} src={browserB.icon} website={browserB.website} size={32} className="ring-2 ring-card" />}</span>
+							<span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{comparison.title}</span><span className="mt-0.5 block truncate text-xs text-muted-foreground">{localizedResourceDescription(locale, "compare", comparison)}</span></span>
+							<ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/50 group-hover:text-primary" />
+						</Link>;
+					})}
+				</div>
+			</section>
+
+			<section>
+				<div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.fingerprint}</h2><Link href={localePath(locale, "fingerprint")} className="text-sm text-muted-foreground hover:text-primary">{labels.browse} →</Link></div>
+				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+					{technologies.map(tech => <Link key={tech.slug} href={localePath(locale, `fingerprint/${tech.slug}`)} className="rounded-lg border bg-card p-3 transition-colors hover:border-primary/40"><p className="truncate font-mono text-sm font-medium">{tech.name}</p><p className="mt-0.5 truncate text-[11px] text-muted-foreground">{fingerprintCategoryLabel(locale, tech.category)}</p></Link>)}
+				</div>
+			</section>
+
+			<section>
+				<div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.guides}</h2><Link href={localePath(locale, "guides")} className="text-sm text-muted-foreground hover:text-primary">{labels.browse} →</Link></div>
+				<div className="grid gap-4 sm:grid-cols-2">{homeGuides.map(guide => <Link key={guide.slug} href={contentPath(locale, `guides/${guide.slug}`)} className="rounded-xl border bg-card p-5 transition-colors hover:border-primary/40"><h3 className="font-semibold">{localizedGuideCopy(locale, guide.slug, guide).title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{localizedGuideCopy(locale, guide.slug, guide).description}</p></Link>)}</div>
+			</section>
+		</div>
+	</div>;
 }
 
 function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 	const labels = t(locale);
 	const config = kind === "browsers" ? { title: labels.browsers, intro: labels.browserIntro, items: browsers, eyebrow: "Database / Browsers" } : kind === "tools" ? { title: labels.tools, intro: labels.toolIntro, items: tools, eyebrow: "Database / Tools" } : kind === "fingerprint" ? { title: labels.fingerprint, intro: labels.fingerprintIntro, items: technologies, eyebrow: "Knowledge / Fingerprint" } : kind === "guides" ? { title: labels.guides, intro: labels.guideIntro, items: guides, eyebrow: "Knowledge / Guides" } : { title: labels.compare, intro: labels.compareIntro, items: comparisons, eyebrow: "Database / Compare" };
-	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{kind === "tools" && <WorkbenchLab locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div></Shell>;
+	if (kind === "browsers") {
+		const dirItems = browsers.map(raw => {
+			const b = browserDisplay(raw, locale);
+			return {
+				slug: b.slug,
+				name: b.name,
+				website: b.website,
+				icon: b.icon,
+				status: b.status,
+				type: b.type,
+				description: localizedResourceDescription(locale, "browsers", b),
+				free: b.free,
+				price: b.price,
+				platforms: b.platforms,
+				engine: b.engine,
+				api: b.api,
+				automation: b.automation,
+				href: contentPath(locale, `browsers/${b.slug}`),
+				badgeLabel: b.engine,
+				detailsLabel: labels.details
+			};
+		});
+		return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} /><BrowserDirectoryClient items={dirItems} locale={locale} /></Shell>;
+	}
+	const compareOptions = kind === "compare" ? comparisons.map(c => ({
+		slug: c.slug,
+		title: c.title,
+		left: browsers.find(b => b.slug === c.browsers[0])?.name ?? c.browsers[0],
+		right: browsers.find(b => b.slug === c.browsers[1])?.name ?? c.browsers[1],
+		href: contentPath(locale, `compare/${c.slug}`)
+	})) : [];
+	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{kind === "tools" && <WorkbenchLab locale={locale} />}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div></Shell>;
 }
 
 function InfoRoute({ locale, kind }: { locale: Locale; kind: "about" | "contact" | "privacy" }) {

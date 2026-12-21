@@ -8,6 +8,7 @@ import { ResourceIcon } from "@/components/resource-icon";
 import { SectionHeader } from "@/components/section-header";
 import { StatusBadge } from "@/components/status-badge";
 import { Rating } from "@/components/rating";
+import { QuickFingerprintBanner } from "@/components/lab/quick-fingerprint-banner";
 import { cn } from "@/lib/utils";
 
 const categories = [
@@ -95,6 +96,7 @@ export function HomePage() {
 							</div>
 						))}
 					</dl>
+					<QuickFingerprintBanner locale="zh-cn" />
 				</div>
 			</section>
 

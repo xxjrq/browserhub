@@ -6,7 +6,7 @@ export const guideSeries = [
 			en: { title: "Choose a fingerprint browser", description: "Define the job, compare product types, and decide which browser is worth a trial." },
 			"zh-cn": { title: "指纹浏览器选型系列", description: "从实际任务出发，了解产品类别、免费与开源边界，再决定试用哪款浏览器。" }
 		},
-		slugs: ["best-antidetect-browsers-2026", "free-antidetect-browser-quotas-2026", "how-to-choose-antidetect-browser", "free-antidetect-browser", "open-source-antidetect-browsers", "patchright-vs-nodriver-vs-camoufox-antidetect", "antidetect-browser-macos", "chrome-profiles-vs-antidetect-browser"]
+		slugs: ["best-antidetect-browsers-2026", "free-antidetect-browser-quotas-2026", "antidetect-browser-for-amazon-ecommerce", "antidetect-browser-for-tiktok-facebook-ads", "antidetect-browser-for-crypto-web3-airdrops", "antidetect-browsers-for-linux-and-android", "how-to-choose-antidetect-browser", "free-antidetect-browser", "open-source-antidetect-browsers", "patchright-vs-nodriver-vs-camoufox-antidetect", "antidetect-browser-macos", "chrome-profiles-vs-antidetect-browser"]
 	},
 	{
 		id: "environment-detection",

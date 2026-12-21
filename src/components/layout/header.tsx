@@ -20,12 +20,22 @@ export function Header() {
 	const rawResourcePath = isLocalized ? pathname.replace(/^\/(zh-cn|en|ja|ko|es|pt|ru)\/?/, "").replace(/^\/+|\/+$/g, "") : pathname.replace(/^\/+|\/+$/g, "");
 	const resourcePath = /^(browsers|tools|fingerprint|guides|compare|about|contact|privacy)(\/|$)/.test(rawResourcePath) ? rawResourcePath : "";
 	const homeHref = isLocalized ? localePath(locale) : "/";
+	const navShortByLocale: Record<string, { browsers: string; tools: string; fingerprint: string; guides: string; compare: string }> = {
+		"zh-cn": { browsers: "指纹浏览器", tools: "检测工具", fingerprint: "指纹技术", guides: "指南教程", compare: "浏览器对比" },
+		en: { browsers: "Browsers", tools: "Tools", fingerprint: "Fingerprint", guides: "Guides", compare: "Compare" },
+		ja: { browsers: "ブラウザ", tools: "ツール", fingerprint: "指紋技術", guides: "ガイド", compare: "比較" },
+		ko: { browsers: "브라우저", tools: "도구", fingerprint: "핑거프린트", guides: "가이드", compare: "비교" },
+		es: { browsers: "Navegadores", tools: "Herramientas", fingerprint: "Huella", guides: "Guías", compare: "Comparar" },
+		pt: { browsers: "Navegadores", tools: "Ferramentas", fingerprint: "Fingerprint", guides: "Guias", compare: "Comparar" },
+		ru: { browsers: "Браузеры", tools: "Инструменты", fingerprint: "Отпечатки", guides: "Гиды", compare: "Сравнение" }
+	};
+	const navShort = navShortByLocale[locale] ?? navShortByLocale.en;
 	const navigation = [
-		{ name: labels.browsers, path: "browsers" },
-		{ name: labels.tools, path: "tools" },
-		{ name: labels.fingerprint, path: "fingerprint" },
-		{ name: labels.guides, path: "guides" },
-		{ name: labels.compare, path: "compare" }
+		{ name: navShort.browsers, path: "browsers" },
+		{ name: navShort.tools, path: "tools" },
+		{ name: navShort.fingerprint, path: "fingerprint" },
+		{ name: navShort.guides, path: "guides" },
+		{ name: navShort.compare, path: "compare" }
 	];
 	const hrefFor = (path: string) => isLocalized ? localePath(locale, path) : `/${path}/`;
 
@@ -48,10 +58,10 @@ export function Header() {
 
 	return <header className="sticky top-0 z-50 w-full border-b bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
 		<div className="container flex h-14 items-center justify-between gap-4">
-			<Link href={homeHref} className="flex min-w-0 shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-				<Image src="/brand/browserhub-mark.svg" alt="" width={24} height={24} priority />
-				<span className="truncate text-[15px] font-semibold tracking-tight">BrowserHub</span>
-				<span className="hidden font-mono text-[10px] tracking-widest text-muted-foreground uppercase lg:inline">Resource Database</span>
+			<Link href={homeHref} className="group flex min-w-0 shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+				<Image src="/brand/browserhub-mark.svg" alt="" width={28} height={28} priority className="rounded-lg shadow-sm transition-transform duration-200 group-hover:scale-105" />
+				<span className="truncate text-[16px] font-bold tracking-tight">Browser<span className="text-primary">Hub</span></span>
+				<span className="hidden rounded-full border bg-muted/60 px-2 py-0.5 font-mono text-[10px] tracking-wider text-muted-foreground uppercase lg:inline">Lab & DB</span>
 			</Link>
 			<nav className="hidden items-center gap-0.5 md:flex" aria-label={a11yText.mainNav}>
 				{navigation.map(item => (
@@ -60,7 +70,7 @@ export function Header() {
 						href={hrefFor(item.path)}
 						aria-current={isActive(item.path) ? "page" : undefined}
 						className={cn(
-							"relative rounded-md px-3 py-1.5 text-sm transition-colors duration-150",
+							"relative whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors duration-150",
 							isActive(item.path) ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
 						)}
 					>
@@ -69,7 +79,8 @@ export function Header() {
 					</Link>
 				))}
 			</nav>
-			<div className="flex items-center gap-1">
+			<div className="flex items-center gap-1.5">
+				<Link href={`${hrefFor("tools")}#interactive-lab`} className={cn(buttonVariants({ size: "sm" }), "hidden h-8 whitespace-nowrap rounded-full px-3 text-xs font-medium md:inline-flex")}>{locale === "zh-cn" ? "在线检测" : "Free Lab"}</Link>
 				<Link href={hrefFor("browsers")} className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "hidden text-muted-foreground hover:text-foreground md:inline-flex")} aria-label={labels.browsers}><Search className="h-[18px] w-[18px]" /></Link>
 				<details className="relative hidden md:block">
 					<summary className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "list-none cursor-pointer text-muted-foreground hover:text-foreground")} aria-label={a11yText.language}><Languages className="h-[18px] w-[18px]" /></summary>

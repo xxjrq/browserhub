@@ -1,9 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">BrowserHub</title>
-  <desc id="desc">Browser window with fingerprint lines</desc>
-  <rect x="5" y="8" width="54" height="48" rx="13" fill="none" stroke="#2563EB" stroke-width="5"/>
-  <path d="M7 22h50" stroke="#2563EB" stroke-width="4"/>
-  <circle cx="16" cy="15" r="2" fill="#2563EB"/>
-  <circle cx="23" cy="15" r="2" fill="#2563EB"/>
-  <path d="M32 29c-7 0-12 5-12 12m12-7c-4 0-7 3-7 7m7-2c-1 0-2 1-2 2m2-12c7 0 12 5 12 12m-12-7c4 0 7 3 7 7m-7-2c1 0 2 1 2 2" fill="none" stroke="#2563EB" stroke-linecap="round" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="bh-mark-title bh-mark-desc">
+  <title id="bh-mark-title">BrowserHub</title>
+  <desc id="bh-mark-desc">Shield-hexagon browser mark with luminous fingerprint iris rings</desc>
+  <defs>
+    <linearGradient id="bh-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1224"/>
+      <stop offset="55%" stop-color="#111D3B"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="bh-glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bh-accent" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="bh-ring" x1="20" y1="22" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bh-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bh-glow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M32 11.5L49 20.5V35.2C49 44.1 41.7 50.8 32 53.5C22.3 50.8 15 44.1 15 35.2V20.5L32 11.5Z" fill="#0F172A" fill-opacity="0.55" stroke="url(#bh-accent)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M21.5 34.5C21.5 28.4 26.2 23.5 32 23.5C37.8 23.5 42.5 28.4 42.5 34.5" fill="none" stroke="url(#bh-ring)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M25.5 35.5C25.5 31.3 28.4 28 32 28C35.6 28 38.5 31.3 38.5 35.5C38.5 39.2 36.8 42.2 34.3 44.2" fill="none" stroke="url(#bh-accent)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M29.4 36.2C29.4 34.2 30.6 32.6 32 32.6C33.4 32.6 34.6 34.2 34.6 36.2C34.6 38.8 32.8 41.4 30.2 43.2" fill="none" stroke="#E0F2FE" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="32" cy="36.2" r="2.1" fill="#38BDF8"/>
+  <circle cx="32" cy="36.2" r="1" fill="#FFFFFF"/>
 </svg>
