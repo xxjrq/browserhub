@@ -47,16 +47,16 @@ export function HomePage() {
 		{ value: `${comparisons.length}+`, label: "浏览器对比" }
 	];
 	const labCards = [
-		{ href: "/zh-cn/tools/#interactive-lab", title: "全项指纹体检", desc: "Canvas / WebGL / Audio / Client Hints 本地双次哈希检测" },
-		{ href: "/zh-cn/guides/proxy-format-converter-cidr-checker/", title: "代理格式 & /24 检测", desc: "批量互转代理格式，标出同 C 段关联风险与 Chrome 启动参数" },
-		{ href: "/zh-cn/guides/cookie-json-netscape-converter-guide/", title: "Cookie JSON↔Netscape", desc: "100% 本地内存互转，不上传任何生产会话 Cookie" },
-		{ href: "/zh-cn/guides/ja3-ja4-tls-fingerprint-checker-guide/", title: "JA4 TLS 指纹解码", desc: "解析 TLS 1.3、SNI、Cipher 数量与 h2 ALPN 降级告警" }
+		{ href: "/zh-cn/tools/#interactive-lab", title: "8 合 1 全景指挥台", desc: "五段真实度圆环、全球点阵航线、Canvas/WebGL/Audio 实拍与跨层冲突诊断" },
+		{ href: "/zh-cn/tools/ipqualityscore/", title: "11 库 IP 纯净度速度表", desc: "DB-IP Lite、RIR、Tor、FireHOL、Spamhaus 与任意代理 IP 实时查验" },
+		{ href: "/zh-cn/tools/brotector/", title: "CreepJS / CDP 反自动化", desc: "12 项原型链与自动化陷阱 + Window / Worker / Iframe 5 上下文隔离矩阵" },
+		{ href: "/zh-cn/tools/tls-peet/", title: "TLS / HTTP / JA4 实时回显", desc: "服务端实测 TLS 1.3、加密套件、有序请求头与 36 位 JA4 解码" }
 	];
 
 	return (
 		<div className="flex flex-col">
 			{/* HERO */}
-			<section className="relative overflow-hidden border-b">
+			<section className="hero-mesh relative overflow-hidden border-b">
 				<div className="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true" />
 				<div className="container relative flex flex-col items-center py-20 text-center md:py-28">
 					<p className="eyebrow inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5">
@@ -100,13 +100,13 @@ export function HomePage() {
 				</div>
 			</section>
 
-			{/* FREE LOCAL LAB */}
+			{/* FREE TELEMETRY LAB */}
 			<section className="border-b bg-primary/[0.03] py-12">
 				<div className="container">
-					<SectionHeader eyebrow="Free Local Lab" title="免费本地指纹与代理诊断工具箱" description="100% 浏览器本地运算，零数据上传。一键体检指纹一致性、WebRTC 泄漏、代理 C 段与 JA4。" href="/zh-cn/tools/#interactive-lab" action="打开工具箱" />
+					<SectionHeader eyebrow="Live Telemetry Lab · 8-in-1" title="8 合 1 精密指纹与 IP 诊断指挥台" description="11 套离线库 IP 纯净度 + 5 大执行上下文隔离 + 12 项反自动化压力测试，不留存任何检测结果。" href="/zh-cn/tools/#interactive-lab" action="打开指挥台" />
 					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 						{labCards.map(card => (
-							<Link key={card.href} href={card.href} className="group rounded-xl border border-primary/25 bg-card p-5 transition-colors hover:border-primary">
+							<Link key={card.href} href={card.href} className="bento-card group rounded-xl p-5 transition-colors hover:border-primary/60">
 								<h3 className="font-semibold tracking-tight group-hover:text-primary">{card.title}</h3>
 								<p className="mt-2 text-xs leading-6 text-muted-foreground">{card.desc}</p>
 							</Link>

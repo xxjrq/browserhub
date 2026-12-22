@@ -330,7 +330,7 @@ export function BrowserFingerprintLab({ locale = "en" }: { locale?: Locale }) {
 	};
 
 	return (
-		<div className="rounded-2xl border bg-card p-5 sm:p-6" data-lab="fingerprint">
+		<div className="bento-card rounded-2xl p-5 sm:p-6" data-lab="fingerprint">
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
 					<h3 className="text-lg font-semibold tracking-tight">{c.title}</h3>
@@ -375,11 +375,11 @@ export function BrowserFingerprintLab({ locale = "en" }: { locale?: Locale }) {
 					</div>
 					<div className="mt-4 grid gap-3 sm:grid-cols-2" data-testid="fp-results">
 					{items.map(item => (
-						<div key={item.id} className="rounded-xl border bg-background p-4">
+						<div key={item.id} className="rounded-xl border border-border/70 bg-background/60 p-4">
 							<div className="flex items-center justify-between gap-2">
 								<span className="text-xs font-medium text-muted-foreground">{item.label}</span>
-								{item.status === "ok" && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400"><ShieldCheck className="h-3 w-3" />{c.passed}</span>}
-								{item.status === "warn" && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400"><AlertTriangle className="h-3 w-3" />{c.warn}</span>}
+								{item.status === "ok" && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[11px] font-medium text-emerald-400"><ShieldCheck className="h-3 w-3" />{c.passed}</span>}
+								{item.status === "warn" && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 text-[11px] font-medium text-amber-400"><AlertTriangle className="h-3 w-3" />{c.warn}</span>}
 							</div>
 							<p className="mt-2 break-all font-mono text-xs font-medium text-foreground">{item.value}</p>
 							<p className="mt-1.5 break-all text-xs leading-5 text-muted-foreground">{item.note}</p>

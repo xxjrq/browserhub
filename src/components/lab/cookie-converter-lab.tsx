@@ -93,7 +93,7 @@ export function CookieConverterLab({ locale = "en" }: { locale?: Locale }) {
 	};
 
 	return (
-		<div className="rounded-2xl border bg-card p-5 sm:p-6" data-lab="cookie">
+		<div className="bento-card rounded-2xl p-5 sm:p-6" data-lab="cookie">
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
 					<h3 className="text-lg font-semibold tracking-tight">{zh ? "Cookie JSON ↔ Netscape 格式互转器" : "Cookie JSON ↔ Netscape Converter"}</h3>
@@ -113,9 +113,9 @@ export function CookieConverterLab({ locale = "en" }: { locale?: Locale }) {
 			</div>
 
 			<div className="mt-4 grid gap-3 md:grid-cols-2">
-				<textarea value={input} onChange={e => setInput(e.target.value)} rows={6} className="w-full rounded-lg border bg-background p-3 font-mono text-xs outline-none focus-visible:border-primary/50" />
+				<textarea value={input} onChange={e => setInput(e.target.value)} rows={6} className="w-full rounded-xl border border-border/70 bg-background/60 p-3 font-mono text-xs outline-none focus-visible:border-primary/60" />
 				<div>
-					<textarea value={output} readOnly rows={6} placeholder={zh ? "转换结果会显示在这里" : "Converted output appears here"} className="w-full rounded-lg border bg-muted/40 p-3 font-mono text-xs outline-none" data-testid="cookie-output" />
+					<textarea value={output} readOnly rows={6} placeholder={zh ? "转换结果会显示在这里" : "Converted output appears here"} className="w-full rounded-xl border border-border/70 bg-background/40 p-3 font-mono text-xs outline-none" data-testid="cookie-output" />
 					{error && <p className="mt-2 text-xs text-destructive">{error}</p>}
 					{output && (
 						<div className="mt-2 flex gap-2">

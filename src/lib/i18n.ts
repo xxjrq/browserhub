@@ -48,7 +48,7 @@ export function pageMeta(locale: Locale, path: string) {
 	const labels = t(locale);
 	const names: Record<string, string> = { browsers: labels.browsers, tools: labels.tools, fingerprint: labels.fingerprint, guides: labels.guides, compare: labels.compare };
 	if (!slug) {
-		if (kind === "home") return { title: locale === "en" ? "Anti-Detect Browser Resource Hub" : labels.homeTitle, description: labels.homeDescription };
+		if (kind === "home") return { title: locale === "en" ? "Anti-Detect Browsers & Free Fingerprint Test" : labels.homeTitle, description: labels.homeDescription };
 		const sectionCopy: Record<string, [string, string]> = {
 			browsers: [labels.browsers, labels.browserIntro], tools: [labels.tools, labels.toolIntro], fingerprint: [labels.fingerprint, labels.fingerprintIntro], guides: [labels.guides, labels.guideIntro], compare: [labels.compare, labels.compareIntro], about: [labels.about, infoDescription("about", locale)], contact: [labels.contact, infoDescription("contact", locale)], privacy: [labels.privacy, infoDescription("privacy", locale)]
 		};
@@ -84,7 +84,20 @@ export function pageMeta(locale: Locale, path: string) {
 		return { title, description: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}` };
 	}
 	if (kind === "tools") {
-		const title = locale === "en" ? `${name}: Fingerprint & Proxy Tool` : locale === "zh-cn" ? `${name} 检测与自动化工具说明` : `${name} | ${section}`;
+		const ipTools = new Set(["ipqualityscore", "proxydetect", "dnsleaktest"]);
+		const antiBotTools = new Set(["brotector", "sannysoft", "rebrowser-detector", "incolumitas-bot"]);
+		const fpTools = new Set(["browserscan", "pixelscan", "creepjs", "fingerprint-playground", "browserleaks", "amiunique", "cover-your-tracks"]);
+		const tlsTools = new Set(["tls-peet", "fingerbank"]);
+		let title = locale === "en" ? `${name}: Fingerprint & Proxy Tool` : locale === "zh-cn" ? `${name} 检测与自动化工具说明` : `${name} | ${section}`;
+		if (ipTools.has(slug)) {
+			title = locale === "en" ? `${name} Alternative: Free IP Purity Test` : locale === "zh-cn" ? `${name} 替代与免费 IP 纯净度检测` : title;
+		} else if (antiBotTools.has(slug)) {
+			title = locale === "en" ? `${name}: Free Live Anti-Bot & CDP Test` : locale === "zh-cn" ? `${name} 反自动化与 CDP 在线检测` : title;
+		} else if (fpTools.has(slug)) {
+			title = locale === "en" ? `${name}: Free Live Fingerprint Test` : locale === "zh-cn" ? `${name} 与免费在线浏览器指纹检测` : title;
+		} else if (tlsTools.has(slug)) {
+			title = locale === "en" ? `${name}: Live TLS, JA4 & Header Test` : locale === "zh-cn" ? `${name} 与在线 TLS/JA4 请求头检测` : title;
+		}
 		return { title, description: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}` };
 	}
 	return {

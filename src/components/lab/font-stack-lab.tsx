@@ -87,7 +87,7 @@ export function FontStackLab({ locale = "en" }: { locale?: Locale }) {
 	};
 
 	return (
-		<div className="rounded-2xl border bg-card p-5 sm:p-6" data-lab="fonts">
+		<div className="bento-card rounded-2xl p-5 sm:p-6" data-lab="fonts">
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
 					<h3 className="text-lg font-semibold tracking-tight">{zh ? "跨 OS 系统字体栈泄漏检测器" : "Cross-OS Font Stack Leak Tester"}</h3>
@@ -109,7 +109,7 @@ export function FontStackLab({ locale = "en" }: { locale?: Locale }) {
 
 			{scanned && (
 				<div className="mt-4 space-y-3" data-testid="fonts-results">
-					<div className={cn("flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium", mismatch ? "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300" : "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300")}>
+					<div className={cn("flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium", mismatch ? "border-amber-500/40 bg-amber-500/12 text-amber-400" : "border-emerald-500/40 bg-emerald-500/12 text-emerald-400")}>
 						{mismatch ? <AlertTriangle className="h-4 w-4 shrink-0" /> : <ShieldCheck className="h-4 w-4 shrink-0" />}
 						<span>
 							{zh

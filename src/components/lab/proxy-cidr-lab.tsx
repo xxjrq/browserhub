@@ -109,7 +109,7 @@ export function ProxyCidrLab({ locale = "en" }: { locale?: Locale }) {
 	};
 
 	return (
-		<div className="rounded-2xl border bg-card p-5 sm:p-6" data-lab="proxy-cidr">
+		<div className="bento-card rounded-2xl p-5 sm:p-6" data-lab="proxy-cidr">
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
 					<h3 className="text-lg font-semibold tracking-tight">{zh ? "代理格式转换 + /24 C 段重叠检测 + 启动参数" : "Proxy Formatter, /24 CIDR Overlap & Chrome Flags"}</h3>
@@ -136,7 +136,7 @@ export function ProxyCidrLab({ locale = "en" }: { locale?: Locale }) {
 			</div>
 
 			<div className="mt-4 grid gap-3 md:grid-cols-2">
-				<textarea value={input} onChange={e => setInput(e.target.value)} rows={4} className="w-full rounded-lg border bg-background p-3 font-mono text-xs outline-none focus-visible:border-primary/50" />
+				<textarea value={input} onChange={e => setInput(e.target.value)} rows={4} className="w-full rounded-xl border border-border/70 bg-background/60 p-3 font-mono text-xs outline-none focus-visible:border-primary/60" />
 				<div className="relative">
 					<textarea value={output} readOnly rows={4} placeholder={zh ? "点击「转换并检测」生成标准结果" : "Click Convert & Check to view normalized proxies"} className="w-full rounded-lg border bg-muted/40 p-3 font-mono text-xs outline-none" data-testid="proxy-output" />
 					{output && (

@@ -29,9 +29,9 @@ const TABS: Array<{ id: TabId; zh: string; en: string }> = [
 	{ id: "ja4", zh: "TLS & JA4", en: "TLS / JA4" }
 ];
 
-export function WorkbenchLab({ locale = "en" }: { locale?: Locale }) {
+export function WorkbenchLab({ locale = "en", defaultTab = "overview" }: { locale?: Locale; defaultTab?: TabId }) {
 	const zh = locale === "zh-cn";
-	const [tab, setTab] = useState<TabId>("overview");
+	const [tab, setTab] = useState<TabId>(defaultTab);
 	const [scanning, setScanning] = useState(true);
 	const [result, setResult] = useState<FullScanResult | null>(null);
 	const [copiedMd, setCopiedMd] = useState(false);

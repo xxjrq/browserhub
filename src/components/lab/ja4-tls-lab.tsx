@@ -98,7 +98,7 @@ export function Ja4TlsLab({ locale = "en" }: { locale?: Locale }) {
 	return (
 		<div className="space-y-4" data-lab="ja4">
 			{liveEcho && (
-				<div className="rounded-2xl border border-primary/25 bg-card p-5 sm:p-6" data-testid="ja4-live-echo">
+				<div className="bento-card rounded-2xl border-primary/25 p-5 sm:p-6" data-testid="ja4-live-echo">
 					<div className="flex flex-wrap items-center gap-2">
 						<Server className="h-4 w-4 text-primary" />
 						<h3 className="text-base font-semibold tracking-tight">{zh ? "当前连接服务端实测（HTTP / TLS / 请求头）" : "Live Server Echo (HTTP / TLS / Headers)"}</h3>
@@ -119,7 +119,7 @@ export function Ja4TlsLab({ locale = "en" }: { locale?: Locale }) {
 					)}
 				</div>
 			)}
-			<div className="rounded-2xl border bg-card p-5 sm:p-6">
+			<div className="bento-card rounded-2xl p-5 sm:p-6">
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
 					<h3 className="text-lg font-semibold tracking-tight">{zh ? "JA4 TLS 指纹解码与降级排查器" : "JA4 TLS Fingerprint Decoder"}</h3>
@@ -143,7 +143,7 @@ export function Ja4TlsLab({ locale = "en" }: { locale?: Locale }) {
 						<div className="rounded-lg border bg-background p-3"><p className="text-[11px] text-muted-foreground">SNI / ALPN</p><p className="mt-1 font-mono text-xs font-medium">{decoded.sni} · {decoded.alpn}</p></div>
 						<div className="rounded-lg border bg-background p-3"><p className="text-[11px] text-muted-foreground">Ciphers / Extensions</p><p className="mt-1 font-mono text-xs font-medium">{decoded.cipherCount} ciphers · {decoded.extensionCount} ext</p></div>
 					</div>
-					<div className={cn("flex items-start gap-2 rounded-lg border px-3 py-2 text-xs", decoded.warnings.length ? "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300" : "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300")}>
+					<div className={cn("flex items-start gap-2 rounded-xl border px-3 py-2 text-xs", decoded.warnings.length ? "border-amber-500/40 bg-amber-500/12 text-amber-400" : "border-emerald-500/40 bg-emerald-500/12 text-emerald-400")}>
 						{decoded.warnings.length ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> : <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />}
 						<div>
 							{decoded.warnings.length
