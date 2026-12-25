@@ -291,7 +291,54 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 			</div>
 		</section>
 	) : null;
-	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div></Shell>;
+	const compareLabSlugs = ["dns-leak-test", "webrtc-leak-test", "ip-purity-check", "whoer-alternative", "iphey-alternative"];
+	const compareFaqItems = kind === "compare" && (locale === "zh-cn" || locale === "en")
+		? (locale === "zh-cn"
+			? [
+				{ q: "免费指纹浏览器一般提供多少个永久免费环境？", a: "常见产品（如 AdsPower、GoLogin、Dolphin Anty、EasyBR 等）的免费额度通常在 2–10 个隔离环境不等，具体是否支持本地 API、团队协作和批量导入以各产品官网实时套餐为准。" },
+				{ q: "Linux 或 Android 团队该如何选型指纹浏览器？", a: "若需要 Linux 桌面端或自动化部署，可重点对比 Camoufox、GoLogin、Multilogin 与 Dolphin Anty；移动或安卓环境需核对厂商是否原生支持对应平台与独立内核更新节奏。" },
+				{ q: "选好指纹浏览器后怎么验证代理与环境有没有泄漏？", a: "建议依次用 BrowserHub 的 DNS 泄漏检测、WebRTC 泄漏检测、IP 纯净度查询与 Iphey 替代跨线程测试复核出口 IP、时区/语言一致性与 Worker 参数。" }
+			]
+			: [
+				{ q: "Which free antidetect browsers offer permanent free profiles?", a: "Free profile quotas typically range from 2 to 10 isolated environments across tools like AdsPower, GoLogin, Dolphin Anty, and EasyBR. Always verify current API, automation, and proxy limits on each vendor's pricing page." },
+				{ q: "What should Linux or Android teams compare?", a: "Linux desktop and headless teams should inspect engine updates, Playwright/Puppeteer API access, and local vs cloud storage (for example Camoufox, GoLogin, or Multilogin). Android workflows require checking native mobile support rather than UA-only emulation." },
+				{ q: "How do I test whether an antidetect browser leaks my proxy?", a: "After configuring a profile, run live checks with the DNS Leak Test, WebRTC Leak Test, IP Purity Check, and Iphey Alternative Lab to confirm exit IP, timezone/language parity, IPv4/IPv6 candidates, and Worker consistency." }
+			])
+		: [];
+	const compareExtras = kind === "compare" ? (
+		<>
+			<section className="mt-10 rounded-xl border border-primary/25 bg-card p-5">
+				<h2 className="text-base font-semibold">{locale === "zh-cn" ? "选型后立刻用免费实验室复核防泄漏" : "Verify Any Antidetect Browser With Live Leak Labs"}</h2>
+				<div className="mt-3 flex flex-wrap gap-2">
+					{compareLabSlugs.map(slug => {
+						const tool = standaloneTools.find(item => item.slug === slug);
+						if (!tool) return null;
+						const toolCopy = tool.copy[locale] ?? tool.copy.en;
+						return (
+							<Link key={slug} href={localePath(locale, `tools/${slug}`)} className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary">
+								<span>{toolCopy.name}</span>
+								<ArrowRight className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
+							</Link>
+						);
+					})}
+				</div>
+			</section>
+			{compareFaqItems.length > 0 && (
+				<section className="mt-10 border-t pt-8" id="faq">
+					<h2 className="text-xl font-semibold">{labels.faq}</h2>
+					<dl className="mt-4 divide-y">
+						{compareFaqItems.map(row => (
+							<div key={row.q} className="py-4">
+								<dt className="font-semibold">{row.q}</dt>
+								<dd className="mt-2 text-sm leading-7 text-muted-foreground">{row.a}</dd>
+							</div>
+						))}
+					</dl>
+				</section>
+			)}
+		</>
+	) : null;
+	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div>{compareExtras}</Shell>;
 }
 
 function InfoRoute({ locale, kind }: { locale: Locale; kind: "about" | "contact" | "privacy" }) {
@@ -413,7 +460,24 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 	}
 	const kind = kindRaw as LocalizedKind;
 	if (!["browsers", "tools", "fingerprint", "guides", "compare"].includes(kind)) notFound();
-	if (!slug) return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale, path, pageMeta(locale, path).title, pageMeta(locale, path).description, "CollectionPage")) }} /><Collection locale={locale} kind={kind} /></>;
+	if (!slug) {
+		const graph = jsonLd(locale, path, pageMeta(locale, path).title, pageMeta(locale, path).description, "CollectionPage");
+		if (kind === "compare" && (locale === "zh-cn" || locale === "en")) {
+			const compareFaqSchema = locale === "zh-cn"
+				? [
+					{ q: "免费指纹浏览器一般提供多少个永久免费环境？", a: "常见产品（如 AdsPower、GoLogin、Dolphin Anty、EasyBR 等）的免费额度通常在 2–10 个隔离环境不等，具体是否支持本地 API、团队协作和批量导入以各产品官网实时套餐为准。" },
+					{ q: "Linux 或 Android 团队该如何选型指纹浏览器？", a: "若需要 Linux 桌面端或自动化部署，可重点对比 Camoufox、GoLogin、Multilogin 与 Dolphin Anty；移动或安卓环境需核对厂商是否原生支持对应平台与独立内核更新节奏。" },
+					{ q: "选好指纹浏览器后怎么验证代理与环境有没有泄漏？", a: "建议依次用 BrowserHub 的 DNS 泄漏检测、WebRTC 泄漏检测、IP 纯净度查询与 Iphey 替代跨线程测试复核出口 IP、时区/语言一致性与 Worker 参数。" }
+				]
+				: [
+					{ q: "Which free antidetect browsers offer permanent free profiles?", a: "Free profile quotas typically range from 2 to 10 isolated environments across tools like AdsPower, GoLogin, Dolphin Anty, and EasyBR. Always verify current API, automation, and proxy limits on each vendor's pricing page." },
+					{ q: "What should Linux or Android teams compare?", a: "Linux desktop and headless teams should inspect engine updates, Playwright/Puppeteer API access, and local vs cloud storage (for example Camoufox, GoLogin, or Multilogin). Android workflows require checking native mobile support rather than UA-only emulation." },
+					{ q: "How do I test whether an antidetect browser leaks my proxy?", a: "After configuring a profile, run live checks with the DNS Leak Test, WebRTC Leak Test, IP Purity Check, and Iphey Alternative Lab to confirm exit IP, timezone/language parity, IPv4/IPv6 candidates, and Worker consistency." }
+				];
+			graph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: compareFaqSchema.map(row => ({ "@type": "Question", name: row.q, acceptedAnswer: { "@type": "Answer", text: row.a } })) });
+		}
+		return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} /><Collection locale={locale} kind={kind} /></>;
+	}
 	if (kind === "tools") {
 		const standalone = standaloneToolBySlug(slug);
 		if (standalone) {

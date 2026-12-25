@@ -67,7 +67,58 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 			description: localizedResourceDescription(locale, "fingerprint", entry)
 		}));
 
-	const relatedCards = [...otherStandalone, ...relatedGuides.slice(0, 2), ...relatedCatalogTools, ...relatedSignals].slice(0, 6);
+	const relatedCards = [...relatedGuides.slice(0, 3), ...relatedCatalogTools, ...relatedSignals].slice(0, 6);
+
+	const bridgeCopy: Record<Locale, { toolsHeading: string; compareTitle: string; compareDesc: string; compareCta: string }> = {
+		"zh-cn": {
+			toolsHeading: "其他免费实时诊断工具",
+			compareTitle: "正在选型免费或高性价比指纹浏览器？",
+			compareDesc: "按免费额度、内核版本、本地 API 与代理绑定机制横向对比 36+ 款指纹浏览器。",
+			compareCta: "查看指纹浏览器对比"
+		},
+		en: {
+			toolsHeading: "More Free Live Diagnostic Tools",
+			compareTitle: "Choosing the Best Free Antidetect Browser?",
+			compareDesc: "Compare 36+ antidetect browsers side by side across free profile quotas, Chromium/Firefox engines, APIs, and proxy support.",
+			compareCta: "Compare Antidetect Browsers"
+		},
+		ja: {
+			toolsHeading: "その他の無料診断ツール",
+			compareTitle: "無料の指紋ブラウザを比較中ですか？",
+			compareDesc: "36種以上のアンチディテクトブラウザを無料枠・価格・エンジン・APIで横並び比較。",
+			compareCta: "指紋ブラウザ比較を見る"
+		},
+		ko: {
+			toolsHeading: "다른 무료 실시간 진단 도구",
+			compareTitle: "무료 안티디텍트 브라우저를 찾고 계신가요?",
+			compareDesc: "36개 이상의 핑거프린트 브라우저를 무료 한도, 가격, 엔진 및 API 기준으로 비교하세요.",
+			compareCta: "브라우저 비교 보기"
+		},
+		es: {
+			toolsHeading: "Más herramientas de diagnóstico gratuitas",
+			compareTitle: "¿Buscas el mejor navegador antidetect gratis?",
+			compareDesc: "Compara más de 36 navegadores antidetect por planes gratuitos, motor, API y soporte proxy.",
+			compareCta: "Comparar navegadores"
+		},
+		pt: {
+			toolsHeading: "Mais ferramentas gratuitas de diagnóstico",
+			compareTitle: "Procurando o melhor navegador antidetect grátis?",
+			compareDesc: "Compare mais de 36 navegadores antidetect por cota gratuita, engine, API e suporte a proxy.",
+			compareCta: "Comparar navegadores"
+		},
+		ru: {
+			toolsHeading: "Другие бесплатные онлайн-инструменты",
+			compareTitle: "Выбираете бесплатный антидетект-браузер?",
+			compareDesc: "Сравните более 36 антидетект-браузеров по бесплатным профилям, движку, API и прокси.",
+			compareCta: "Сравнить браузеры"
+		}
+	};
+	const bridge = bridgeCopy[locale] ?? bridgeCopy.en;
+	const featuredComparisons = [
+		{ slug: "adspower-vs-gologin", label: "AdsPower vs GoLogin" },
+		{ slug: "gologin-vs-multilogin", label: "GoLogin vs Multilogin" },
+		{ slug: "camoufox-vs-gologin", label: "Camoufox vs GoLogin" }
+	];
 
 	return (
 		<article className="mx-auto max-w-6xl" data-standalone-tool={tool.slug}>
@@ -144,6 +195,49 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 								<ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
 							</div>
 							<p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{entry.description}</p>
+						</Link>
+					))}
+				</div>
+			</section>
+
+			<section className="mt-10 border-t pt-8">
+				<h2 className="text-lg font-semibold">{bridge.toolsHeading}</h2>
+				<div className="mt-4 flex flex-wrap gap-2">
+					{otherStandalone.map(entry => (
+						<Link
+							key={entry.href}
+							href={entry.href}
+							className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+						>
+							<span>{entry.title}</span>
+							<ArrowRight className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
+						</Link>
+					))}
+				</div>
+			</section>
+
+			<section className="mt-10 rounded-xl border border-primary/25 bg-primary/[0.04] p-5">
+				<div className="flex flex-wrap items-center justify-between gap-4">
+					<div className="max-w-2xl">
+						<h2 className="text-base font-semibold">{bridge.compareTitle}</h2>
+						<p className="mt-1 text-sm leading-6 text-muted-foreground">{bridge.compareDesc}</p>
+					</div>
+					<Link
+						href={localePath(locale, "compare")}
+						className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/40 bg-card px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+					>
+						<span>{bridge.compareCta}</span>
+						<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+					</Link>
+				</div>
+				<div className="mt-3 flex flex-wrap gap-2">
+					{featuredComparisons.map(item => (
+						<Link
+							key={item.slug}
+							href={localePath(locale, `compare/${item.slug}`)}
+							className="rounded-md border border-border/70 bg-background/70 px-2.5 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+						>
+							{item.label}
 						</Link>
 					))}
 				</div>

@@ -322,7 +322,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 		relatedToolSlugs: ["ipqualityscore", "proxydetect", "dnsleaktest"],
 		relatedGuideSlugs: ["residential-vs-datacenter-proxies", "configure-socks5-proxy", "proxy-format-converter-cidr-checker"],
 		relatedFingerprintSlugs: ["timezone", "language", "dns"],
-		keywords: ["free ip purity check", "ip纯净度检测", "proxy risk score", "ipqualityscore alternative", "datacenter ip check"],
+		keywords: ["free ip purity check", "ip purity check", "ip purity test", "ip purity detection", "ip purity check online tool", "ip纯净度检测", "proxy risk score", "ipqualityscore alternative", "datacenter ip check"],
 		copy: {
 			"zh-cn": {
 				name: "IP 纯净度检测器",
@@ -368,6 +368,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						question: "需要注册或上传账号信息吗？",
 						answer: "不需要。全部检测无需登录，/fpapi/ 仅返回本次请求的瞬时判定并标注 no-store，不建立历史画像。"
+					},
+					{
+						question: "和 Scamalytics、IPQualityScore 查出来的分数一样吗？",
+						answer: "不完全相同。各商业风控库采用私有权重且方向各异（本工具分值越高越纯净）；建议结合本页的 RIR 原生归属、ASN 类型与开源黑名单做交叉复核。"
 					}
 				],
 				relatedHeading: "相关工具与代理指南",
@@ -427,6 +431,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						question: "Does this check store my queried proxy IPs?",
 						answer: "No. Responses use no-store caching and require no login; queried addresses are not saved to any profile history."
+					},
+					{
+						question: "How does this IP purity test compare to Scamalytics or IPQS?",
+						answer: "Commercial APIs use proprietary fraud weights and opposite scales. Here higher means cleaner (0–100 purity), backed transparently by 11 public offline databases plus native vs broadcast RIR signals."
 					}
 				],
 				relatedHeading: "Related Tools & Proxy Guides",
@@ -1514,6 +1522,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 		"keywords": [
 			"dns leak test",
 			"check for dns leaks",
+			"dns leak detector",
+			"ipv6 dns leak test",
+			"what is dns leak",
+			"vpn dns leak",
 			"dns泄漏检测",
 			"dns泄露",
 			"socks5 dns leak"
@@ -1521,35 +1533,51 @@ export const standaloneTools: StandaloneToolDef[] = [
 		"copy": {
 			"zh-cn": {
 				"name": "DNS 泄漏与时区检测",
-				"title": "DNS 泄漏检测与出口 IP 时区语言一致性排查",
+				"title": "DNS 泄漏检测：在线排查 DNS 泄露与时区 IPv6 一致性",
 				"eyebrow": "实时探测 · 11 套离线库",
 				"h1": "在线 DNS 泄漏检测与出口环境一致性排查",
-				"shortDesc": "联动 /fpapi/ 实时核查出口 IP、ASN 属性、IP 时区与浏览器语言一致性，并生成 Chrome 防 DNS 泄漏参数。",
-				"description": "免费在线 DNS 泄漏检测工具：检测出口 IP、机房/住宅 ASN、时区语言错配与 WebRTC 公网候选泄漏，附带一键复制的 Chromium 远程 DNS 解析加固启动参数。",
+				"shortDesc": "联动 /fpapi/ 实时核查出口 IP、ASN 属性、IP 时区与浏览器语言一致性，检测 WebRTC IPv4/IPv6 并生成加固命令。",
+				"description": "免费在线 DNS 泄漏检测工具：检查出口 IP、机房/住宅 ASN、时区语言错配与 WebRTC IPv4/IPv6 公网候选泄漏，附带一键复制的 Chrome、curl socks5h://、Playwright 与本地 DNS 刷新命令。",
 				"featuresHeading": "核心排查维度",
 				"features": [
 					"实时调用 11 套离线库识别出口 IP、国家城市与 ASN 机房/住宅类型",
 					"自动对比 IP 时区与浏览器 Intl 时区、出口国家与语言头是否一致",
-					"并发触发 WebRTC STUN 探测，排查真实公网 IP 是否绕过代理暴露",
-					"提供可直接复制的 Chromium 防 DNS 泄漏与强制远程解析参数"
+					"并发触发 WebRTC IPv4 / IPv6 STUN 探测，排查真实公网 IP 是否绕过代理暴露",
+					"内置 Chrome 启动参数、curl socks5h://、Playwright 与跨系统 Flush DNS 命令"
 				],
 				"stepsHeading": "如何使用本工具排查 DNS 泄漏",
 				"steps": [
 					"打开本页即可自动完成出口 IP、HTTP/TLS 与时区语言核查。",
-					"重点查看三张状态卡：出现黄色或红色告警代表存在地域错配或公网泄漏。",
-					"复制下方 Chromium 启动参数，或在指纹浏览器中开启远程 DNS / 代理绑定。"
+					"重点查看三张状态卡：出现黄色或红色告警代表存在地域错配或 IPv4/IPv6 公网泄漏。",
+					"切换下方命令标签页复制 Chrome、curl socks5h://、Playwright 或本地刷新 DNS 命令复测。"
 				],
 				"sections": [
 					{
-						"heading": "为什么代理没坏却还是被网站识别出异常？",
-						"body": "大量网站风控不只看 IP 本身，还会把 DNS 出口、WebRTC 候选、系统时区和 Accept-Language 做交叉比对。只要有一项仍停留在本地真实地区，就会被标为代理异常。"
+						"heading": "什么是 DNS 泄漏与 IPv6 双栈暴露风险？",
+						"body": "当你连接代理或 VPN 后，如果操作系统或浏览器仍把域名解析请求发往本地运营商 DNS（ISP Resolver），或双栈网络通过未代理的 IPv6 / WebRTC 暴露真实地址，就会形成 DNS 或双栈泄漏。网站把 HTTP 出口、时区与语言交叉比对时，很容易识别出环境异常。"
+					},
+					{
+						"heading": "SOCKS5、socks5h:// 与 Chrome DoH 该怎么配？",
+						"body": "在 curl 或脚本中使用 `socks5://` 时域名默认仍在本地解析，改用 `socks5h://`（或 `--socks5-hostname`）才会把解析交给远端代理。Chromium 启动时配合 `--host-resolver-rules` 与 `--disable-features=DnsOverHttpsUpgrade`，可防止浏览器私自绕过代理走本地 DoH。"
 					}
 				],
 				"faqHeading": "常见问题",
 				"faq": [
 					{
+						"question": "什么是 DNS 泄漏？",
+						"answer": "DNS 泄漏是指流量虽然走了代理或 VPN，但域名查询仍直接发给本地宽带运营商 DNS，从而暴露你的真实地区或访问目标。"
+					},
+					{
+						"question": "IPv6 网络也会造成代理或 WebRTC 泄漏吗？",
+						"answer": "会。不少本地宽带默认开启 IPv6 双栈，若代理只接管了 IPv4，浏览器仍可能通过 WebRTC 或直连 IPv6 暴露真实地址。本页会自动检测公网 IPv6 候选。"
+					},
+					{
+						"question": "VPN 浏览器插件出现 DNS 泄漏怎么排查？",
+						"answer": "先关闭浏览器内置的「安全 DNS / DoH」，再在本页对照出口 IP 国家、时区、语言及 WebRTC IPv4/IPv6 候选是否仍停留在本地地区。"
+					},
+					{
 						"question": "使用 SOCKS5 代理怎么防止本地 DNS 泄漏？",
-						"answer": "在 Chromium 启动参数中加入 --host-resolver-rules 强制关闭本地解析，或改用 socks5h:// 协议头让域名解析在代理服务器端完成。"
+						"answer": "在 Chromium 启动参数中加入 --host-resolver-rules 强制关闭本地解析，或在 curl/脚本中改用 socks5h:// 协议头让域名解析在代理服务器端完成。"
 					},
 					{
 						"question": "IP 时区和系统时区不一致会被封号吗？",
@@ -1571,35 +1599,51 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			"en": {
 				"name": "DNS Leak Test",
-				"title": "Free DNS Leak Test & Proxy Timezone Consistency Check",
+				"title": "DNS Leak Test: Check for DNS Leaks & IPv6 Drift",
 				"eyebrow": "Live /fpapi/ · 11 Databases",
 				"h1": "Free DNS Leak Test & Proxy Consistency Checker",
-				"shortDesc": "Verify exit IP, ASN type, timezone/language alignment, and WebRTC candidates with ready-to-copy Chromium DNS flags.",
-				"description": "Check for DNS leaks, timezone drift, language mismatches, and WebRTC public IP exposure in one live dashboard. Includes Chromium SOCKS5 anti-DNS-leak launch flags.",
+				"shortDesc": "Check for DNS leaks, exit IP/ASN, timezone parity, and WebRTC IPv4/IPv6 candidates with copy-ready SOCKS5h recipes.",
+				"description": "Free DNS leak detector to check for DNS leaks, IPv6 WebRTC exposure, timezone drift, and language mismatches. Includes copy-ready Chrome, curl socks5h://, Playwright, and flush-DNS commands.",
 				"featuresHeading": "What This Test Checks",
 				"features": [
 					"Live exit IP, country/city, and residential vs datacenter ASN via 11 offline DBs",
 					"Automatic IP timezone vs browser Intl timezone mismatch detection",
 					"Exit country vs Accept-Language / navigator.languages check",
-					"Parallel WebRTC STUN probe plus copyable Chromium remote-DNS flags"
+					"Parallel WebRTC IPv4/IPv6 STUN probe plus Chrome, curl socks5h://, Playwright & flush-DNS recipes"
 				],
 				"stepsHeading": "How to Check for DNS Leaks",
 				"steps": [
-					"Let the automatic scan fetch your exit IP, HTTP/TLS version, and local WebRTC candidates.",
+					"Let the automatic scan fetch your exit IP, HTTP/TLS version, and local WebRTC IPv4/IPv6 candidates.",
 					"Inspect the three consistency cards for amber or red mismatch warnings.",
-					"Copy the Chromium DNS-leak launch flags below or configure remote proxy DNS per isolated profile."
+					"Switch recipe tabs to copy Chrome flags, curl socks5h://, Playwright args, or OS DNS flush commands."
 				],
 				"sections": [
 					{
-						"heading": "Why DNS & Timezone Drift Flags Clean Proxies",
-						"body": "Anti-fraud engines correlate your HTTP exit IP with DNS resolver region, WebRTC candidates, system timezone, and browser language. A single local mismatch exposes a proxy even when the IP itself is residential."
+						"heading": "What Is a DNS Leak & IPv6 Dual-Stack Risk?",
+						"body": "A DNS leak happens when your browser or OS sends domain lookups to your local ISP resolver instead of routing them through your proxy or VPN. Dual-stack IPv6 networks can expose a real public address even when IPv4 traffic is proxied—this tool checks both IPv4 and IPv6 WebRTC candidates alongside timezone and language parity."
+					},
+					{
+						"heading": "SOCKS5 vs socks5h:// vs Chrome DoH",
+						"body": "In curl and automation libraries, `socks5://` still resolves hostnames locally by default; switch to `socks5h://` (or `--socks5-hostname`) so DNS runs on the proxy server. In Chromium, pair `--host-resolver-rules` with `--disable-features=DnsOverHttpsUpgrade` so built-in DoH does not bypass your proxy."
 					}
 				],
 				"faqHeading": "Frequently Asked Questions",
 				"faq": [
 					{
+						"question": "What is a DNS leak?",
+						"answer": "A DNS leak occurs when HTTP traffic routes through a proxy or VPN while DNS queries still go directly to your local ISP resolver, revealing your real region and requested domains."
+					},
+					{
+						"question": "How do I test for an IPv6 DNS or WebRTC leak?",
+						"answer": "This detector inspects both public IPv4 and public IPv6 WebRTC ICE candidates (skipping .local mDNS and private ranges). If an IPv6 address differs from your proxy exit IP, disable IPv6 leaking or enforce disable_non_proxied_udp."
+					},
+					{
+						"question": "Why do VPN Chrome extensions sometimes leak DNS?",
+						"answer": "Browser-level extensions can be bypassed by Chromium Secure DNS (DoH) or background system requests. Verify both your browser timezone/language cards and WebRTC candidates after changing extension settings."
+					},
+					{
 						"question": "How do I prevent DNS leaks with SOCKS5 in Chrome?",
-						"answer": "Pass --host-resolver-rules to disable local resolution and use socks5h:// in automation scripts so hostnames resolve on the proxy server."
+						"answer": "Pass --host-resolver-rules to disable local resolution and use socks5h:// in curl or automation scripts so hostnames resolve on the proxy server."
 					},
 					{
 						"question": "Does a timezone mismatch really matter?",
@@ -1911,6 +1955,14 @@ export const standaloneTools: StandaloneToolDef[] = [
 						"answer": "本工具免费包含 IP 纯净度多库核查、12 项 CreepJS/CDP 护盾与跨线程对比，更适合多账号与自动化环境深度排错。"
 					},
 					{
+						"question": "为什么 Whoer 显示 100% 伪装度仍会触发验证？",
+						"answer": "单一伪装度百分比主要看 IP、时区和语言表面字段，而现代风控会继续核查 TLS JA4 握手、Worker/Iframe 线程一致性以及代理是否为机房/广播 ASN。"
+					},
+					{
+						"question": "JS 伪装插件和原生指纹浏览器得分有什么区别？",
+						"answer": "JS 注入插件通常只覆盖主窗口对象，容易在 Web Worker 或 Function.prototype.toString() 检测中露馅；内核级隔离方案的跨上下文参数更一致。"
+					},
+					{
 						"question": "测试结果会保存我的隐私数据吗？",
 						"answer": "不会。浏览器指纹探测在本地内存运行，/fpapi/ 仅回显本次请求的网络元数据。"
 					}
@@ -1963,6 +2015,14 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						"question": "Why does it check Workers and iframes?",
 						"answer": "JS-only spoofing extensions frequently patch window while leaking real values inside Web Workers or sandboxed iframes."
+					},
+					{
+						"question": "Why can a 100% anonymity score still trigger challenges?",
+						"answer": "Surface percentages miss TLS JA4 downgrades, hosting/broadcast ASNs, and prototype tampering. Checking all 8 tabs exposes the exact layer leaking."
+					},
+					{
+						"question": "Does this Whoer alternative store my IP or fingerprint?",
+						"answer": "No. Browser probes run in local memory and /fpapi/ returns no-store echo metadata without building a tracking history."
 					}
 				],
 				"relatedHeading": "Related Tools and Guides",
@@ -2268,6 +2328,18 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						"question": "这个页面和竞品的 Iphey 文章有什么区别？",
 						"answer": "同行多用静态说明文承接关键词，本页直接内嵌实时 12 项反自动化与跨线程测试，打开就能查出真实问题。"
+					},
+					{
+						"question": "12 项反自动化护盾具体检查哪些破绽？",
+						"answer": "重点覆盖 navigator.webdriver、CDP 运行时痕迹、Headless 无头特征、原型链篡改（toDataURL/getParameter）以及 Brotector 常见自动化信号。"
+					},
+					{
+						"question": "可以直接用于测试 Playwright 或 Puppeteer 吗？",
+						"answer": "可以。直接用自动化脚本打开本页，即可对比不同启动参数、Patchright/Camoufox 或指纹浏览器内核下的真实通过情况。"
+					},
+					{
+						"question": "跨线程测试通过后还需要注意什么？",
+						"answer": "还需联动 DNS 泄漏检测与 IP 纯净度查询，确保网络出口 IP、ASN 属性、时区语言和 WebRTC IPv4/IPv6 候选同样一致。"
 					}
 				],
 				"relatedHeading": "相关工具与指南",
@@ -2314,6 +2386,18 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						"question": "How is this better than a static Iphey guide?",
 						"answer": "It executes real client-side anti-bot probes immediately instead of only describing them."
+					},
+					{
+						"question": "What do the 12 anti-bot shields check?",
+						"answer": "They probe navigator.webdriver, CDP runtime traces, headless Chrome traits, prototype tampering (such as toDataURL and getParameter), and Brotector-style automation traps."
+					},
+					{
+						"question": "Can I use this to audit Playwright or Puppeteer?",
+						"answer": "Yes. Open the page from your automated browser to compare launch flags, Patchright, Camoufox, or native antidetect browser engines side by side."
+					},
+					{
+						"question": "What should I check after passing the Worker matrix?",
+						"answer": "Follow up with the DNS Leak Test and IP Purity Check so your exit IP, ASN type, timezone/language parity, and WebRTC IPv4/IPv6 candidates match too."
 					}
 				],
 				"relatedHeading": "Related Tools and Guides",
@@ -2584,13 +2668,15 @@ export const standaloneTools: StandaloneToolDef[] = [
 			"scamalytics",
 			"scamalytics alternative",
 			"ip fraud score",
+			"ip purity check",
+			"ip purity test",
 			"ip纯净度查询",
 			"代理ip风险检测"
 		],
 		"copy": {
 			"zh-cn": {
 				"name": "Scamalytics 替代查分",
-				"title": "Scamalytics 替代工具：免费 11 库 IP 风险与纯净度查询",
+				"title": "Scamalytics 替代：免费 IP 纯净度与风险查分",
 				"eyebrow": "替代 Scamalytics · 11 库评分",
 				"h1": "Scamalytics 替代工具：免费 IP 欺诈分与纯净度查询",
 				"shortDesc": "免排队、无次数卡壳，支持输入任意 IPv4/IPv6 查询住宅/机房属性、黑名单命中与海外服务可用性。",
@@ -2619,6 +2705,18 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						"question": "分数越高越好还是越低越好？",
 						"answer": "本工具 0-100 分代表纯净度（越高越干净、接近真实住宅宽带），与 Scamalytics 的欺诈分方向相反。"
+					},
+					{
+						"question": "支持检测待购代理的任意 IPv4 或 IPv6 吗？",
+						"answer": "支持。在页面查询框直接粘贴任意 IPv4/IPv6，即可即时返回 11 套离线库的住宅/机房分类、Tor/VPN 标记与黑名单命中情况。"
+					},
+					{
+						"question": "原生 IP 和广播 IP 对纯净度有多大影响？",
+						"answer": "若 RIR 注册国与 GeoIP 定位国不一致即标注为广播 IP。普通访问影响不大，但在电商、支付和社媒注册风控场景中原生住宅 ISP 往往更稳定。"
+					},
+					{
+						"question": "查询过的代理 IP 会被平台记录吗？",
+						"answer": "不会。/fpapi/ 全部接口返回 no-store 响应头且免登录，不持久化保存用户查询历史。"
 					}
 				],
 				"relatedHeading": "相关工具与指南",
@@ -2636,7 +2734,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			"en": {
 				"name": "Scamalytics Alternative",
-				"title": "Scamalytics Alternative: Free IP Fraud & Purity Score",
+				"title": "Scamalytics Alternative: Free IP Purity Check",
 				"eyebrow": "11 Offline DBs · Scamalytics Alt",
 				"h1": "Scamalytics Alternative: Free Live IP Purity & Risk Check",
 				"shortDesc": "Check any IPv4/IPv6 against 11 offline databases for datacenter flags, broadcast vs native status, and blocklists.",
@@ -2665,6 +2763,18 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						"question": "Is a higher score better here?",
 						"answer": "Yes. Here 0-100 measures purity (higher is cleaner residential/ISP), opposite to Scamalytics fraud risk points."
+					},
+					{
+						"question": "Can I run an IP purity test on any proxy before buying?",
+						"answer": "Yes. Paste any IPv4 or IPv6 address into the lookup box to check hosting/datacenter flags, Tor/VPN ranges, reverse PTR, and blocklist hits across 11 offline databases."
+					},
+					{
+						"question": "How does broadcast vs native status affect IP purity?",
+						"answer": "A broadcast IP is announced in a country different from its RIR registry origin. Sensitive ecommerce, ad, and social accounts generally face fewer challenges on native residential ISPs."
+					},
+					{
+						"question": "Are queried proxy IPs stored or rate-limited by login?",
+						"answer": "No login is required and /fpapi/ sends no-store headers, returning live stateless lookups without saving query histories."
 					}
 				],
 				"relatedHeading": "Related Tools and Guides",

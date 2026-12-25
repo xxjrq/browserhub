@@ -52,7 +52,21 @@ export function pageMeta(locale: Locale, path: string) {
 	if (!slug) {
 		if (kind === "home") return { title: locale === "en" ? "Anti-Detect Browsers & Free Fingerprint Test" : labels.homeTitle, description: labels.homeDescription };
 		const sectionCopy: Record<string, [string, string]> = {
-			browsers: [labels.browsers, labels.browserIntro], tools: [labels.tools, labels.toolIntro], fingerprint: [labels.fingerprint, labels.fingerprintIntro], guides: [labels.guides, labels.guideIntro], compare: [labels.compare, labels.compareIntro], about: [labels.about, infoDescription("about", locale)], contact: [labels.contact, infoDescription("contact", locale)], privacy: [labels.privacy, infoDescription("privacy", locale)]
+			browsers: [labels.browsers, labels.browserIntro],
+			tools: [labels.tools, labels.toolIntro],
+			fingerprint: [labels.fingerprint, labels.fingerprintIntro],
+			guides: [labels.guides, labels.guideIntro],
+			compare: [
+				locale === "en"
+					? "Best & Free Antidetect Browser Comparison (2026)"
+					: locale === "zh-cn"
+						? "指纹浏览器对比：免费额度、价格与防关联横评"
+						: labels.compare,
+				labels.compareIntro
+			],
+			about: [labels.about, infoDescription("about", locale)],
+			contact: [labels.contact, infoDescription("contact", locale)],
+			privacy: [labels.privacy, infoDescription("privacy", locale)]
 		};
 		const [title, description] = sectionCopy[kind] ?? [labels.homeTitle, labels.homeDescription];
 		return { title, description };
