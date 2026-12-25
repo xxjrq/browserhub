@@ -182,6 +182,15 @@ ${sitePageEntries(locale).join("\n")}
 
 ${faq.map(row => `Q: ${row.question}\nA: ${row.answer}`).join("\n\n")}
 
+Q: Proxy IP Checker / Proxy Location Checker
+A: ${SITE}${localePath(locale, "tools/ip-purity-check")} | ${SITE}${localePath(locale, "tools/my-ip-lookup")} | ${SITE}${localePath(locale, "tools/proxy-speed-test")}
+
+Q: Selenium Browser Fingerprint / Browser Fingerprint API
+A: ${SITE}${localePath(locale, "tools/user-agent-parser")} | ${SITE}${localePath(locale, "fingerprint")}
+
+Q: Multi Account Browser Comparison
+A: ${SITE}${localePath(locale, "compare")} | ${SITE}${localePath(locale, "resources")}
+
 ## ${copy.languagesHeading}
 
 ${languageVersions.join("\n")}

@@ -47,10 +47,10 @@ const articles: RefreshArticle[] = [
 		sources: [sources.fingerprint, sources.w3cFingerprint, sources.creepjs, sources.chromium],
 		copy: {
 			en: {
-				title: "What Is Browser Fingerprinting? How It Works and Its Limits",
-				description: "Understand browser fingerprinting, active and passive signals, fingerprints versus cookies, why hashes change, and what proxies and browser profiles actually control.",
+				title: "What Is Fingerprinting in Browser? Guide",
+				description: "Learn what fingerprinting in a browser is, which browser fingerprint API signals sites read, active vs passive collection, and what proxies and profiles change.",
 				category: "Browser fundamentals",
-				content: "Browser fingerprinting combines observable browser, device and network characteristics to distinguish or correlate visits. It is a method of inference, rather than a permanent hardware serial number. This introduction explains the mechanism and its limits; use the separate signals reference for individual fields and the testing checklist for a full evaluation workflow.",
+				content: "TL;DR: Browser fingerprinting combines observable browser, device, and network characteristics (via HTTP headers and browser fingerprint APIs such as Canvas, WebGL, AudioContext, fonts, timezone, and Client Hints) to distinguish or correlate visits. It is an inference method rather than a permanent hardware serial number. This guide explains the mechanism and its limits; test your live environment in our [UA & Client Hints Lab](/en/tools/user-agent-parser/) or [Proxy Location & IP Checker](/en/tools/my-ip-lookup/).",
 				sections: [
 					{ heading: "How a browser fingerprint is assembled", body: "A page or server collects observations, turns them into a representation and compares that representation with earlier visits or other records. A simple implementation might hash a set of values; another might compare only a subset or assign probabilities. The resulting identifier belongs to that implementation, its input selection and its comparison rules.\n\n[MDN's definition](https://developer.mozilla.org/en-US/docs/Glossary/Fingerprinting) describes how combining characteristics can make a browser distinguishable. The important word is combining: a popular language setting alone tells little, while its combination with rendering behavior, version and device characteristics may distinguish a smaller group. A visible fingerprint hash does not reveal how many real people share it, what a different website collects, or whether the same browser will keep that hash after an update." },
 					{ heading: "Passive observation versus active measurement", body: "[W3C guidance](https://w3c.github.io/fingerprinting-guidance/#types_of_fingerprinting) distinguishes passive observations available in requests from active techniques that run code or inspect behavior on the client. Request headers and network characteristics can be available without the page running a dedicated JavaScript test. Drawing a pattern, measuring text layout or inspecting an API creates additional active observations.\n\nThis explains why disabling one script does not remove every observable characteristic. It also explains why a JavaScript report cannot describe everything a server sees. For an authorized investigation, label the collector and the layer: request, page API, rendered output or stored state. Avoid calling every unusual value a leak; first establish what was exposed and whether that contradicts the stated privacy requirement." },
@@ -61,16 +61,18 @@ const articles: RefreshArticle[] = [
 					{ heading: "Choose a proportionate next step", body: "Define the requirement in observable terms: keep client A's session out of client B's profile, route an authorized regional check through the expected gateway, or document what a browser API exposes. Match the control to that requirement, then verify ordinary site functions still work. Combining many unreviewed spoofing extensions can make the environment harder to explain and maintain.\n\nRead the [browser fingerprint signals reference](/en/guides/browser-fingerprint-signals/) when a field is unfamiliar. Use the [testing checklist](/en/guides/browser-fingerprint-testing-checklist/) when you need a repeatable before-and-after process. Privacy mitigations reduce particular exposures; they are not promises of anonymity, a new real-world identity or account acceptance. This article's date records source review and editorial work, not an independent product benchmark." },
 				],
 				faq: [
+					{ question: "What is fingerprinting in a browser in simple terms?", answer: "It is a technique that combines browser settings, rendering outputs, HTTP headers, and device characteristics so a website can recognize or correlate repeat visits even without reading cookies." },
+					{ question: "What is a browser fingerprint API?", answer: "Browser fingerprint APIs are ordinary web APIs—such as Canvas, WebGL, AudioContext, Intl.DateTimeFormat, navigator.userAgentData, and font measurements—whose combined outputs help distinguish browser environments." },
 					{ question: "Is a browser fingerprint the same as an IP address?", answer: "No. An IP address is one network observation. Fingerprinting can combine browser, rendering and other characteristics, so changing an IP does not necessarily change the rest of the representation." },
 					{ question: "Does clearing cookies stop fingerprinting?", answer: "Clearing cookies removes selected stored state. It does not guarantee that browser and device observations change, and it does not delete records already held by websites." },
 					{ question: "Does the same fingerprint prove that two visitors are one person?", answer: "No. A fingerprint can be shared, its interpretation depends on the collector and sample, and identifying a real person requires additional evidence. Treat a matching representation as a possible correlation, not a final identity finding." },
 				],
 			},
 			"zh-cn": {
-				title: "浏览器指纹是什么：工作原理、Cookie 区别与能力边界",
-				description: "解释浏览器指纹如何组合特征，区分主动与被动采集、唯一性与稳定性，以及代理、独立环境和清理 Cookie 分别能改变什么。",
+				title: "浏览器指纹是什么：原理、API 与 Cookie 区别",
+				description: "解释浏览器指纹是什么、常见 browser fingerprint API 信号有哪些，区分主动与被动采集、唯一性与稳定性，以及代理和独立环境各自能改变什么。",
 				category: "技术百科",
-				content: "浏览器指纹是把浏览器、设备和网络的可观察特征组合起来，用于区分或关联访问的方法。它属于推断，不是永久硬件序列号。本篇负责解释原理；单个字段的含义见信号词典，完整操作验收则使用另一篇检测清单，避免把三个问题混成一个分数。",
+				content: "速答 TL;DR：浏览器指纹是把浏览器、设备和网络的可观察特征（HTTP 请求头及 Canvas、WebGL、AudioContext、字体、时区、Client Hints 等浏览器 API 输出）组合起来，用于区分或关联访问的推断方法。它不是永久硬件序列号；可配合站内[UA 与 Selenium 指纹检测](/zh-cn/tools/user-agent-parser/)和[代理 IP 与位置查询](/zh-cn/tools/my-ip-lookup/)实时核验。",
 				sections: [
 					{ heading: "网站怎样组合出一个浏览器指纹", body: "页面或服务器先收集观察值，再整理成表示形式，与历史访问或其他记录比较。有的实现将一组字段做哈希，有的只比较部分字段，有的使用概率模型。因此，某个检测页上的指纹 ID，属于它选用的输入、算法和比较规则，不能当成整个互联网通用的设备编号。\n\n[MDN 的定义](https://developer.mozilla.org/en-US/docs/Glossary/Fingerprinting)强调多个特征的组合。常见语言单独看信息量很少，配合渲染行为、版本和设备特点，可能缩小对应群体。但一个哈希本身不会告诉你有多少真实用户与之相同，也不会告诉你另一个网站采了什么，或系统升级后它是否保持不变。先问采集了什么，再讨论结果意味着什么。" },
 					{ heading: "主动采集和被动观察有什么区别", body: "[W3C 指南](https://w3c.github.io/fingerprinting-guidance/#types_of_fingerprinting)区分请求中直接可见的被动特征，与通过客户端代码或行为测量获取的主动特征。请求头、部分网络信息不需要专门运行检测脚本就可能被服务器观察；绘图、测量文字布局、读取浏览器接口会增加其他观察值。\n\n所以，禁用一段脚本不代表所有可观察信息都消失；JavaScript 检测页也无法完整呈现服务器看到的网络层信息。排查时把采集位置写清：请求、页面 API、渲染结果还是存储状态。看到一个不常见的值，不必立刻叫作泄漏，先确认它暴露了什么、是否违反事先定义的隐私要求。" },
@@ -81,6 +83,7 @@ const articles: RefreshArticle[] = [
 					{ heading: "把下一步变成可验证的具体需求", body: "用可观察的语言描述目标：客户 A 的会话不能出现在客户 B 的环境；一次获授权的地区检查需要走指定出口；某个 API 暴露的数据需要记录。选择与目标相符的控制，再确认正常业务功能仍可使用。叠加很多未经评估的伪装扩展，反而会增加解释结果和持续维护的难度。\n\n不理解具体字段时查看[浏览器指纹信号词典](/zh-cn/guides/browser-fingerprint-signals/)；需要完整前后对照时使用[检测验收清单](/zh-cn/guides/browser-fingerprint-testing-checklist/)。隐私措施只能降低特定暴露，不构成匿名、现实身份变化或账号获准使用的承诺。本文更新日期表示资料核查与内容编辑，不是独立产品测试日期。" },
 				],
 				faq: [
+					{ question: "什么是 browser fingerprint API（浏览器指纹 API）？", answer: "它通常指 Canvas、WebGL、AudioContext、Intl.DateTimeFormat、navigator.userAgentData 和字体度量等标准网页 API；单个值很常见，但组合后可区分不同浏览器环境。" },
 					{ question: "浏览器指纹就是 IP 吗？", answer: "不是。IP 是一种网络观察值，指纹可以组合浏览器、渲染等多类特征，换 IP 不代表其他特征同步变化。" },
 					{ question: "清理 Cookie 能阻止指纹识别吗？", answer: "清理 Cookie 可以移除指定存储状态，但不能保证浏览器和设备特征改变，也不能删除网站已经持有的记录。" },
 					{ question: "指纹一样能证明是同一个人吗？", answer: "不能。不同设备可能共享同一表示，其含义取决于采集方法和样本；现实身份判断还需要其他证据。相同结果最多是关联线索。" },

@@ -59,9 +59,9 @@ export function pageMeta(locale: Locale, path: string) {
 			guides: [labels.guides, labels.guideIntro],
 			compare: [
 				locale === "en"
-					? "Best & Free Antidetect Browser Comparison (2026)"
+					? "Multi Account Browser Comparison (2026)"
 					: locale === "zh-cn"
-						? "指纹浏览器对比：免费额度、价格与防关联横评"
+						? "多账号指纹浏览器对比：免费额度与防关联"
 						: labels.compare,
 				labels.compareIntro
 			],

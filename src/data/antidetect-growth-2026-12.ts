@@ -401,7 +401,8 @@ const specs: BilingualSpec[] = [
 				faq: [
 					{ question: "Can Patchright replace a full team antidetect browser?", answer: "Only for code-driven automation. It does not provide a desktop profile dashboard, proxy catalog, team permissions or non-technical operator handoff." },
 					{ question: "Does Camoufox support Chrome Web Store extensions?", answer: "No. Camoufox is built on Firefox, so it does not run Chromium CRX extensions natively." },
-					{ question: "Why do developers move from Selenium to nodriver or Playwright?", answer: "Modern async tooling reduces WebDriver protocol overhead, improves reliability on dynamic apps and simplifies session persistence." }
+					{ question: "Why do developers move from Selenium to nodriver or Playwright?", answer: "Modern async tooling reduces WebDriver protocol overhead, improves reliability on dynamic apps and simplifies session persistence." },
+					{ question: "What exposes a Selenium browser fingerprint?", answer: "Default Selenium sessions often leak automation markers (navigator.webdriver, CDC variables, HeadlessChrome tokens, or inconsistent browser fingerprint API outputs such as navigator.userAgentData). Check your live build in our [UA & Selenium Browser Fingerprint Inspector](/en/tools/user-agent-parser/)." }
 				]
 			},
 			"zh-cn": {
@@ -420,7 +421,8 @@ const specs: BilingualSpec[] = [
 				faq: [
 					{ question: "Patchright 能完全替代商业指纹浏览器吗？", answer: "仅适合纯代码自动化。它不提供桌面可视化环境管理、团队权限与非技术人员协作能力。" },
 					{ question: "Camoufox 支持安装 Chrome 插件吗？", answer: "不支持，Camoufox 基于 Firefox 内核，无法直接运行 Chrome CRX 扩展。" },
-					{ question: "为什么大家从 Selenium 转向 nodriver 或 Playwright？", answer: "现代异步架构减少了 WebDriver 协议开销，在动态 SPA 页面和登录态持久化上更可靠。" }
+					{ question: "为什么大家从 Selenium 转向 nodriver 或 Playwright？", answer: "现代异步架构减少了 WebDriver 协议开销，在动态 SPA 页面和登录态持久化上更可靠。" },
+					{ question: "什么特征会暴露 Selenium 浏览器指纹？", answer: "默认 Selenium 容易残留 navigator.webdriver、CDC 变量、HeadlessChrome 标识或 navigator.userAgentData 等浏览器指纹 API 不一致问题，可用[UA 与 Selenium 指纹检测](/zh-cn/tools/user-agent-parser/)实时对比排查。" }
 				]
 			}
 		}

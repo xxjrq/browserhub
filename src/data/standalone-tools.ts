@@ -328,15 +328,15 @@ export const standaloneTools: StandaloneToolDef[] = [
 		relatedToolSlugs: ["ipqualityscore", "proxydetect", "dnsleaktest"],
 		relatedGuideSlugs: ["residential-vs-datacenter-proxies", "configure-socks5-proxy", "proxy-format-converter-cidr-checker"],
 		relatedFingerprintSlugs: ["timezone", "language", "dns"],
-		keywords: ["free ip purity check", "ip purity check", "ip purity test", "ip purity detection", "ip purity check online tool", "ip纯净度检测", "proxy risk score", "ipqualityscore alternative", "datacenter ip check"],
+		keywords: ["proxy ip checker", "ip proxy checker", "check ip is proxy", "free ip purity check", "ip purity check", "ip purity test", "ip纯净度检测", "proxy risk score", "ipqualityscore alternative"],
 		copy: {
 			"zh-cn": {
-				name: "IP 纯净度检测器",
-				title: "免费 IP 纯净度与代理风险在线检测",
+				name: "IP 纯净度与代理 IP 检测",
+				title: "免费代理 IP 纯净度检测与风险评分工具",
 				eyebrow: "11 套离线库 · 实时评分",
-				h1: "免费 IP 纯净度评分与代理风险在线检测",
-				shortDesc: "接入 11 套免费离线库，实时核查住宅/机房/Tor/黑名单/原生属性及浏览器时区语言一致性。",
-				description: "免费在线 IP 纯净度与代理风险检测工具：整合 DB-IP Lite、RIR、Tor、X4BNet、FireHOL 与 Spamhaus 等 11 套离线库，支持查询任意 IPv4/IPv6 与时区一致性。",
+				h1: "免费代理 IP 检测与纯净度评分工具（住宅/机房/黑名单）",
+				shortDesc: "接入 11 套免费离线库，实时核查代理 IP 的住宅/机房/Tor/黑名单/原生属性及浏览器时区语言一致性。",
+				description: "免费在线代理 IP 检测与纯净度评分工具：整合 DB-IP Lite、RIR、Tor、X4BNet、FireHOL 与 Spamhaus 等 11 套离线库，快速识别代理 IPv4/IPv6 属性与风险。",
 				featuresHeading: "核心核查维度",
 				features: [
 					"实时返回本机出口 IP 的 0–100 纯净度评分与住宅/移动/机房/Tor 分类",
@@ -394,12 +394,12 @@ export const standaloneTools: StandaloneToolDef[] = [
 				}
 			},
 			en: {
-				name: "IP Purity Check",
-				title: "Free IP Purity Check & Proxy Risk Test",
+				name: "IP Purity & Proxy Checker",
+				title: "Free Proxy IP Checker & Purity Score Test",
 				eyebrow: "11 Offline DBs · Live Scoring",
-				h1: "Free IP Purity Check & Proxy Risk Score Test",
-				shortDesc: "Live 0–100 IP purity gauge across 11 offline threat DBs plus timezone and UA parity checks.",
-				description: "Free live IP purity check backed by 11 offline databases including DB-IP Lite, RIR, Tor, X4BNet, FireHOL, and Spamhaus. Inspect any proxy IPv4/IPv6 and check timezone parity.",
+				h1: "Free Proxy IP Checker & IP Purity Score Test",
+				shortDesc: "Live proxy IP checker scoring 0–100 purity across 11 offline DBs plus timezone and UA parity.",
+				description: "Free live proxy IP checker backed by 11 offline DBs (DB-IP Lite, RIR, Tor, X4BNet, FireHOL, Spamhaus). Check if any IPv4/IPv6 is a datacenter, VPN, Tor, or clean residential IP.",
 				featuresHeading: "What This Check Inspects",
 				features: [
 					"Live 0–100 IP purity gauge classifying residential, mobile, hosting, and Tor exits",
@@ -441,6 +441,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						question: "How does this IP purity test compare to Scamalytics or IPQS?",
 						answer: "Commercial APIs use proprietary fraud weights and opposite scales. Here higher means cleaner (0–100 purity), backed transparently by 11 public offline databases plus native vs broadcast RIR signals."
+					},
+					{
+						question: "How can I check if an IP address is a proxy or datacenter host?",
+						answer: "Paste the IPv4 or IPv6 into this proxy IP checker to inspect ASN classification (residential, mobile, hosting, Tor), VPN/relay CIDR lists, Spamhaus/FireHOL blocklists, and reverse PTR records."
 					}
 				],
 				relatedHeading: "Related Tools & Proxy Guides",
@@ -2673,9 +2677,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 		"keywords": [
 			"scamalytics",
 			"scamalytics alternative",
+			"proxy ip checker",
+			"proxy location checker",
 			"ip fraud score",
 			"ip purity check",
-			"ip purity test",
 			"ip纯净度查询",
 			"代理ip风险检测"
 		],
@@ -2740,11 +2745,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			"en": {
 				"name": "Scamalytics Alternative",
-				"title": "Scamalytics Alternative: Free IP Purity Check",
+				"title": "Scamalytics Alt: Proxy IP & Purity Checker",
 				"eyebrow": "11 Offline DBs · Scamalytics Alt",
-				"h1": "Scamalytics Alternative: Free Live IP Purity & Risk Check",
-				"shortDesc": "Check any IPv4/IPv6 against 11 offline databases for datacenter flags, broadcast vs native status, and blocklists.",
-				"description": "Free Scamalytics and IPQualityScore alternative. Score any proxy IPv4 or IPv6 in real time across 11 offline databases with ASN, Tor/VPN, native/broadcast, and blocklist checks.",
+				"h1": "Scamalytics Alternative: Proxy IP & Purity Score Checker",
+				"shortDesc": "Check any proxy IPv4/IPv6 against 11 offline DBs for location, datacenter flags, native status, and blocklists.",
+				"description": "Free Scamalytics alternative, proxy IP checker, and proxy location checker. Score any IPv4/IPv6 across 11 offline DBs for ASN, Tor/VPN, native/broadcast, and blocklists.",
 				"featuresHeading": "Key Capabilities",
 				"features": [
 					"0-100 live IP purity speedometer backed by 11 offline databases",

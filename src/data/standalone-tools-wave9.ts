@@ -8,7 +8,7 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 		relatedToolSlugs: ["proxydetect", "dnsleaktest", "ipqualityscore"],
 		relatedGuideSlugs: ["configure-socks5-proxy", "residential-vs-datacenter-proxies", "err-proxy-connection-failed-chrome-fix"],
 		relatedFingerprintSlugs: ["dns", "tls", "webrtc"],
-		keywords: ["proxy speed test", "测速", "網速測試", "latency jitter test", "proxy latency checker", "browser speed test"],
+		keywords: ["proxy speed test", "proxy location checker", "proxy ip checker", "测速", "網速測試", "latency jitter test", "proxy latency checker", "browser speed test"],
 		copy: {
 			"zh-cn": {
 				name: "代理测速与延迟抖动测试",
@@ -71,11 +71,11 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 			},
 			en: {
 				name: "Proxy Speed Test",
-				title: "Proxy Speed Test: Latency, Jitter & Bandwidth",
+				title: "Proxy Speed Test: Latency, Jitter & Location",
 				eyebrow: "Real Egress Probe · Zero Fake Nodes",
-				h1: "Proxy Speed Test: Latency, Jitter & Download Bandwidth",
-				shortDesc: "Measure live RTT, P95, jitter, packet loss, and concurrent download Mbps over your current browser egress.",
-				description: "Free browser proxy speed test measuring live RTT, jitter, loss, and concurrent download Mbps across real HTTPS endpoints with observed edge POP details and one-click reports.",
+				h1: "Proxy Speed Test & Proxy Location Latency Checker",
+				shortDesc: "Measure live RTT, P95, jitter, packet loss, and observed POP location over your browser proxy.",
+				description: "Free proxy speed test and live proxy location checker measuring RTT, jitter, loss, and download Mbps across real HTTPS endpoints with observed edge POP details.",
 				featuresHeading: "Core Speed Metrics & Transparency",
 				features: [
 					"Probes four real HTTPS endpoints: BrowserHub Origin, Cloudflare Speed Edge, Anycast Trace, and 1.1.1.1",
@@ -113,6 +113,10 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 					{
 						question: "What latency and jitter are safe for multi-account ops?",
 						answer: "Average RTT under 180 ms, jitter below 35 ms, and 0% loss generally feel responsive. Values above 280 ms or noticeable failures warrant testing a closer or higher-quality residential ISP exit."
+					},
+					{
+						question: "How do I pair this speed test with a proxy IP checker or location checker?",
+						answer: "First confirm the exit IP, country, city, ASN, and native vs broadcast status in our My IP & Proxy Location Checker, then run this speed test to measure real latency, jitter, and POP routing on the same browser profile."
 					}
 				],
 				relatedHeading: "Related Proxy Tools & Guides",
@@ -756,15 +760,15 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 		relatedToolSlugs: ["browserleaks", "browserscan", "ipqualityscore"],
 		relatedGuideSlugs: ["residential-vs-datacenter-proxies", "webrtc-leak-check", "dns-leak-test-browser-proxy"],
 		relatedFingerprintSlugs: ["webrtc", "timezone", "language"],
-		keywords: ["my ip lookup", "ip 查询", "我的 ip", "check ip", "what is my ip", "ipv6 lookup", "asn checker"],
+		keywords: ["proxy ip checker", "proxy location checker", "my ip lookup", "ip 查询", "我的 ip", "check ip", "what is my ip", "ipv6 lookup", "asn checker"],
 		copy: {
 			"zh-cn": {
-				name: "我的 IP 查询",
-				title: "我的 IP 查询：IPv4/IPv6、ASN 与原生属性",
+				name: "代理 IP 与归属地查询",
+				title: "我的 IP 与代理位置查询：IPv4/IPv6、ASN",
 				eyebrow: "秒显出口 IP · 联动 11 套离线库",
-				h1: "我的 IP 查询（IPv4/IPv6、ASN、原生属性与泄漏核对）",
-				shortDesc: "秒显当前公网 IPv4/IPv6、ASN、城市、原生/广播属性、11 库纯净度与 WebRTC/时区核对。",
-				description: "免费在线我的 IP 查询工具：联动自研 /fpapi/ip 与 /fpapi/echo 实时显示 IPv4/IPv6、ASN、归属地、原生/广播属性、反向 PTR、WebRTC 与时区一致性，支持一键复制 IP 与 JSON。",
+				h1: "我的 IP 查询与代理位置检测（IPv4/IPv6、ASN 与原生属性）",
+				shortDesc: "秒显当前公网 IPv4/IPv6、代理位置、ASN、原生/广播属性、11 库纯净度与 WebRTC/时区核对。",
+				description: "免费在线代理 IP 与位置检测工具：联动 /fpapi/ip 与 /fpapi/echo 实时显示 IPv4/IPv6、ASN、国家城市、原生/广播属性、反向 PTR、WebRTC 与时区一致性。",
 				featuresHeading: "一站式 IP 核查能力",
 				features: [
 					"打开即秒显当前公网 IPv4/IPv6、国家省州城市与 HTTP/TLS 协议版本",
@@ -818,12 +822,12 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 				}
 			},
 			en: {
-				name: "My IP Lookup",
-				title: "What Is My IP? IPv4/IPv6, ASN & Leak Lookup",
+				name: "My IP & Proxy Location",
+				title: "Proxy Location & IP Checker: IPv4/IPv6, ASN",
 				eyebrow: "Instant Lookup · 11 Offline DBs",
-				h1: "What Is My IP? Live IPv4/IPv6, ASN & Leak Lookup",
-				shortDesc: "See your public IPv4/IPv6, ASN, city, native vs broadcast status, purity score, and WebRTC/TZ parity.",
-				description: "Free live My IP lookup powered by /fpapi/ip and /fpapi/echo: check IPv4/IPv6, ASN, native vs broadcast status, PTR, 11-DB purity score, WebRTC, and timezone parity.",
+				h1: "Proxy Location & IP Checker: Live IPv4/IPv6 & ASN Lookup",
+				shortDesc: "Instant proxy location checker & IP checker for IPv4/IPv6, ASN, native origin, purity, and leaks.",
+				description: "Free proxy location checker and proxy IP checker powered by 11 offline DBs: inspect IPv4/IPv6, country, city, ASN, native vs broadcast status, WebRTC, and timezone parity.",
 				featuresHeading: "All-in-One IP Lookup Signals",
 				features: [
 					"Instant display of your public IPv4/IPv6, country, region, city, and HTTP/TLS version",
@@ -861,6 +865,10 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 					{
 						question: "What if WebRTC shows a different IP than my HTTP exit?",
 						answer: "That indicates non-proxied UDP or dual-stack IPv6 leakage. Inspect the full SDP in the WebRTC Leak Test and restrict non-proxied UDP."
+					},
+					{
+						question: "How accurate is this proxy location checker for regional targeting?",
+						answer: "It compares GeoIP city and country against the RIR registry country (ARIN, RIPE, APNIC, etc.) to flag broadcast allocations announced outside their registered region, then checks your Intl timezone and browser language for parity."
 					}
 				],
 				relatedHeading: "Related Diagnostic Tools & Guides",
@@ -1120,15 +1128,15 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 		relatedToolSlugs: ["creepjs", "browserscan", "pixelscan"],
 		relatedGuideSlugs: ["user-agent-client-hints-check", "browser-fingerprint-changes-after-update", "browser-fingerprint-testing-checklist"],
 		relatedFingerprintSlugs: ["hardware", "workers", "tls"],
-		keywords: ["user agent parser", "client hints checker", "sec-ch-ua", "ua解析", "navigator.userAgentData"],
+		keywords: ["selenium browser fingerprint", "browser fingerprint api", "user agent parser", "client hints checker", "sec-ch-ua", "ua解析", "navigator.userAgentData"],
 		copy: {
 			"zh-cn": {
-				name: "User-Agent 解析器",
-				title: "User-Agent 解析与 Client Hints 一致性对比",
+				name: "UA 与 Selenium 指纹检测",
+				title: "UA、Client Hints 与 Selenium 指纹对比",
 				eyebrow: "纯本地零上传 · 实时读取 UA-CH",
-				h1: "User-Agent 解析器与 Client Hints（Sec-CH-UA）对比工具",
-				shortDesc: "实时读取当前 UA 与 navigator.userAgentData，支持粘贴任意 UA 并高亮系统/内核/版本冲突。",
-				description: "免费在线 User-Agent 解析与 Client Hints 检测工具：读取 navigator.userAgentData、Sec-CH-UA 与 HTTP 请求头 UA，对比任意自定义 UA 并高亮风控不一致项。",
+				h1: "User-Agent、Client Hints 与 Selenium 浏览器指纹检测工具",
+				shortDesc: "实时读取当前 UA 与 navigator.userAgentData，对比任意 UA 并高亮 Selenium/Headless/版本冲突。",
+				description: "免费本地 UA 与浏览器指纹 API 检测工具：读取 navigator.userAgentData、Sec-CH-UA 与 HTTP 请求头 UA，快速识别 Selenium/Headless 自动化特征及系统版本冲突。",
 				featuresHeading: "核心解析与风控对比能力",
 				features: [
 					"实时读取当前浏览器 User-Agent、navigator.platform 与 Client Hints 高熵字段",
@@ -1182,12 +1190,12 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 				}
 			},
 			en: {
-				name: "User-Agent Parser",
-				title: "User-Agent Parser & Client Hints Inspector",
+				name: "UA & Client Hints Lab",
+				title: "UA & Selenium Browser Fingerprint Inspector",
 				eyebrow: "100% Local · Live UA-CH Read",
-				h1: "User-Agent Parser & Client Hints (Sec-CH-UA) Inspector",
-				shortDesc: "Read live UA + navigator.userAgentData, parse any UA string, and highlight OS/engine/version mismatches.",
-				description: "Free local User-Agent parser and Client Hints inspector: read navigator.userAgentData, compare HTTP vs JS UA, parse custom strings, and highlight anti-fraud mismatches.",
+				h1: "User-Agent, Client Hints & Selenium Browser Fingerprint Inspector",
+				shortDesc: "Inspect live UA, browser fingerprint API hints (userAgentData), and Selenium/headless mismatches.",
+				description: "Free local User-Agent parser and browser fingerprint API inspector: check navigator.userAgentData, HTTP vs JS UA parity, and flag Selenium or HeadlessChrome mismatches.",
 				featuresHeading: "Parsing & Parity Capabilities",
 				features: [
 					"Reads live navigator.userAgent, navigator.platform, and high-entropy Client Hints",
@@ -1225,6 +1233,14 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 					{
 						question: "How do I keep UA and Client Hints consistent across accounts?",
 						answer: "Avoid JS-only spoofing extensions. Use isolated profiles whose UA, Client Hints, and actual browser engine version move together."
+					},
+					{
+						question: "What causes a Selenium browser fingerprint mismatch?",
+						answer: "Default Selenium or headless Chromium setups frequently expose HeadlessChrome tokens, mismatched platform or architecture values in navigator.userAgentData, or differences between HTTP User-Agent headers and JS API outputs."
+					},
+					{
+						question: "Which browser fingerprint API fields can sites read here?",
+						answer: "Sites commonly combine navigator.userAgent, navigator.platform, and Chromium's navigator.userAgentData (brands, mobile, platform, architecture, bitness, platformVersion, and uaFullVersion) with Sec-CH-UA HTTP request headers."
 					}
 				],
 				relatedHeading: "Related Fingerprint Tools & Guides",

@@ -307,11 +307,13 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 	const compareFaqItems = kind === "compare" && (locale === "zh-cn" || locale === "en")
 		? (locale === "zh-cn"
 			? [
+				{ q: "什么是多账号指纹浏览器（Multi-Account Browser）？", a: "多账号指纹浏览器为每个账号提供独立的 Cookie、存储、代理出口及可控浏览器指纹环境，常用于跨境电商、广告投放、社媒运营与隔离 QA 测试。" },
 				{ q: "免费指纹浏览器一般提供多少个永久免费环境？", a: "常见产品（如 AdsPower、GoLogin、Dolphin Anty、EasyBR 等）的免费额度通常在 2–10 个隔离环境不等，具体是否支持本地 API、团队协作和批量导入以各产品官网实时套餐为准。" },
 				{ q: "Linux 或 Android 团队该如何选型指纹浏览器？", a: "若需要 Linux 桌面端或自动化部署，可重点对比 Camoufox、GoLogin、Multilogin 与 Dolphin Anty；移动或安卓环境需核对厂商是否原生支持对应平台与独立内核更新节奏。" },
 				{ q: "选好指纹浏览器后怎么验证代理与环境有没有泄漏？", a: "建议依次用 BrowserHub 的 DNS 泄漏检测、WebRTC 泄漏检测、IP 纯净度查询与 Iphey 替代跨线程测试复核出口 IP、时区/语言一致性与 Worker 参数。" }
 			]
 			: [
+				{ q: "What is a multi account browser and how do I choose one?", a: "A multi account browser isolates cookies, storage, proxies, and browser fingerprint parameters per profile so authorized business or QA accounts do not overlap. Compare free profile quotas, local API access, engine updates, and proxy auth handling across the 36+ tools below." },
 				{ q: "Which free antidetect browsers offer permanent free profiles?", a: "Free profile quotas typically range from 2 to 10 isolated environments across tools like AdsPower, GoLogin, Dolphin Anty, and EasyBR. Always verify current API, automation, and proxy limits on each vendor's pricing page." },
 				{ q: "What should Linux or Android teams compare?", a: "Linux desktop and headless teams should inspect engine updates, Playwright/Puppeteer API access, and local vs cloud storage (for example Camoufox, GoLogin, or Multilogin). Android workflows require checking native mobile support rather than UA-only emulation." },
 				{ q: "How do I test whether an antidetect browser leaks my proxy?", a: "After configuring a profile, run live checks with the DNS Leak Test, WebRTC Leak Test, IP Purity Check, and Iphey Alternative Lab to confirm exit IP, timezone/language parity, IPv4/IPv6 candidates, and Worker consistency." }
@@ -487,11 +489,13 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 		if (kind === "compare" && (locale === "zh-cn" || locale === "en")) {
 			const compareFaqSchema = locale === "zh-cn"
 				? [
+					{ q: "什么是多账号指纹浏览器（Multi-Account Browser）？", a: "多账号指纹浏览器为每个账号提供独立的 Cookie、存储、代理出口及可控浏览器指纹环境，常用于跨境电商、广告投放、社媒运营与隔离 QA 测试。" },
 					{ q: "免费指纹浏览器一般提供多少个永久免费环境？", a: "常见产品（如 AdsPower、GoLogin、Dolphin Anty、EasyBR 等）的免费额度通常在 2–10 个隔离环境不等，具体是否支持本地 API、团队协作和批量导入以各产品官网实时套餐为准。" },
 					{ q: "Linux 或 Android 团队该如何选型指纹浏览器？", a: "若需要 Linux 桌面端或自动化部署，可重点对比 Camoufox、GoLogin、Multilogin 与 Dolphin Anty；移动或安卓环境需核对厂商是否原生支持对应平台与独立内核更新节奏。" },
 					{ q: "选好指纹浏览器后怎么验证代理与环境有没有泄漏？", a: "建议依次用 BrowserHub 的 DNS 泄漏检测、WebRTC 泄漏检测、IP 纯净度查询与 Iphey 替代跨线程测试复核出口 IP、时区/语言一致性与 Worker 参数。" }
 				]
 				: [
+					{ q: "What is a multi account browser and how do I choose one?", a: "A multi account browser isolates cookies, storage, proxies, and browser fingerprint parameters per profile so authorized business or QA accounts do not overlap. Compare free profile quotas, local API access, engine updates, and proxy auth handling across the 36+ tools below." },
 					{ q: "Which free antidetect browsers offer permanent free profiles?", a: "Free profile quotas typically range from 2 to 10 isolated environments across tools like AdsPower, GoLogin, Dolphin Anty, and EasyBR. Always verify current API, automation, and proxy limits on each vendor's pricing page." },
 					{ q: "What should Linux or Android teams compare?", a: "Linux desktop and headless teams should inspect engine updates, Playwright/Puppeteer API access, and local vs cloud storage (for example Camoufox, GoLogin, or Multilogin). Android workflows require checking native mobile support rather than UA-only emulation." },
 					{ q: "How do I test whether an antidetect browser leaks my proxy?", a: "After configuring a profile, run live checks with the DNS Leak Test, WebRTC Leak Test, IP Purity Check, and Iphey Alternative Lab to confirm exit IP, timezone/language parity, IPv4/IPv6 candidates, and Worker consistency." }

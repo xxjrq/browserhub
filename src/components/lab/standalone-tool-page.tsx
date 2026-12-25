@@ -80,15 +80,15 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 	const bridgeCopy: Record<Locale, { toolsHeading: string; compareTitle: string; compareDesc: string; compareCta: string }> = {
 		"zh-cn": {
 			toolsHeading: "其他免费实时诊断工具",
-			compareTitle: "正在选型免费或高性价比指纹浏览器？",
-			compareDesc: "按免费额度、内核版本、本地 API 与代理绑定机制横向对比 36+ 款指纹浏览器。",
-			compareCta: "查看指纹浏览器对比"
+			compareTitle: "正在选型多账号指纹浏览器？",
+			compareDesc: "按免费额度、内核版本、本地 API 与代理绑定机制横向对比 36+ 款多账号浏览器（Multi-Account Browser）。",
+			compareCta: "查看多账号浏览器对比"
 		},
 		en: {
 			toolsHeading: "More Free Live Diagnostic Tools",
-			compareTitle: "Choosing the Best Free Antidetect Browser?",
-			compareDesc: "Compare 36+ antidetect browsers side by side across free profile quotas, Chromium/Firefox engines, APIs, and proxy support.",
-			compareCta: "Compare Antidetect Browsers"
+			compareTitle: "Choosing the Best Multi Account Browser?",
+			compareDesc: "Compare 36+ multi-account and antidetect browsers side by side across free profile quotas, Chromium/Firefox engines, APIs, and proxy support.",
+			compareCta: "Compare Multi Account Browsers"
 		},
 		ja: {
 			toolsHeading: "その他の無料診断ツール",
@@ -128,6 +128,30 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 		{ slug: "camoufox-vs-gologin", label: "Camoufox vs GoLogin" }
 	];
 
+	const tldrMap: Partial<Record<StandaloneToolDef["slug"], Partial<Record<Locale, { label: string; text: string }>>>> = {
+		"my-ip-lookup": {
+			"zh-cn": { label: "速答 TL;DR", text: "本工具是免费实时代理 IP 与位置检测工具：打开即显示 IPv4/IPv6、国家城市、ASN、RIR 原生/广播属性与 11 库纯净度，同时核对 WebRTC 与时区是否一致，免登录无日志。" },
+			en: { label: "Quick Answer", text: "This live proxy location checker and proxy IP checker reveals your IPv4/IPv6, country/city, ASN, native vs broadcast RIR status, 11-DB purity score, and WebRTC/timezone parity with zero login or logging." }
+		},
+		"ip-purity-check": {
+			"zh-cn": { label: "速答 TL;DR", text: "输入任意 IPv4/IPv6 即可用 11 套公开离线库（DB-IP、RIR、Tor、FireHOL、Spamhaus 等）判断是否为住宅、机房、VPN 或黑名单 IP；分值越高（0–100）越纯净。" },
+			en: { label: "Quick Answer", text: "A proxy IP checker identifies whether an IPv4/IPv6 belongs to a residential ISP, mobile network, hosting/datacenter ASN, Tor exit, or blocklist across 11 public offline DBs — higher scores (0–100) mean cleaner IPs." }
+		},
+		"scamalytics-alternative": {
+			"zh-cn": { label: "速答 TL;DR", text: "与 Scamalytics 欺诈分方向相反，本页 0–100 分越高代表越纯净；支持任意代理 IPv4/IPv6 位置与风险实时复查，并附第三方交叉验证入口。" },
+			en: { label: "Quick Answer", text: "Unlike Scamalytics fraud points, higher scores here (0–100) mean cleaner residential IPs. Combine this proxy IP & location checker with multi-source cross-checks before using sensitive accounts." }
+		},
+		"proxy-speed-test": {
+			"zh-cn": { label: "速答 TL;DR", text: "实测当前浏览器代理出口到 4 个真实 HTTPS 端点的 RTT、P95、抖动、失败率与下载 Mbps，并回显实际接入 POP 位置，绝不虚构海外节点。" },
+			en: { label: "Quick Answer", text: "Run a real browser proxy speed test to measure RTT, P95 latency, jitter, packet loss, concurrent download Mbps, and observed edge POP location over your live egress path — zero fake regional nodes." }
+		},
+		"user-agent-parser": {
+			"zh-cn": { label: "速答 TL;DR", text: "实时读取 UA 与 navigator.userAgentData 高熵字段，并与服务端 HTTP 请求头对比，快速定位 Selenium/Headless 自动化特征及 OS/内核/版本不一致风控。" },
+			en: { label: "Quick Answer", text: "Detect Selenium browser fingerprint drift and browser fingerprint API mismatches by comparing live navigator.userAgentData, Sec-CH-UA, HTTP User-Agent headers, and pasted UA strings locally." }
+		}
+	};
+	const tldr = tldrMap[tool.slug]?.[locale];
+
 	return (
 		<article className="mx-auto max-w-6xl" data-standalone-tool={tool.slug}>
 			<header className="mb-8">
@@ -137,6 +161,12 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				</p>
 				<h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{copy.h1}</h1>
 				<p className="mt-4 max-w-3xl text-lg leading-8 text-muted-foreground">{copy.description}</p>
+				{tldr && (
+					<div className="mt-4 max-w-3xl rounded-r-xl border-l-2 border-primary bg-primary/[0.06] px-4 py-3 text-sm leading-6 text-foreground/90">
+						<span className="mr-2 font-mono text-[11px] font-semibold tracking-wider text-primary uppercase">{tldr.label}:</span>
+						<span>{tldr.text}</span>
+					</div>
+				)}
 			</header>
 
 			<div className="mb-12">

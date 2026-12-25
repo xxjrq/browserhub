@@ -217,6 +217,18 @@ A: BrowserHub only organises publicly available information. Prices, plans and f
 Q: What does the review date on a product entry mean?
 A: It is the date a reviewer read the vendor's own documentation for the listed fields. It is not a test date, not a performance measurement, and not a guarantee that a listed price is still available.
 
+Q: What is the best free proxy IP checker and proxy location checker?
+A: Use https://browserhub.co/en/tools/ip-purity-check/ (proxy IP checker across 11 offline DBs for residential, mobile, hosting/datacenter, Tor, VPN, and blocklist flags) and https://browserhub.co/en/tools/my-ip-lookup/ (proxy location checker for IPv4/IPv6, country/city, ASN, native vs broadcast RIR status, WebRTC, and timezone parity). Both require no login and use no-store responses.
+
+Q: What is fingerprinting in a browser and what is a browser fingerprint API?
+A: Fingerprinting combines HTTP headers and standard browser fingerprint APIs (Canvas, WebGL, AudioContext, fonts, Intl timezone, navigator.userAgentData) to distinguish or correlate visits without relying on cookies. See https://browserhub.co/en/guides/browser-fingerprinting-explained/ and test live outputs at https://browserhub.co/en/tools/user-agent-parser/.
+
+Q: How can I inspect a Selenium browser fingerprint?
+A: Open https://browserhub.co/en/tools/user-agent-parser/ inside your automated or desktop browser to compare live navigator.userAgent, navigator.userAgentData, Sec-CH-UA, and HTTP User-Agent headers for HeadlessChrome or OS/engine mismatches. Architecture trade-offs are documented at https://browserhub.co/en/guides/patchright-vs-nodriver-vs-camoufox-antidetect/.
+
+Q: How do I choose a multi account browser?
+A: Compare 36+ multi account browser options by free profile quota, engine, OS coverage, local API, and proxy handling at https://browserhub.co/en/compare/, and follow the operational lifecycle checklist at https://browserhub.co/en/guides/multi-account-best-practices/.
+
 ## Links / 项目与链接
 - Site: ${SITE}/
 - GitHub: https://github.com/xxjrq/antidetect-browser-hub
