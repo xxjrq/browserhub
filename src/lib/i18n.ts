@@ -6,13 +6,14 @@ import { browsers, comparisons, guides, technologies, tools, type BrowserResourc
 import { localizedGuideCopy } from "@/data/guide-translations";
 import { fingerprintCategoryLabel, fingerprintSignalSummary } from "@/data/fingerprint-sections";
 import { infoDescription } from "@/data/info-sections";
+import { resourceHubCopy } from "@/data/resource-hub";
 
 import { locales, localeMeta, localePath, contentLocales, contentPath, t, type Locale } from "./locale-ui";
 export * from "./locale-ui";
 
 export type LocalizedKind = "home" | "browsers" | "tools" | "fingerprint" | "guides" | "compare";
 export const manifestPaths = [
-	"", "browsers", "tools", "fingerprint", "guides", "compare", "about", "contact", "privacy",
+	"", "browsers", "tools", "resources", "fingerprint", "guides", "compare", "about", "contact", "privacy",
 	...browsers.map(item => `browsers/${item.slug}`),
 	...standaloneTools.map(item => `tools/${item.slug}`),
 	...tools.map(item => `tools/${item.slug}`),
@@ -66,7 +67,8 @@ export function pageMeta(locale: Locale, path: string) {
 			],
 			about: [labels.about, infoDescription("about", locale)],
 			contact: [labels.contact, infoDescription("contact", locale)],
-			privacy: [labels.privacy, infoDescription("privacy", locale)]
+			privacy: [labels.privacy, infoDescription("privacy", locale)],
+			resources: [resourceHubCopy[locale].title, resourceHubCopy[locale].description]
 		};
 		const [title, description] = sectionCopy[kind] ?? [labels.homeTitle, labels.homeDescription];
 		return { title, description };

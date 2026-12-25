@@ -24,6 +24,7 @@ export function Footer() {
 	const resources = [
 		{ name: copy.links.browsers, href: href("browsers") },
 		{ name: copy.links.tools, href: href("tools") },
+		{ name: copy.links.resources, href: href("resources") },
 		{ name: copy.links.fingerprint, href: href("fingerprint") },
 		{ name: copy.links.guides, href: href("guides") },
 		{ name: copy.links.compare, href: href("compare") }

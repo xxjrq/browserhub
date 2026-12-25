@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Radar, ShieldAlert } from "lucide-react";
+import { ArrowRight, Check, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Radar, ShieldAlert, Gauge, Terminal, MapPin } from "lucide-react";
 import { SectionBody } from "@/components/section-body";
 import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
 import { IpPurityLab } from "@/components/lab/ip-purity-lab";
@@ -7,6 +7,10 @@ import { CookieConverterLab } from "@/components/lab/cookie-converter-lab";
 import { Ja4TlsLab } from "@/components/lab/ja4-tls-lab";
 import { Totp2faLab } from "@/components/lab/totp-2fa-lab";
 import { DnsLeakLab } from "@/components/lab/dns-leak-lab";
+import { ProxySpeedTestLab } from "@/components/lab/proxy-speed-test-lab";
+import { ProxyFormatConverterLab } from "@/components/lab/proxy-format-converter-lab";
+import { MyIpLookupLab } from "@/components/lab/my-ip-lookup-lab";
+import { UserAgentParserLab } from "@/components/lab/user-agent-parser-lab";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { standaloneTools, type StandaloneToolDef } from "@/data/standalone-tools";
 import { guides, technologies, tools } from "@/data/resources";
@@ -24,6 +28,10 @@ function ToolEyebrowIcon({ slug }: { slug: StandaloneToolDef["slug"] }) {
 		case "whoer-alternative": return <Radar className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "iphey-alternative": return <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "scamalytics-alternative": return <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "proxy-speed-test": return <Gauge className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "proxy-format-converter": return <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "my-ip-lookup": return <MapPin className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "user-agent-parser": return <Terminal className="h-3.5 w-3.5" aria-hidden="true" />;
 	}
 }
 
@@ -141,6 +149,10 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "whoer-alternative" && <WorkbenchLab locale={locale} defaultTab="overview" standaloneSlug="whoer-alternative" />}
 				{tool.slug === "iphey-alternative" && <WorkbenchLab locale={locale} defaultTab="antibot" standaloneSlug="iphey-alternative" />}
 				{tool.slug === "scamalytics-alternative" && <IpPurityLab locale={locale} standaloneSlug="scamalytics-alternative" />}
+				{tool.slug === "proxy-speed-test" && <ProxySpeedTestLab locale={locale} />}
+				{tool.slug === "proxy-format-converter" && <ProxyFormatConverterLab locale={locale} />}
+				{tool.slug === "my-ip-lookup" && <MyIpLookupLab locale={locale} />}
+				{tool.slug === "user-agent-parser" && <UserAgentParserLab locale={locale} />}
 			</div>
 
 			<section className="mt-10">

@@ -18,21 +18,22 @@ export function Header() {
 	const labels = t(locale);
 	const a11yText = a11y(locale);
 	const rawResourcePath = isLocalized ? pathname.replace(/^\/(zh-cn|en|ja|ko|es|pt|ru)\/?/, "").replace(/^\/+|\/+$/g, "") : pathname.replace(/^\/+|\/+$/g, "");
-	const resourcePath = /^(browsers|tools|fingerprint|guides|compare|about|contact|privacy)(\/|$)/.test(rawResourcePath) ? rawResourcePath : "";
+	const resourcePath = /^(browsers|tools|resources|fingerprint|guides|compare|about|contact|privacy)(\/|$)/.test(rawResourcePath) ? rawResourcePath : "";
 	const homeHref = isLocalized ? localePath(locale) : "/";
-	const navShortByLocale: Record<string, { browsers: string; tools: string; fingerprint: string; guides: string; compare: string }> = {
-		"zh-cn": { browsers: "指纹浏览器", tools: "检测工具", fingerprint: "指纹技术", guides: "指南教程", compare: "浏览器对比" },
-		en: { browsers: "Browsers", tools: "Tools", fingerprint: "Fingerprint", guides: "Guides", compare: "Compare" },
-		ja: { browsers: "ブラウザ", tools: "ツール", fingerprint: "指紋技術", guides: "ガイド", compare: "比較" },
-		ko: { browsers: "브라우저", tools: "도구", fingerprint: "핑거프린트", guides: "가이드", compare: "비교" },
-		es: { browsers: "Navegadores", tools: "Herramientas", fingerprint: "Huella", guides: "Guías", compare: "Comparar" },
-		pt: { browsers: "Navegadores", tools: "Ferramentas", fingerprint: "Fingerprint", guides: "Guias", compare: "Comparar" },
-		ru: { browsers: "Браузеры", tools: "Инструменты", fingerprint: "Отпечатки", guides: "Гиды", compare: "Сравнение" }
+	const navShortByLocale: Record<string, { browsers: string; tools: string; resources: string; fingerprint: string; guides: string; compare: string }> = {
+		"zh-cn": { browsers: "指纹浏览器", tools: "检测工具", resources: "资源库", fingerprint: "指纹技术", guides: "指南教程", compare: "浏览器对比" },
+		en: { browsers: "Browsers", tools: "Tools", resources: "Resources", fingerprint: "Fingerprint", guides: "Guides", compare: "Compare" },
+		ja: { browsers: "ブラウザ", tools: "ツール", resources: "リソース", fingerprint: "指紋技術", guides: "ガイド", compare: "比較" },
+		ko: { browsers: "브라우저", tools: "도구", resources: "리소스", fingerprint: "핑거프린트", guides: "가이드", compare: "비교" },
+		es: { browsers: "Navegadores", tools: "Herramientas", resources: "Recursos", fingerprint: "Huella", guides: "Guías", compare: "Comparar" },
+		pt: { browsers: "Navegadores", tools: "Ferramentas", resources: "Recursos", fingerprint: "Fingerprint", guides: "Guias", compare: "Comparar" },
+		ru: { browsers: "Браузеры", tools: "Инструменты", resources: "Ресурсы", fingerprint: "Отпечатки", guides: "Гиды", compare: "Сравнение" }
 	};
 	const navShort = navShortByLocale[locale] ?? navShortByLocale.en;
 	const navigation = [
 		{ name: navShort.browsers, path: "browsers" },
 		{ name: navShort.tools, path: "tools" },
+		{ name: navShort.resources, path: "resources" },
 		{ name: navShort.fingerprint, path: "fingerprint" },
 		{ name: navShort.guides, path: "guides" },
 		{ name: navShort.compare, path: "compare" }

@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/locale-ui";
+import { standaloneToolsWave9 } from "./standalone-tools-wave9";
 
 export type StandaloneToolSlug =
 	| "webrtc-leak-test"
@@ -9,7 +10,11 @@ export type StandaloneToolSlug =
 	| "dns-leak-test"
 	| "whoer-alternative"
 	| "iphey-alternative"
-	| "scamalytics-alternative";
+	| "scamalytics-alternative"
+	| "proxy-speed-test"
+	| "proxy-format-converter"
+	| "my-ip-lookup"
+	| "user-agent-parser";
 
 export type StandaloneToolLocaleCopy = {
 	name: string;
@@ -51,6 +56,7 @@ export type StandaloneToolDef = {
 };
 
 export const standaloneTools: StandaloneToolDef[] = [
+	...standaloneToolsWave9,
 	{
 		slug: "webrtc-leak-test",
 		categorySlug: "privacy-testing",

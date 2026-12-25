@@ -112,6 +112,17 @@ export function HomePage() {
 							</Link>
 						))}
 					</div>
+					<div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary/25 bg-card p-5">
+						<div className="min-w-0">
+							<p className="font-mono text-[11px] tracking-wider text-primary uppercase">Resource Directory · 6 Pillars</p>
+							<h3 className="mt-1 font-semibold">出海与自媒体资源导航库</h3>
+							<p className="mt-1 text-xs leading-5 text-muted-foreground">聚合代理测速、指纹浏览器、检测实验室、自动化 AI Bridge、矩阵运维工具与隐私避坑清单。</p>
+						</div>
+						<Link href="/zh-cn/resources/" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "shrink-0")}>
+							浏览资源库
+							<ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
+						</Link>
+					</div>
 				</div>
 			</section>
 

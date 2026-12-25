@@ -1,6 +1,7 @@
 import { evidenceCopy } from "@/lib/evidence-copy";
 import { llmsLocaleCopy } from "@/data/llms-locale-copy";
 import { infoDescription, infoFaq } from "@/data/info-sections";
+import { resourceHubCopy } from "@/data/resource-hub";
 import { localizedGuideCopy } from "@/data/guide-translations";
 import { browsers, comparisons, guides, technologies, tools } from "@/data/resources";
 import { standaloneTools } from "@/data/standalone-tools";
@@ -106,6 +107,7 @@ function sitePageEntries(locale: Locale) {
 		[labels.home, "", labels.homeDescription],
 		[labels.browsers, "browsers", labels.browserIntro],
 		[labels.tools, "tools", labels.toolIntro],
+		[labels.resources, "resources", resourceHubCopy[locale].description],
 		[labels.fingerprint, "fingerprint", labels.fingerprintIntro],
 		[labels.guides, "guides", labels.guideIntro],
 		[labels.compare, "compare", labels.compareIntro],

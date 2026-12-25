@@ -3,6 +3,7 @@ import { browsers, comparisons, guides, technologies, tools } from "@/data/resou
 import { standaloneTools } from "@/data/standalone-tools";
 import { localizedGuideCopy } from "@/data/guide-translations";
 import { llmsLocaleCopy } from "@/data/llms-locale-copy";
+import { resourceHubCopy } from "@/data/resource-hub";
 import { comparisonCopy, localizedResourceDescription } from "@/lib/i18n";
 import { localeMeta, localePath, locales } from "@/lib/locale-ui";
 
@@ -196,6 +197,8 @@ ${guideFacts}
 - [About the catalogue](${SITE}/en/about/) · [About the catalogue](${SITE}/zh-cn/about/) — how the directory is structured, which fields every entry shares, and how each entry is checked.
 - [Contact and contribute](${SITE}/en/contact/) · [Contact and contribute](${SITE}/zh-cn/contact/) — how to submit a price or feature correction, a new product or a new guide.
 - [Privacy notice](${SITE}/en/privacy/) · [Privacy notice](${SITE}/zh-cn/privacy/) — what this site does not collect, what the analytics script and the server access log do record, and how to delete local data.
+- [Resource directory](${SITE}/en/resources/) · [资源导航库](${SITE}/zh-cn/resources/) — ${resourceHubCopy.en.description}
+  - 中文：${resourceHubCopy["zh-cn"].description}
 
 ## Localized knowledge files / 多语言知识文件
 The llms.txt specification places a knowledge file "at the site root, or at any path within it, covering the pages under that path", and says that "where more than one file applies, agents should use the most specific one". Each language below therefore has its own file covering the pages under its path, written in that language.

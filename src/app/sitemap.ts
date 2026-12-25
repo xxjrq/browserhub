@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
 	const baseUrl = "https://browserhub.co";
 	const paths = locales.flatMap(locale => [
-		"", "browsers", "tools", "fingerprint", "guides", "compare", "about", "contact", "privacy",
+		"", "browsers", "tools", "resources", "fingerprint", "guides", "compare", "about", "contact", "privacy",
 		...browsers.map(item => `browsers/${item.slug}`),
 		...standaloneTools.map(item => `tools/${item.slug}`),
 		...tools.map(item => `tools/${item.slug}`),
