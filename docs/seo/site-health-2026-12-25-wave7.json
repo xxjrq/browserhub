@@ -1,0 +1,255 @@
+{
+  "generatedAt": "2026-12-25T06:59:40.509Z",
+  "dir": "/Users/myd/develop/brower/easybrmy/browsertools/out",
+  "healthScore": 92,
+  "metrics": {
+    "totalIndexable": 1353,
+    "hasFaq": 1311,
+    "faqCoveragePct": 96.9,
+    "jsonLdErrors": 0,
+    "multiH1": 0,
+    "enHanzi": 0,
+    "brokenInternalLinks": 0,
+    "nonReciprocalHreflang": 0,
+    "orphanPages": 0,
+    "missingDesc": 0,
+    "shortDesc": 57,
+    "longTitleEn": 127,
+    "longTitleZh": 30
+  },
+  "focusStats": {
+    "/en/guides/": {
+      "totalGuideLinks": 176,
+      "first12Count": 12,
+      "first12FingerprintCore": 12,
+      "first12AiConsumer": 0
+    },
+    "/en/": {
+      "totalGuideLinks": 8,
+      "first12Count": 8,
+      "first12FingerprintCore": 8,
+      "first12AiConsumer": 0
+    },
+    "/zh-cn/guides/": {
+      "totalGuideLinks": 176,
+      "first12Count": 12,
+      "first12FingerprintCore": 12,
+      "first12AiConsumer": 0
+    },
+    "/zh-cn/": {
+      "totalGuideLinks": 8,
+      "first12Count": 8,
+      "first12FingerprintCore": 8,
+      "first12AiConsumer": 0
+    }
+  },
+  "samples": {
+    "enHanzi": [],
+    "longTitleEn": [
+      {
+        "route": "/en/guides/ai-browser-audit-rental-listings-before-a-viewing/",
+        "len": 72,
+        "title": "Use an AI Browser to Check Rental Listings Before a Viewing | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-audit-subscriptions-before-cancelling/",
+        "len": 71,
+        "title": "Use an AI Browser to Audit Subscriptions Before You Cancel | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-build-degree-plan-from-course-catalogs/",
+        "len": 74,
+        "title": "Use an AI Browser to Draft a Degree Plan from Course Catalogs | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-calendar-timezone-proposal/",
+        "len": 71,
+        "title": "Propose Meeting Times Across Time Zones with an AI Browser | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-check-laptop-dock-compatibility/",
+        "len": 75,
+        "title": "Use an AI Browser to Check a Laptop and USB-C Dock Combination | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-check-used-car-recalls-by-vin/",
+        "len": 74,
+        "title": "Use an AI Browser to Check a Used Car for Open Recalls by VIN | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-compare-products-across-sites/",
+        "len": 71,
+        "title": "Compare the Same Product Across Sellers with an AI Browser | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-expense-report-reconciliation/",
+        "len": 72,
+        "title": "Reconcile an AI-Drafted Expense Report Against Its Receipts | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-job-application-status/",
+        "len": 80,
+        "title": "Track AI-Assisted Job Applications with Evidence, Not a Green Check | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-meeting-prep-brief/",
+        "len": 80,
+        "title": "Prepare an AI Browser Meeting Brief from Calendar, Email, and Notes | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-pdf-summary/",
+        "len": 74,
+        "title": "How to summarize a PDF in an AI browser and verify the answer | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-scholarship-eligibility-shortlist/",
+        "len": 85,
+        "title": "Use an AI Browser to Shortlist Scholarships Without Guessing Eligibility | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-shortlist-job-postings/",
+        "len": 70,
+        "title": "Use an AI Browser to Build a Job Shortlist You Can Verify | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-tab-access-permissions/",
+        "len": 74,
+        "title": "Why an AI Browser Cannot See a Tab: Check the Permission Path | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-task-platform-chooser/",
+        "len": 74,
+        "title": "Choose an AI browser by task: page help, research, or actions | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-trace-github-issue-to-released-fix/",
+        "len": 72,
+        "title": "Use an AI Browser to Trace a GitHub Issue to a Released Fix | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-trip-planning/",
+        "len": 82,
+        "title": "Plan a Trip with an AI Browser: Compare Dates, Transfers, and Sources | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-verify-contractor-license-before-hire/",
+        "len": 79,
+        "title": "Use an AI Browser to Verify a Contractor’s Washington Registration | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-volunteer-opportunity-shortlist/",
+        "len": 77,
+        "title": "Use an AI Browser to Find Volunteer Roles That Fit Your Schedule | BrowserHub"
+      },
+      {
+        "route": "/en/guides/ai-browser-vs-browser-agent/",
+        "len": 76,
+        "title": "AI browser vs browser agent: how to tell what you actually need | BrowserHub"
+      }
+    ],
+    "shortDesc": [
+      {
+        "route": "/zh-cn/guides/ai-browser-audit-rental-listings-before-a-viewing/",
+        "len": 41,
+        "desc": "把公开房源整理成带来源的对照表，分开记录月租与入住费用，并标出需要人工确认的内容。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-audit-subscriptions-before-cancelling/",
+        "len": 40,
+        "desc": "从服务商和账单来源整理带日期的订阅清单，核对续费条款，并由用户保留最终取消决定。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-build-conference-agenda/",
+        "len": 40,
+        "desc": "从公开的多轨日程中筛选场次，保留来源链接、时区和换场时间，并标出尚未解决的冲突。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-build-degree-plan-from-course-catalogs/",
+        "len": 47,
+        "desc": "把官方课程要求整理成带来源的计划草稿，保留先修课和开课学期规则，并把未解决的问题交给学业顾问。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-check-laptop-dock-compatibility/",
+        "len": 41,
+        "desc": "根据厂商的具体型号资料，核实一套笔记本、扩展坞、线缆和显示器组合能否支持所需功能。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-compare-products-across-sites/",
+        "len": 36,
+        "desc": "先核对准确型号、配置和售卖条件，再比较商家页面显示的总价、保修和退货期。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-expense-report-reconciliation/",
+        "len": 40,
+        "desc": "把每条草稿对应到收据，检查日期、币种、重复项和总额，然后停在提交和政策判断之前。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-job-application-status/",
+        "len": 46,
+        "desc": "记录雇主、职位编号、简历版本、草稿状态和雇主侧确认；不自动提交，也不把绿色勾号当作申请成功。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-meeting-prep-brief/",
+        "len": 46,
+        "desc": "从获准访问的日历事件及相关资料整理有来源的简报，标明待确认事项和议程草稿；复核前不对外发送。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-organize-tabs-by-task/",
+        "len": 42,
+        "desc": "把 AI 标签建议当作可复核的工作索引，整理前先核对保存方式、隐私范围和未完成页面。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-scholarship-eligibility-shortlist/",
+        "len": 45,
+        "desc": "按官方来源、资格规则、截止时间和缺失证据比较奖学金。把智能体给出的清单与实际获奖决定分开。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-shortlist-job-postings/",
+        "len": 43,
+        "desc": "把公开招聘信息整理成带来源的岗位短名单，保留硬性条件、证据、重复项和申请前的人工确认。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-task-platform-chooser/",
+        "len": 37,
+        "desc": "按任务、平台与账号条件、允许的操作和数据上下文比较当前 AI 浏览器功能。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-trip-planning/",
+        "len": 49,
+        "desc": "让 AI 浏览器整理旅行选项，同时核对当地日期、转机时间、票价条件、来源时效，以及停止预订的位置。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-volunteer-opportunity-shortlist/",
+        "len": 40,
+        "desc": "按可服务时间、投入时长、无障碍需求、资格和组织方信息比较公开岗位，先核实再联系。"
+      },
+      {
+        "route": "/zh-cn/guides/ai-browser-vs-ai-search-engine/",
+        "len": 45,
+        "desc": "区分浏览器、默认搜索引擎、搜索结果 AI 和页面助手，判断该改哪个设置、哪些功能仍会保留。"
+      },
+      {
+        "route": "/zh-cn/guides/arc-sunset-migration-data-checklist/",
+        "len": 46,
+        "desc": "区分 Arc 桌面版与手机版的停止日期，决定导出或导入什么，并核对哪些内容不会迁入 Dia。"
+      },
+      {
+        "route": "/zh-cn/guides/brave-leo-byom-local-vs-hosted/",
+        "len": 37,
+        "desc": "把 Leo 连接到本地或远程模型端点，并在发送敏感网页内容前确认数据路径。"
+      },
+      {
+        "route": "/zh-cn/guides/brave-leo-multi-tab-context-and-sidebar/",
+        "len": 39,
+        "desc": "了解 Leo 侧边栏为何会随标签切换保持打开，并在多页提问前选择要附加的网页。"
+      },
+      {
+        "route": "/zh-cn/guides/browser-agent-accessibility-snapshot-vs-screenshot/",
+        "len": 41,
+        "desc": "查找有名称的控件和阅读结构时先用语义快照；遇到视觉布局、画布或空间关系时再补截图。"
+      }
+    ],
+    "brokenLinks": [],
+    "orphans": []
+  }
+}

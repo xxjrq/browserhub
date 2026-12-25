@@ -5,6 +5,8 @@ import { AlertTriangle, ShieldCheck, Search, Server } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
+import type { StandaloneToolSlug } from "@/data/standalone-tools";
+import { ToolResultCta } from "./tool-result-cta";
 
 type Ja4Decoded = {
 	protocol: string;
@@ -52,7 +54,7 @@ type LiveEchoState = {
 	headers: Array<[string, string]>;
 };
 
-export function Ja4TlsLab({ locale = "en" }: { locale?: Locale }) {
+export function Ja4TlsLab({ locale = "en", standaloneSlug }: { locale?: Locale; standaloneSlug?: StandaloneToolSlug }) {
 	const zh = locale === "zh-cn";
 	const [input, setInput] = useState(SAMPLE_JA4);
 	const [decoded, setDecoded] = useState<Ja4Decoded | null>(null);
@@ -153,6 +155,7 @@ export function Ja4TlsLab({ locale = "en" }: { locale?: Locale }) {
 					</div>
 				</div>
 			)}
+			{standaloneSlug && <ToolResultCta slug={standaloneSlug} locale={locale} riskDetected={Boolean(decoded && decoded.warnings.length > 0)} />}
 			</div>
 		</div>
 	);

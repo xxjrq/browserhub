@@ -6,17 +6,26 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { toolBySlug, tools } from "@/data/resources";
+import { standaloneToolBySlug, standaloneTools } from "@/data/standalone-tools";
+import { StandaloneToolPage } from "@/components/lab/standalone-tool-page";
 import { toolSectionsFor } from "@/data/tool-sections";
 import { SectionBody } from "@/components/section-body";
 import { ResourceIcon } from "@/components/resource-icon";
 import { StatusBadge } from "@/components/status-badge";
 import { cn } from "@/lib/utils";
 
-export function generateStaticParams() { return tools.map(tool => ({ slug: tool.slug })); }
+export function generateStaticParams() {
+	return [...standaloneTools.map(tool => ({ slug: tool.slug })), ...tools.map(tool => ({ slug: tool.slug }))];
+}
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
 	const { slug } = await params;
+	const standalone = standaloneToolBySlug(slug);
+	if (standalone) {
+		const copy = standalone.copy["zh-cn"];
+		return { title: copy.title, description: copy.description, alternates: { canonical: `/zh-cn/tools/${standalone.slug}/` }, openGraph: { title: copy.title, description: copy.description, url: `/zh-cn/tools/${standalone.slug}/` } };
+	}
 	const tool = toolBySlug(slug);
 	if (!tool) return {};
 	const title = `${tool.name}：用途、功能与使用说明`;
@@ -26,6 +35,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ToolDetailPage({ params }: { params: Promise<{ slug: string }> }) {
 	const { slug } = await params;
+	const standalone = standaloneToolBySlug(slug);
+	if (standalone) {
+		const copy = standalone.copy["zh-cn"];
+		const url = `https://browserhub.co/zh-cn/tools/${standalone.slug}/`;
+		const graph = [
+			{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: copy.h1, description: copy.description, url, applicationCategory: "UtilitiesApplication", operatingSystem: "Any (Web Browser)", dateModified: standalone.updatedAt, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+			{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "首页", item: "https://browserhub.co/" }, { "@type": "ListItem", position: 2, name: "检测与自动化工具", item: "https://browserhub.co/zh-cn/tools/" }, { "@type": "ListItem", position: 3, name: copy.name, item: url }] },
+			{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: copy.faq.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }
+		];
+		return (
+			<div className="container py-10 md:py-14">
+				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+				<StandaloneToolPage tool={standalone} locale="zh-cn" />
+			</div>
+		);
+	}
 	const tool = toolBySlug(slug);
 	if (!tool) notFound();
 	const relatedTools = tools.filter(item => item.slug !== tool.slug && item.categorySlug === tool.categorySlug).slice(0, 4);

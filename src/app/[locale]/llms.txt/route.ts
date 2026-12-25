@@ -3,6 +3,7 @@ import { llmsLocaleCopy } from "@/data/llms-locale-copy";
 import { infoDescription, infoFaq } from "@/data/info-sections";
 import { localizedGuideCopy } from "@/data/guide-translations";
 import { browsers, comparisons, guides, technologies, tools } from "@/data/resources";
+import { standaloneTools } from "@/data/standalone-tools";
 import { verifiedProducts } from "@/data/verified-products";
 import { comparisonCopy, localizedResourceDescription } from "@/lib/i18n";
 import { contentLocales, isLocale, localeMeta, localePath, locales, t, type Locale } from "@/lib/locale-ui";
@@ -72,6 +73,11 @@ function browserEntry(locale: Locale, browser: (typeof browsers)[number]) {
 
 function toolEntry(locale: Locale, tool: (typeof tools)[number]) {
 	return `- [${tool.name}](${link(locale, `tools/${tool.slug}`)}) — ${localizedResourceDescription(locale, "tools", tool)}`;
+}
+
+function standaloneToolEntry(locale: Locale, tool: (typeof standaloneTools)[number]) {
+	const copy = tool.copy[locale] ?? tool.copy.en;
+	return `- [${copy.name}](${link(locale, `tools/${tool.slug}`)}) — ${copy.description}`;
 }
 
 function technologyEntry(locale: Locale, technology: (typeof technologies)[number]) {
@@ -151,6 +157,7 @@ ${browsers.map(browser => browserEntry(locale, browser)).join("\n")}
 
 ## ${labels.tools}
 
+${standaloneTools.map(tool => standaloneToolEntry(locale, tool)).join("\n")}
 ${tools.map(tool => toolEntry(locale, tool)).join("\n")}
 
 ## ${labels.fingerprint}

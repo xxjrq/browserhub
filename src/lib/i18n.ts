@@ -1,5 +1,6 @@
 import { guideSeriesFor } from "@/data/guide-series";
 import { verifiedProducts } from "@/data/verified-products";
+import { standaloneToolBySlug, standaloneTools } from "@/data/standalone-tools";
 import { comparisonEditorial } from "@/data/browser-editorial";
 import { browsers, comparisons, guides, technologies, tools, type BrowserResource, type ComparisonResource, type GuideResource, type TechnologyResource, type ToolResource } from "@/data/resources";
 import { localizedGuideCopy } from "@/data/guide-translations";
@@ -13,6 +14,7 @@ export type LocalizedKind = "home" | "browsers" | "tools" | "fingerprint" | "gui
 export const manifestPaths = [
 	"", "browsers", "tools", "fingerprint", "guides", "compare", "about", "contact", "privacy",
 	...browsers.map(item => `browsers/${item.slug}`),
+	...standaloneTools.map(item => `tools/${item.slug}`),
 	...tools.map(item => `tools/${item.slug}`),
 	...technologies.map(item => `fingerprint/${item.slug}`),
 	...guides.map(item => `guides/${item.slug}`),
@@ -54,6 +56,11 @@ export function pageMeta(locale: Locale, path: string) {
 		};
 		const [title, description] = sectionCopy[kind] ?? [labels.homeTitle, labels.homeDescription];
 		return { title, description };
+	}
+	const standaloneTool = kind === "tools" ? standaloneToolBySlug(slug) : undefined;
+	if (standaloneTool) {
+		const copy = standaloneTool.copy[locale] ?? standaloneTool.copy.en;
+		return { title: copy.title, description: copy.description };
 	}
 	const resource = resourceFor(kind, slug);
 	const name = resource && "name" in resource ? resource.name : resource && "title" in resource ? resource.title : slug;
@@ -347,6 +354,29 @@ export function relatedLinks(locale: Locale, kind: LocalizedKind, item: any, lim
 			webrtc: ["webrtc-leak-check"], dns: ["dns-leak-test-browser-proxy"], timezone: ["browser-timezone-language-check"], language: ["browser-timezone-language-check"],
 			"user-agent": ["user-agent-client-hints-check"], storage: ["browser-profile-storage-isolation-test"]
 		};
+		const standaloneMap: Record<string, string[]> = {
+			browserleaks: ["webrtc-leak-test", "dns-leak-test", "whoer-alternative"],
+			browserscan: ["2fa-authenticator", "whoer-alternative", "ip-purity-check"],
+			dnsleaktest: ["dns-leak-test", "webrtc-leak-test", "ip-purity-check"],
+			ipqualityscore: ["scamalytics-alternative", "ip-purity-check"],
+			proxydetect: ["ip-purity-check", "scamalytics-alternative"],
+			pixelscan: ["whoer-alternative", "iphey-alternative"],
+			creepjs: ["iphey-alternative", "whoer-alternative"],
+			"tls-peet": ["ja4-fingerprint-lookup"],
+			fingerbank: ["ja4-fingerprint-lookup"],
+			"curl-cffi": ["ja4-fingerprint-lookup"],
+			webrtc: ["webrtc-leak-test", "dns-leak-test"],
+			dns: ["dns-leak-test"],
+			"ja3-ja4": ["ja4-fingerprint-lookup"],
+			storage: ["cookie-converter", "2fa-authenticator"]
+		};
+		const standaloneLinks = (standaloneMap[item.slug] ?? [])
+			.map(slug => standaloneToolBySlug(slug))
+			.filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+			.map(entry => {
+				const copy = entry.copy[locale] ?? entry.copy.en;
+				return { href: localePath(locale, `tools/${entry.slug}`), title: copy.name, description: copy.shortDesc, kind: "tools" as LocalizedKind };
+			});
 		const practicalGuides = (guideMap[item.slug] ?? []).map(slug => guides.find(guide => guide.slug === slug)).filter((entry): entry is GuideResource => Boolean(entry)).map(entry => link("guides", entry));
 		const sameCategory = kind === "tools"
 			? tools.filter(entry => entry.slug !== item.slug && entry.categorySlug === item.categorySlug)
@@ -354,7 +384,7 @@ export function relatedLinks(locale: Locale, kind: LocalizedKind, item: any, lim
 		const siblings = kind === "tools"
 			? tools.filter(entry => entry.slug !== item.slug).slice(0, 2).map(entry => link("tools", entry))
 			: browsers.filter(entry => entry.rating >= 4.5).slice(0, 3).map(entry => link("browsers", entry));
-		return pick([...practicalGuides, ...sameCategory.slice(0, 3).map(entry => link(kind, entry)), ...siblings]);
+		return pick([...standaloneLinks, ...practicalGuides, ...sameCategory.slice(0, 3).map(entry => link(kind, entry)), ...siblings]);
 	}
 
 	// Guides: reuse the curated relations already present in the dataset, then widen.

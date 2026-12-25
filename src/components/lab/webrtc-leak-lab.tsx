@@ -5,6 +5,8 @@ import { ShieldCheck, AlertTriangle, Radio, Copy, Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
+import type { StandaloneToolSlug } from "@/data/standalone-tools";
+import { ToolResultCta } from "./tool-result-cta";
 
 type CandidateInfo = {
 	raw: string;
@@ -47,7 +49,7 @@ const SAMPLE_SDP = [
 	"a=candidate:2 1 udp 1686052607 203.0.113.45 54321 typ srflx raddr 0.0.0.0 rport 0 generation 0"
 ].join("\n");
 
-export function WebrtcLeakLab({ locale = "en" }: { locale?: Locale }) {
+export function WebrtcLeakLab({ locale = "en", standaloneSlug }: { locale?: Locale; standaloneSlug?: StandaloneToolSlug }) {
 	const zh = locale === "zh-cn";
 	const [sdpInput, setSdpInput] = useState(SAMPLE_SDP);
 	const [proxyIp, setProxyIp] = useState("");
@@ -168,6 +170,8 @@ export function WebrtcLeakLab({ locale = "en" }: { locale?: Locale }) {
 					</div>
 				</div>
 			)}
+
+			{standaloneSlug && <ToolResultCta slug={standaloneSlug} locale={locale} riskDetected={leakIps.length > 0} />}
 		</div>
 	);
 }

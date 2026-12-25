@@ -19,6 +19,8 @@ import { localePath, type Locale } from "@/lib/locale-ui";
 import { COUNTRY_LANGS, SERVICE_AVAILABILITY } from "./fp-catalog";
 import { PuritySpeedometer } from "./fp-visuals";
 import type { EchoApiData, IpApiData } from "./fp-engine";
+import type { StandaloneToolSlug } from "@/data/standalone-tools";
+import { ToolResultCta } from "./tool-result-cta";
 
 function getHeader(headers: Array<[string, string]> | undefined, name: string): string | null {
 	if (!Array.isArray(headers)) return null;
@@ -52,7 +54,7 @@ async function fetchJsonWithTimeout<T>(url: string, timeoutMs = 4500): Promise<T
 	}
 }
 
-export function IpPurityLab({ locale = "en" }: { locale?: Locale }) {
+export function IpPurityLab({ locale = "en", standaloneSlug }: { locale?: Locale; standaloneSlug?: StandaloneToolSlug }) {
 	const zh = locale === "zh-cn";
 	const [loading, setLoading] = useState(true);
 	const [offline, setOffline] = useState(false);
@@ -120,6 +122,17 @@ export function IpPurityLab({ locale = "en" }: { locale?: Locale }) {
 		{ id: "relay", label: "iCloud Relay", hit: Boolean(activeIp?.flags?.relay) },
 		{ id: "blocklist", label: zh ? "威胁黑名单" : "Blocklists", hit: Boolean(activeIp?.flags?.blocklist) }
 	];
+
+	const ipRiskDetected = Boolean(
+		activeIp && (
+			(activeIp.purity?.score ?? 100) < 75
+			|| activeIp.flags?.tor
+			|| activeIp.flags?.vpnRange
+			|| activeIp.flags?.hosting
+			|| activeIp.flags?.blocklist
+			|| (!isManualLookup && ((ipTz && !tzMatch) || !langMatch || !uaMatch))
+		)
+	);
 
 	return (
 		<div className="space-y-4" data-lab="ip-purity">
@@ -270,15 +283,19 @@ export function IpPurityLab({ locale = "en" }: { locale?: Locale }) {
 					</div>
 				)}
 
-				<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/8 px-4 py-3 text-xs">
-					<span className="text-muted-foreground">{zh ? "检测到机房 IP、广播属性或时区偏差？使用指纹浏览器自动对齐环境。" : "Flagged hosting IP or locale drift? Align each profile automatically with an anti-detect browser."}</span>
-					<div className="flex flex-wrap gap-2">
-						<Link href={localePath(locale, "compare")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 text-xs")}>{zh ? "对比 36 款产品" : "Compare 36"}</Link>
-						<Link href={localePath(locale, "browsers/easybr")} className={cn(buttonVariants({ size: "sm" }), "h-8 text-xs")}>
-							{zh ? "EasyBR 方案" : "EasyBR"} <ArrowRight className="ml-1 h-3 w-3" />
-						</Link>
+				{standaloneSlug ? (
+					<ToolResultCta slug={standaloneSlug} locale={locale} riskDetected={ipRiskDetected} />
+				) : (
+					<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/8 px-4 py-3 text-xs">
+						<span className="text-muted-foreground">{zh ? "检测到机房 IP、广播属性或时区偏差？使用指纹浏览器自动对齐环境。" : "Flagged hosting IP or locale drift? Align each profile automatically with an anti-detect browser."}</span>
+						<div className="flex flex-wrap gap-2">
+							<Link href={localePath(locale, "compare")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 text-xs")}>{zh ? "对比 36 款产品" : "Compare 36"}</Link>
+							<Link href={localePath(locale, "browsers/easybr")} className={cn(buttonVariants({ size: "sm" }), "h-8 text-xs")}>
+								{zh ? "EasyBR 方案" : "EasyBR"} <ArrowRight className="ml-1 h-3 w-3" />
+							</Link>
+						</div>
 					</div>
-				</div>
+				)}
 			</div>
 		</div>
 	);

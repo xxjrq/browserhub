@@ -1,0 +1,6538 @@
+{
+  "generatedAt": "2026-12-25T05:39:10.976Z",
+  "seedsCount": 28,
+  "sourceHits": {
+    "google": 194,
+    "bing": 210,
+    "ddg": 123
+  },
+  "totalUniqueKeywords": 361,
+  "coveredKeywords": 157,
+  "gapKeywords": 204,
+  "byIntentSummary": {
+    "Diagnostic Tool": 32,
+    "Free & Commercial": 25,
+    "General Antidetect": 77,
+    "Stealth Automation": 10,
+    "Comparison": 18,
+    "Proxy & Error Fix": 42
+  },
+  "topGaps": [
+    {
+      "keyword": "antidetect browser dolphin",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser for pc",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser",
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser download",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best antidetect browser for pc",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc泄漏检测",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器推荐",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint lookup",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint explained",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器推荐",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器是什么",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4指纹库",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox github",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox mcp",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox private browsing",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "gologin vs ixbrowser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin vs gologin free plan",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox alternative",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器哪个好用",
+      "lang": "zh",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器对比",
+      "lang": "zh",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "top 10 antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "octo browser latest version download",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint detection",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cookie converter from netscape to json format",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "netscape format cookies file",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc 泄露检测",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser pricing",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "free anti detect browser unlimited profiles",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器免费",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器优势",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器安装",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器评测",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器更新日志",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器使用方法",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器功能介绍",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin android",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin velocity",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin sign up",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin status",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin site",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "octo browser android",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "is octo browser a virus",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty antivirus",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty sign up",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty software",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty spyware",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty download pc",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "font fingerprint extension",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "font fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint tool",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint sample",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "netscape http cookie file",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器怎么用",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器 github",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器官网",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器hubstudio",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器下载",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的原理",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的设置",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的评测",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的安全性",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的使用方法",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的常见问题",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4指纹",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 指纹情报",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4指纹数据库",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4指纹计算",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint cloudflare",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy configuration",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy meaning",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome socks5 proxy",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy extension chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best socks5 proxy extension for chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome使用socks5代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare验证无限循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare验证循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox download",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox playwright",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source firefox alternative",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "adspower vs ixbrowser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "gologin vs brave",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin vs geelark",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "octo browser vs linken sphere",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "octa vs octo",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "safari vs other browsers",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "purpose vs dolphin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox alternatives",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox vs playwright",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox vs camofox",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "adspower指纹浏览器付费套餐对比",
+      "lang": "zh",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器价格对比",
+      "lang": "zh",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser for iphone",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser github",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser ios",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser for windows",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser for affiliate marketing",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best antidetect browser reddit",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best antidetect browser for mobile",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best antidetect browser for iphone",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browsers for seo and serp analysis",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "go login antidetect browser download",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "browser fingerprint tester",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc leak tester",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "canvas fingerprint tester",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "canvas fingerprint check",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "vpn canvas fingerprinting test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "font fingerprint test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "font fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "how do you test for fingerprints",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "font fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "edge export cookies in netscape format",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器检测",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 指纹 查询",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "free antidetect browser for multi accounting",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source chromium based browsers",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source web browser examples",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source anti malware software",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source antivirus software development",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source antivirus software features",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source software antivirus",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source windows antivirus",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器github",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    }
+  ],
+  "allKeywords": [
+    {
+      "keyword": "antidetect browser dolphin",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser for pc",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser",
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser download",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best antidetect browser for pc",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc泄漏检测",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器推荐",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint lookup",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint explained",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器推荐",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器是什么",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4指纹库",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox github",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox mcp",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox private browsing",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "gologin vs ixbrowser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin vs gologin free plan",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox alternative",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器哪个好用",
+      "lang": "zh",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器对比",
+      "lang": "zh",
+      "intent": "Comparison",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "top 10 antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "octo browser latest version download",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint detection",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cookie converter from netscape to json format",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "netscape format cookies file",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc 泄露检测",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser pricing",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "free anti detect browser unlimited profiles",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器免费",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器优势",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器安装",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器评测",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器更新日志",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器使用方法",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器功能介绍",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin android",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin velocity",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin sign up",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin status",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin site",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "octo browser android",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "is octo browser a virus",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty antivirus",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty sign up",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty software",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty spyware",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty download pc",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "font fingerprint extension",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "font fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint tool",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint sample",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "netscape http cookie file",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器怎么用",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器 github",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器官网",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器hubstudio",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器下载",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的原理",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的设置",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的评测",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的安全性",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的使用方法",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的常见问题",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4指纹",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 指纹情报",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4指纹数据库",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4指纹计算",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint cloudflare",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy configuration",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy meaning",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome socks5 proxy",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy extension chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best socks5 proxy extension for chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome使用socks5代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare验证无限循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "google"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare验证循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox download",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox playwright",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source firefox alternative",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "adspower vs ixbrowser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "gologin vs brave",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin vs geelark",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "octo browser vs linken sphere",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "octa vs octo",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "safari vs other browsers",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "purpose vs dolphin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox alternatives",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox vs playwright",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox vs camofox",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "adspower指纹浏览器付费套餐对比",
+      "lang": "zh",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器价格对比",
+      "lang": "zh",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser for iphone",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser github",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser ios",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser for windows",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browser for affiliate marketing",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best antidetect browser reddit",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best antidetect browser for mobile",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "best antidetect browser for iphone",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "antidetect browsers for seo and serp analysis",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "go login antidetect browser download",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "browser fingerprint tester",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc leak tester",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "canvas fingerprint tester",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "canvas fingerprint check",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "vpn canvas fingerprinting test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "font fingerprint test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "font fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "how do you test for fingerprints",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "font fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "edge export cookies in netscape format",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器检测",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "ddg"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 指纹 查询",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "free antidetect browser for multi accounting",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source chromium based browsers",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source web browser examples",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source anti malware software",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source antivirus software development",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source antivirus software features",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source software antivirus",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "open source windows antivirus",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器github",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器排名",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器常见问题",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器用户反馈",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器下载",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "免费指纹浏览器比较",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "adspower指纹浏览器软件下载 - 电商防关联多开浏览器 - ads免费指纹浏览器官网",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multilogin support",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "multi logins",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "dolphin anty download",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "browser fingerprint analysis",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "what is canvas fingerprinting",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "can you fake fingerprints",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "fingerprint features",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "font fingerprint test"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint database",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint example",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint meaning",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint breakdown",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint components",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 fingerprint reputation",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "netscape cookies.txt",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cookies.json",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器排名",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器是干嘛的",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器 claude",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器下载官网",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器adspower",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器官网下载",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的优势",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的下载",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的推荐",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防关联浏览器的比较",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "防关联浏览器"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "比特指纹浏览器-反指纹浏览器-防关联指纹浏览器-跨境电商浏览器-超级浏览器",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "指纹浏览器-2025新版浏览器下载",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "adspower - 指纹浏览器",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "比特浏览器下载-产品下载-指纹浏览器下载",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "指纹浏览器 对比"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "防止 webrtc 泄露本地 ip 地址",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc-streamer源码分析",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc 官方文档-中文版",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "windows webrtc server 配置",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "c++实现webrtc",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc-streamer性能测试",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "c# webrtc 服务器",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "c++ webrtc 推流",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "webrtc-streamer原理解析",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja4 指纹 是 什么",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "ja3 ja4指纹",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox does not pass turnstile token",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy chrome extension",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5 proxy chrome web store",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "set socks5 proxy chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "add socks5 proxy to chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome socks5 proxy plugin",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "how to use socks5 proxy chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "pia socks5 proxy for chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "err_proxy_connection_failed chrome windows 10",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome socks5 代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome 设置 socks5 代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome 不 支持 socks5 代理 认证",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "socks5代理怎么设置chrome",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome设置socks5代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome配置socks5代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome您的浏览器不支持socks5代理认证",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome socks5代理设置",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome如何设置socks5代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome不支持socks5代理认证",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "chrome 设置 socks 代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "安卓 使用 socks5 代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "windows 使用 socks5 代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare循环验证",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare安全验证循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "如何修复cloudflare上的验证您是人类循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare人机验证一直循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare人机验证时无限循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare循环人机验证",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare人机验证一直循环怎么办",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "如何修复 cloudflare 上的“验证您是人类”循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare 用户 api 令牌",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "cloudflare 还未在 cloudflare 上激活",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox profile manager",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox docker",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox-reverse",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox-reverse-mcp",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "camoufox browser download",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": false
+    },
+    {
+      "keyword": "adspower vs gologin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "adspower vs multilogin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "adspower vs dolphin anty",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs multilogin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs gologin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best antidetect browser 2026",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best antidetect browser for android",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser",
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "browser fingerprint test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "canvas fingerprint test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "ja4 fingerprint format",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser free",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser for pc",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser download",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best antidetect browser free",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "免费指纹浏览器",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "免费指纹浏览器"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "ja4 fingerprint",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "指纹浏览器",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "err_proxy_connection_failed chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "camoufox",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "camoufox browser",
+      "lang": "en",
+      "intent": "Stealth Automation",
+      "sourceCount": 3,
+      "sources": [
+        "bing",
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "camoufox"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser for mac",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser for facebook",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser for tiktok",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best anti detect browser 2025",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best antidetect browsers 2025",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "what is the best antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "anti detect browser download",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browsers for linux",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "netscape to json cookie converter",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "netscape to json converter",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser free trial",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "antidetect browser",
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best free antidetect browser",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best free antidetect browser 2025",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "free antidetect browser",
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "open source anti detect browser",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser open source",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser open source github",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "指纹浏览器 开源",
+      "lang": "zh",
+      "intent": "Free & Commercial",
+      "sourceCount": 2,
+      "sources": [
+        "ddg",
+        "google"
+      ],
+      "seeds": [
+        "指纹浏览器"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "octo browser sign in",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "octo browsers",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty browser",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cookies json to netscape",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cookie netscape to json",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "convert netscape to json",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 2,
+      "sources": [
+        "bing",
+        "ddg"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "adspower vs",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "adspower vs dolphin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "adspower vs octo browser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "adspower vs morelogin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "adspower vs multilogin reddit",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "adspower vs octo",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "adspower vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs adspower",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs morelogin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs dolphin anty",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs adspower reddit",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs octo browser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs incogniton",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "gologin vs multilogin reddit",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "gologin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs adspower",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs morelogin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs octo browser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs dolphin anty",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs incogniton",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs dolphin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "multilogin vs gologin reddit",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "multilogin vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "octo browser vs adspower",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "octo browser vs multilogin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "octo browser vs dolphin anty",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "octo browser vs gologin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin vs octo browser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "octo browser vs",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "octo browser vs brave",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "octo browser vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty vs adspower",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty vs octo browser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty vs gologin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty vs multilogin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty vs incogniton",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty vs morelogin",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty vs ixbrowser",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty vs",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "ja4 fingerprint vs ja3",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "nodriver vs patchright",
+      "lang": "en",
+      "intent": "Comparison",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "patchright vs nodriver"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser for android",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser list",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser for amazon",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best antidetect browser for multi accounting",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best antidetect browser 2025",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "best antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "what is an anti detect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "anti detect browser for windows",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "android anti detect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "list of antidetect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "more login anti detect browser",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "browser fingerprint test online",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "browser fingerprint test reddit",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "browser fingerprint test site",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "browser fingerprint test eff",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "browser fingerprint check",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "browser fingerprint check online",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "web browser fingerprint test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "browser fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test extension",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test - browserleaks",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test online",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test tool",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test nordvpn",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test site",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test page",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc leak test expressvpn",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "webrtc leak test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "browser canvas fingerprint test",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "canvas fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "fingerprint test near me",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "font fingerprint test"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "ja4 fingerprint checker",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 fingerprint"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cookie converter json to netscape",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "netscape http cookie to json converter",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cookie to json converter",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cookies converter to json",
+      "lang": "en",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "ja4 指纹 检测",
+      "lang": "zh",
+      "intent": "Diagnostic Tool",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "antidetect browser with free proxy",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser for android",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser reddit",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser github",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser for linux",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser for mac",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free antidetect browser with proxy",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "free antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "open source antidetect browser",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "open source anti detect browser github",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free open source anti detect browser",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "best open source anti detect browser",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "open source browser list",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "open source browser engines",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "free anti detect browser for pc",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "open source agentic browser",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "anti malware open source",
+      "lang": "en",
+      "intent": "Free & Commercial",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "open source antidetect browser"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty or adspower",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "dolphin anty browser download",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "dolphin anty vs"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cookie json to netscape",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cookie pro netscape to json",
+      "lang": "en",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "cookie json to netscape"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "webrtc c++库",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "webrtc 泄漏检测"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "ja3 ja4 指纹",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "ja4 指纹",
+      "lang": "zh",
+      "intent": "General Antidetect",
+      "sourceCount": 1,
+      "sources": [
+        "ddg"
+      ],
+      "seeds": [
+        "ja4 指纹"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "configure socks5 proxy chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "chrome socks5 proxy dns",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "socks5 proxy chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "err_proxy_connection_failed chrome android",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "err_proxy_connection_failed chrome mac",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "err_proxy_connection_failed chrome macos",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "err_proxy_connection_failed chromebook",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "error proxy connection failed chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "chrome error err_proxy_connection_failed",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "how to fix err_proxy_connection_failed in chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "err_tunnel_connection_failed proxy chrome",
+      "lang": "en",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "err_proxy_connection_failed chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "浏览器 设置 socks5 代理",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "bing"
+      ],
+      "seeds": [
+        "socks5 代理 chrome"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cloudflare 验证 循环",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": true
+    },
+    {
+      "keyword": "cloudflare 一直 循环 验证",
+      "lang": "zh",
+      "intent": "Proxy & Error Fix",
+      "sourceCount": 1,
+      "sources": [
+        "google"
+      ],
+      "seeds": [
+        "cloudflare 验证 循环"
+      ],
+      "covered": true
+    }
+  ]
+}

@@ -30,6 +30,8 @@ import { BrowserFingerprintLab } from "@/components/lab/browser-fingerprint-lab"
 import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
 import { FontStackLab } from "@/components/lab/font-stack-lab";
 import { Ja4TlsLab } from "@/components/lab/ja4-tls-lab";
+import { StandaloneToolPage } from "@/components/lab/standalone-tool-page";
+import { standaloneToolBySlug, standaloneTools } from "@/data/standalone-tools";
 import { QuickFingerprintBanner } from "@/components/lab/quick-fingerprint-banner";
 import { BrowserDirectoryClient } from "@/components/browser-directory-client";
 import { ComparePickerClient } from "@/components/compare-picker-client";
@@ -158,12 +160,10 @@ function Home({ locale }: { locale: Locale }) {
 		{ value: `${technologies.length}+`, label: labels.fingerprint },
 		{ value: `${comparisons.length}+`, label: labels.compare }
 	];
-	const labLinks = [
-		{ href: localePath(locale, "tools") + "#interactive-lab", title: "Fingerprint Lab", desc: "Canvas, WebGL, Audio & Client Hints" },
-		{ href: contentPath(locale, "guides/proxy-format-converter-cidr-checker"), title: "Proxy & /24 CIDR", desc: "Format conversion & subnet overlap" },
-		{ href: contentPath(locale, "guides/cookie-json-netscape-converter-guide"), title: "Cookie Converter", desc: "JSON ↔ Netscape cookies.txt locally" },
-		{ href: contentPath(locale, "guides/ja3-ja4-tls-fingerprint-checker-guide"), title: "JA4 TLS Decoder", desc: "Inspect TLS 1.3 & ALPN h2 traits" }
-	];
+	const labLinks = standaloneTools.map(tool => {
+		const copy = tool.copy[locale] ?? tool.copy.en;
+		return { href: localePath(locale, `tools/${tool.slug}`), title: copy.name, desc: copy.shortDesc };
+	});
 	return <div className="flex flex-col">
 		<section className="hero-mesh relative overflow-hidden border-b">
 			<div className="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -191,7 +191,7 @@ function Home({ locale }: { locale: Locale }) {
 		<div className="container py-14 space-y-14">
 			<section>
 				<div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.tools}</h2><Link href={localePath(locale, "tools") + "#interactive-lab"} className="text-sm text-primary hover:underline">{labels.browse} →</Link></div>
-				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{labLinks.map(item => <Link key={item.href} href={item.href} className="rounded-xl border border-primary/25 bg-card p-4 transition-colors hover:border-primary"><h3 className="text-sm font-semibold">{item.title}</h3><p className="mt-1 text-xs text-muted-foreground">{item.desc}</p></Link>)}</div>
+				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{labLinks.map(item => <Link key={item.href} href={item.href} className="rounded-xl border border-primary/25 bg-card p-4 transition-colors hover:border-primary"><h3 className="text-sm font-semibold">{item.title}</h3><p className="mt-1 text-xs text-muted-foreground">{item.desc}</p></Link>)}</div>
 			</section>
 
 			<section>
@@ -271,7 +271,27 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 		right: browsers.find(b => b.slug === c.browsers[1])?.name ?? c.browsers[1],
 		href: contentPath(locale, `compare/${c.slug}`)
 	})) : [];
-	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{kind === "tools" && <WorkbenchLab locale={locale} />}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div></Shell>;
+	const standaloneCards = kind === "tools" ? (
+		<section className="mb-10">
+			<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				{standaloneTools.map(tool => {
+					const copy = tool.copy[locale] ?? tool.copy.en;
+					return (
+						<Link key={tool.slug} href={localePath(locale, `tools/${tool.slug}`)} className="bento-card group flex h-full flex-col rounded-xl border-primary/25 p-4 transition-colors hover:border-primary/60">
+							<span className="font-mono text-[10px] tracking-wider text-primary uppercase">{copy.eyebrow}</span>
+							<h2 className="mt-1.5 font-semibold tracking-tight group-hover:text-primary">{copy.name}</h2>
+							<p className="mt-1.5 flex-1 text-xs leading-5 text-muted-foreground">{copy.shortDesc}</p>
+							<span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">
+								{labels.details}
+								<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+							</span>
+						</Link>
+					);
+				})}
+			</div>
+		</section>
+	) : null;
+	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div></Shell>;
 }
 
 function InfoRoute({ locale, kind }: { locale: Locale; kind: "about" | "contact" | "privacy" }) {
@@ -394,6 +414,48 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 	const kind = kindRaw as LocalizedKind;
 	if (!["browsers", "tools", "fingerprint", "guides", "compare"].includes(kind)) notFound();
 	if (!slug) return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale, path, pageMeta(locale, path).title, pageMeta(locale, path).description, "CollectionPage")) }} /><Collection locale={locale} kind={kind} /></>;
+	if (kind === "tools") {
+		const standalone = standaloneToolBySlug(slug);
+		if (standalone) {
+			const copy = standalone.copy[locale] ?? standalone.copy.en;
+			const url = `https://browserhub.co${localePath(locale, path)}`;
+			const graph = [
+				{
+					"@context": "https://schema.org",
+					"@type": "SoftwareApplication",
+					name: copy.h1,
+					description: copy.description,
+					url,
+					inLanguage: locale,
+					applicationCategory: "UtilitiesApplication",
+					operatingSystem: "Any (Web Browser)",
+					dateModified: standalone.updatedAt,
+					featureList: copy.features,
+					offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+					publisher: { "@type": "Organization", name: "BrowserHub", url: "https://browserhub.co/" }
+				},
+				{
+					"@context": "https://schema.org",
+					"@type": "BreadcrumbList",
+					itemListElement: [
+						{ "@type": "ListItem", position: 1, name: t(locale).home, item: `https://browserhub.co${localePath(locale)}` },
+						{ "@type": "ListItem", position: 2, name: t(locale).tools, item: `https://browserhub.co${localePath(locale, "tools")}` },
+						{ "@type": "ListItem", position: 3, name: copy.name, item: url }
+					]
+				},
+				{
+					"@context": "https://schema.org",
+					"@type": "FAQPage",
+					mainEntity: copy.faq.map(row => ({
+						"@type": "Question",
+						name: row.question,
+						acceptedAnswer: { "@type": "Answer", text: row.answer }
+					}))
+				}
+			];
+			return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} /><Shell locale={locale} path={path}><StandaloneToolPage tool={standalone} locale={locale} /></Shell></>;
+		}
+	}
 	const item = resourceFor(kind, slug);
 	if (!item || ("availableLocales" in item && item.availableLocales && !item.availableLocales.includes(locale))) notFound();
 	const meta = pageMeta(locale, path);

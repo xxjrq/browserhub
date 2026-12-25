@@ -5,6 +5,8 @@ import { ArrowLeftRight, Copy, Check, Download } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
+import type { StandaloneToolSlug } from "@/data/standalone-tools";
+import { ToolResultCta } from "./tool-result-cta";
 
 type CookieItem = {
 	domain: string;
@@ -55,7 +57,7 @@ function netscapeToJson(text: string): string {
 	return JSON.stringify(items, null, 2);
 }
 
-export function CookieConverterLab({ locale = "en" }: { locale?: Locale }) {
+export function CookieConverterLab({ locale = "en", standaloneSlug }: { locale?: Locale; standaloneSlug?: StandaloneToolSlug }) {
 	const zh = locale === "zh-cn";
 	const [input, setInput] = useState(SAMPLE_JSON);
 	const [output, setOutput] = useState("");
@@ -131,6 +133,8 @@ export function CookieConverterLab({ locale = "en" }: { locale?: Locale }) {
 					)}
 				</div>
 			</div>
+
+			{standaloneSlug && <ToolResultCta slug={standaloneSlug} locale={locale} riskDetected={Boolean(output)} />}
 		</div>
 	);
 }

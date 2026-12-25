@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check, ExternalLink, Fingerprint, Search, Shi
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { browsers, comparisons, guides, technologies, tools, useCases } from "@/data/resources";
+import { standaloneTools } from "@/data/standalone-tools";
 import { BrowserCard } from "@/components/browser-card";
 import { ResourceIcon } from "@/components/resource-icon";
 import { SectionHeader } from "@/components/section-header";
@@ -46,12 +47,11 @@ export function HomePage() {
 		{ value: `${technologies.length}+`, label: "指纹技术" },
 		{ value: `${comparisons.length}+`, label: "浏览器对比" }
 	];
-	const labCards = [
-		{ href: "/zh-cn/tools/#interactive-lab", title: "8 合 1 全景指挥台", desc: "五段真实度圆环、全球点阵航线、Canvas/WebGL/Audio 实拍与跨层冲突诊断" },
-		{ href: "/zh-cn/tools/ipqualityscore/", title: "11 库 IP 纯净度速度表", desc: "DB-IP Lite、RIR、Tor、FireHOL、Spamhaus 与任意代理 IP 实时查验" },
-		{ href: "/zh-cn/tools/brotector/", title: "CreepJS / CDP 反自动化", desc: "12 项原型链与自动化陷阱 + Window / Worker / Iframe 5 上下文隔离矩阵" },
-		{ href: "/zh-cn/tools/tls-peet/", title: "TLS / HTTP / JA4 实时回显", desc: "服务端实测 TLS 1.3、加密套件、有序请求头与 36 位 JA4 解码" }
-	];
+	const labCards = standaloneTools.map(tool => ({
+		href: `/zh-cn/tools/${tool.slug}/`,
+		title: tool.copy["zh-cn"].name,
+		desc: tool.copy["zh-cn"].shortDesc
+	}));
 
 	return (
 		<div className="flex flex-col">
@@ -104,7 +104,7 @@ export function HomePage() {
 			<section className="border-b bg-primary/[0.03] py-12">
 				<div className="container">
 					<SectionHeader eyebrow="Live Telemetry Lab · 8-in-1" title="8 合 1 精密指纹与 IP 诊断指挥台" description="11 套离线库 IP 纯净度 + 5 大执行上下文隔离 + 12 项反自动化压力测试，不留存任何检测结果。" href="/zh-cn/tools/#interactive-lab" action="打开指挥台" />
-					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{labCards.map(card => (
 							<Link key={card.href} href={card.href} className="bento-card group rounded-xl p-5 transition-colors hover:border-primary/60">
 								<h3 className="font-semibold tracking-tight group-hover:text-primary">{card.title}</h3>

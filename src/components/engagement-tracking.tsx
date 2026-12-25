@@ -23,15 +23,20 @@ export function EngagementTracking() {
 			const target = new URL(anchor.href, window.location.href);
 			const segments = target.pathname.split("/").filter(Boolean);
 			if (knownLanguages.includes(segments[0])) segments.shift();
+			const safe = (value: string) => /^[a-z0-9-]{1,90}$/.test(value) ? value : "index";
 			let action: string | undefined;
+			const isToolResultCta = target.hostname.endsWith("ebrower.com") && (
+				anchor.dataset.toolCta === "true" || target.searchParams.get("utm_medium") === "tool_result"
+			);
 			if (target.origin === window.location.origin && from[0] === "guides" && segments[0] === "compare") action = "guide_to_comparison";
 			else if (target.origin === window.location.origin && from[0] === "compare" && segments[0] === "browsers") action = "comparison_to_product";
 			else if (target.hostname.endsWith("ebrower.com")) action = "outbound_easybr";
 			else if (target.origin !== window.location.origin && from[0] === "browsers" && anchor.dataset.officialLink === "true") action = "outbound_official";
 			if (!action) return;
-			const safe = (value: string) => /^[a-z0-9-]{1,90}$/.test(value) ? value : "index";
 			const fromSlug = safe(from[1] ?? "index");
-			const toSlug = safe(segments[1] ?? "official");
+			const toSlug = isToolResultCta
+				? safe(anchor.dataset.toolSlug || target.searchParams.get("utm_campaign") || "tool")
+				: safe(segments[1] ?? "official");
 			window._hmt?.push(["_trackEvent", "browserhub_funnel", action, `${language}:${fromSlug}:${toSlug}`]);
 			window.gtag?.("event", action, {
 				event_category: "browserhub_funnel",
@@ -39,6 +44,16 @@ export function EngagementTracking() {
 				from_slug: fromSlug,
 				to_slug: toSlug
 			});
+			if (isToolResultCta) {
+				window._hmt?.push(["_trackEvent", "browserhub_tool_cta", "tool_result_to_easybr", `${language}:${toSlug}`]);
+				window.gtag?.("event", "tool_result_cta", {
+					event_category: "browserhub_tool_cta",
+					language,
+					tool_slug: toSlug,
+					utm_medium: "tool_result",
+					utm_campaign: toSlug
+				});
+			}
 		};
 		document.addEventListener("click", onClick, { capture: true });
 		return () => document.removeEventListener("click", onClick, { capture: true });

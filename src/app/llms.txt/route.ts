@@ -1,5 +1,6 @@
 import { verifiedProducts } from "@/data/verified-products";
 import { browsers, comparisons, guides, technologies, tools } from "@/data/resources";
+import { standaloneTools } from "@/data/standalone-tools";
 import { localizedGuideCopy } from "@/data/guide-translations";
 import { llmsLocaleCopy } from "@/data/llms-locale-copy";
 import { comparisonCopy, localizedResourceDescription } from "@/lib/i18n";
@@ -102,6 +103,11 @@ function toolLine(t: (typeof tools)[number]) {
   - 中文：${localizedResourceDescription("zh-cn", "tools", t)}`;
 }
 
+function standaloneToolLine(t: (typeof standaloneTools)[number]) {
+	return `${links(`/en/tools/${t.slug}/`, `/zh-cn/tools/${t.slug}/`, t.copy.en.name)} — ${t.copy.en.description}
+  - 中文：${t.copy["zh-cn"].description}`;
+}
+
 function technologyLine(item: (typeof technologies)[number]) {
 	return `${links(`/en/fingerprint/${item.slug}/`, `/zh-cn/fingerprint/${item.slug}/`, item.name)} — ${localizedResourceDescription("en", "fingerprint", item)}
   - 中文：${localizedResourceDescription("zh-cn", "fingerprint", item)}`;
@@ -139,7 +145,10 @@ function guideLine(g: (typeof guides)[number]) {
 
 export function GET() {
 	const browserFacts = browsers.map(browserLine).join("\n");
-	const toolFacts = tools.map(toolLine).join("\n");
+	const toolFacts = [
+		...standaloneTools.map(standaloneToolLine),
+		...tools.map(toolLine)
+	].join("\n");
 	const technologyFacts = technologies.map(technologyLine).join("\n");
 	const compareFacts = comparisons.map(comparisonLine).join("\n");
 	const guideFacts = guides.map(guideLine).join("\n");

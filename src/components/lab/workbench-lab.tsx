@@ -15,6 +15,8 @@ import { FontStackLab } from "./font-stack-lab";
 import { ProxyCidrLab } from "./proxy-cidr-lab";
 import { CookieConverterLab } from "./cookie-converter-lab";
 import { Ja4TlsLab } from "./ja4-tls-lab";
+import { ToolResultCta } from "./tool-result-cta";
+import type { StandaloneToolSlug } from "@/data/standalone-tools";
 
 type TabId = "overview" | "ip-purity" | "antibot" | "webrtc" | "fonts" | "proxy" | "cookie" | "ja4";
 
@@ -29,7 +31,7 @@ const TABS: Array<{ id: TabId; zh: string; en: string }> = [
 	{ id: "ja4", zh: "TLS & JA4", en: "TLS / JA4" }
 ];
 
-export function WorkbenchLab({ locale = "en", defaultTab = "overview" }: { locale?: Locale; defaultTab?: TabId }) {
+export function WorkbenchLab({ locale = "en", defaultTab = "overview", standaloneSlug }: { locale?: Locale; defaultTab?: TabId; standaloneSlug?: StandaloneToolSlug }) {
 	const zh = locale === "zh-cn";
 	const [tab, setTab] = useState<TabId>(defaultTab);
 	const [scanning, setScanning] = useState(true);
@@ -92,6 +94,7 @@ export function WorkbenchLab({ locale = "en", defaultTab = "overview" }: { local
 	] : [];
 
 	const dotCls = (st: string) => st === "fail" ? "bg-rose-400" : st === "warn" ? "bg-amber-400" : st === "info" ? "bg-sky-400" : "bg-emerald-400";
+	const workbenchRisk = Boolean(result && (result.score < 80 || result.deductions.length > 0 || result.botShields.some(b => b.status !== "ok") || result.contextMismatches.length > 0));
 
 	return (
 		<section id="interactive-lab" className="bento-card mb-12 scroll-mt-20 overflow-hidden rounded-2xl">
@@ -218,19 +221,21 @@ export function WorkbenchLab({ locale = "en", defaultTab = "overview" }: { local
 							</div>
 
 							{/* Conversion CTA */}
-							<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/8 px-4 py-3.5 text-xs">
-								<div>
-									<p className="font-semibold text-foreground">{zh ? "希望一键让每个账号自动匹配独立指纹、时区、WebGL 与代理？" : "Want isolated fingerprints, timezone & proxy alignment per profile?"}</p>
-									<p className="mt-0.5 text-muted-foreground">{zh ? "横向对比 36 款主流反检测浏览器，或体验永久免费 5 环境的 EasyBR。" : "Compare 36 anti-detect browsers side by side, or explore EasyBR with 5 free profiles."}</p>
+							{!standaloneSlug && (
+								<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/8 px-4 py-3.5 text-xs">
+									<div>
+										<p className="font-semibold text-foreground">{zh ? "希望一键让每个账号自动匹配独立指纹、时区、WebGL 与代理？" : "Want isolated fingerprints, timezone & proxy alignment per profile?"}</p>
+										<p className="mt-0.5 text-muted-foreground">{zh ? "横向对比 36 款主流反检测浏览器，或体验永久免费 5 环境的 EasyBR。" : "Compare 36 anti-detect browsers side by side, or explore EasyBR with 5 free profiles."}</p>
+									</div>
+									<div className="flex flex-wrap gap-2">
+										<button type="button" onClick={() => setTab("antibot")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 text-xs")}>{zh ? "查看 5 上下文矩阵" : "Inspect Workers"}</button>
+										<Link href={localePath(locale, "compare")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 text-xs")}>{zh ? "对比 36 款" : "Compare 36"}</Link>
+										<Link href={localePath(locale, "browsers/easybr")} className={cn(buttonVariants({ size: "sm" }), "h-8 text-xs")}>
+											{zh ? "免费体验 EasyBR" : "Explore EasyBR"} <ArrowRight className="ml-1 h-3 w-3" />
+										</Link>
+									</div>
 								</div>
-								<div className="flex flex-wrap gap-2">
-									<button type="button" onClick={() => setTab("antibot")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 text-xs")}>{zh ? "查看 5 上下文矩阵" : "Inspect Workers"}</button>
-									<Link href={localePath(locale, "compare")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 text-xs")}>{zh ? "对比 36 款" : "Compare 36"}</Link>
-									<Link href={localePath(locale, "browsers/easybr")} className={cn(buttonVariants({ size: "sm" }), "h-8 text-xs")}>
-										{zh ? "免费体验 EasyBR" : "Explore EasyBR"} <ArrowRight className="ml-1 h-3 w-3" />
-									</Link>
-								</div>
-							</div>
+							)}
 						</div>
 					)
 				)}
@@ -242,6 +247,7 @@ export function WorkbenchLab({ locale = "en", defaultTab = "overview" }: { local
 				{tab === "proxy" && <ProxyCidrLab locale={locale} />}
 				{tab === "cookie" && <CookieConverterLab locale={locale} />}
 				{tab === "ja4" && <Ja4TlsLab locale={locale} />}
+				{standaloneSlug && <ToolResultCta slug={standaloneSlug} locale={locale} riskDetected={workbenchRisk} />}
 			</div>
 		</section>
 	);
