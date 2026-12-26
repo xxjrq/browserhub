@@ -21,6 +21,7 @@ import { PuritySpeedometer } from "./fp-visuals";
 import type { EchoApiData, IpApiData } from "./fp-engine";
 import type { StandaloneToolSlug } from "@/data/standalone-tools";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackToolRun } from "@/lib/analytics";
 
 function getHeader(headers: Array<[string, string]> | undefined, name: string): string | null {
 	if (!Array.isArray(headers)) return null;
@@ -92,6 +93,7 @@ export function IpPurityLab({ locale = "en", standaloneSlug }: { locale?: Locale
 		e.preventDefault();
 		const target = queryIp.trim();
 		if (!target) { setQueriedData(null); setQueryError(""); return; }
+		trackToolRun(standaloneSlug ?? "ip-purity-check", locale);
 		setQueryLoading(true);
 		setQueryError("");
 		const res = await fetchJsonWithTimeout<IpApiData>(`/fpapi/ip?ip=${encodeURIComponent(target)}`, 5000);

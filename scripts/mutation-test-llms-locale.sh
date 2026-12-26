@@ -150,7 +150,7 @@ run_mutation \
 	"page description drifts" \
 	"matches the page's meta description" \
 	"$LOCALE_ROUTE" \
-	'return `- [${tool.name}](${link(locale, `tools/${tool.slug}`)}) — ${localizedResourceDescription(locale, "tools", tool)}`;' \
+	'return `- [${tool.name}](${link(locale, `tools/${tool.slug}`)}) — ${pageMeta(locale, `tools/${tool.slug}`).description}`;' \
 	'return `- [${tool.name}](${link(locale, `tools/${tool.slug}`)}) — A generic description that no longer matches the page.`;'
 
 # 5. A catalogue link is dropped, so a page of that language is no longer
@@ -168,8 +168,8 @@ run_mutation \
 	"a link points at another locale" \
 	"links no page of another locale" \
 	"$LOCALE_ROUTE" \
-	'return `- [${technology.name}](${link(locale, `fingerprint/${technology.slug}`)}) — ${localizedResourceDescription(locale, "fingerprint", technology)}`;' \
-	'return `- [${technology.name}](${SITE}/ko/fingerprint/${technology.slug}) — ${localizedResourceDescription(locale, "fingerprint", technology)}`;'
+	'return `- [${technology.name}](${link(locale, `fingerprint/${technology.slug}`)}) — ${pageMeta(locale, `fingerprint/${technology.slug}`).description}`;' \
+	'return `- [${technology.name}](${SITE}/ko/fingerprint/${technology.slug}) — ${pageMeta(locale, `fingerprint/${technology.slug}`).description}`;'
 
 # 7. A language file is dropped from the root file, so an agent reading only
 #    the root file can no longer reach that language.

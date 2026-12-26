@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
 import type { StandaloneToolSlug } from "@/data/standalone-tools";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackToolRun } from "@/lib/analytics";
 
 type Ja4Decoded = {
 	protocol: string;
@@ -87,6 +88,7 @@ export function Ja4TlsLab({ locale = "en", standaloneSlug }: { locale?: Locale; 
 	}, []);
 
 	const handleDecode = () => {
+		trackToolRun(standaloneSlug ?? "ja4-fingerprint-lookup", locale);
 		const res = decodeJa4(input, zh);
 		if (!res) {
 			setError(zh ? "格式无效，请输入形如 t13d1516h2_8daaf6152771_e5627efa2ab1 的 36 位 JA4 指纹。" : "Invalid format. Expected a 36-char JA4 string such as t13d1516h2_8daaf6152771_e5627efa2ab1.");

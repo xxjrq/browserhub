@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
 type BrandItem = { brand: string; version: string };
 
@@ -368,6 +369,7 @@ export function UserAgentParserLab({ locale = "en" }: { locale?: Locale }) {
 		};
 		try {
 			await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+			trackCopyToolOutput("user-agent-parser", "json", locale);
 			setCopied(true);
 			window.setTimeout(() => setCopied(false), 1600);
 		} catch {
@@ -396,7 +398,7 @@ export function UserAgentParserLab({ locale = "en" }: { locale?: Locale }) {
 						<div className="flex flex-wrap items-center gap-1.5">
 							<button type="button" onClick={() => setInputUa(currentUa)} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-7 px-2.5 text-[11px]")}>{t.useCurrent}</button>
 							{SAMPLES.map(sample => (
-								<button key={sample.label} type="button" onClick={() => setInputUa(sample.ua)} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-7 px-2 text-[11px] text-muted-foreground")}>
+								<button key={sample.label} type="button" onClick={() => { setInputUa(sample.ua); trackToolRun("user-agent-parser", locale); }} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-7 px-2 text-[11px] text-muted-foreground")}>
 									{sample.label}
 								</button>
 							))}

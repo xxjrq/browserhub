@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/locale-ui";
 import { COUNTRY_LANGS } from "./fp-catalog";
 import type { EchoApiData, IpApiData } from "./fp-engine";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
 type CopyBundle = {
 	rescan: string;
@@ -321,6 +322,7 @@ export function DnsLeakLab({ locale = "en" }: { locale?: Locale }) {
 	const runProbe = useCallback(async () => {
 		setLoading(true);
 		setOffline(false);
+		trackToolRun("dns-leak-test", locale);
 		setBrowserTz(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
 		setBrowserLang((navigator.languages?.[0] || navigator.language || "").toLowerCase());
 		try {
@@ -339,7 +341,7 @@ export function DnsLeakLab({ locale = "en" }: { locale?: Locale }) {
 		} finally {
 			setLoading(false);
 		}
-	}, []);
+	}, [locale]);
 
 	useEffect(() => {
 		const id = window.setTimeout(() => { void runProbe(); }, 30);
@@ -367,12 +369,13 @@ export function DnsLeakLab({ locale = "en" }: { locale?: Locale }) {
 	const handleCopyFlags = useCallback(async () => {
 		try {
 			await navigator.clipboard.writeText(currentSnippet);
+			trackCopyToolOutput("dns-leak-test", activeRecipe, locale);
 			setCopied(true);
 			window.setTimeout(() => setCopied(false), 1500);
 		} catch {
 			// ignore
 		}
-	}, [currentSnippet]);
+	}, [activeRecipe, currentSnippet, locale]);
 
 	return (
 		<div className="space-y-4">

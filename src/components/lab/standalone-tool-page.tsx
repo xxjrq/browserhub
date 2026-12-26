@@ -11,6 +11,8 @@ import { ProxySpeedTestLab } from "@/components/lab/proxy-speed-test-lab";
 import { ProxyFormatConverterLab } from "@/components/lab/proxy-format-converter-lab";
 import { MyIpLookupLab } from "@/components/lab/my-ip-lookup-lab";
 import { UserAgentParserLab } from "@/components/lab/user-agent-parser-lab";
+import { BrowserscanAlternativeLab } from "@/components/lab/browserscan-alternative-lab";
+import { CreepjsAlternativeLab } from "@/components/lab/creepjs-alternative-lab";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { standaloneTools, type StandaloneToolDef } from "@/data/standalone-tools";
 import { guides, technologies, tools } from "@/data/resources";
@@ -32,6 +34,8 @@ function ToolEyebrowIcon({ slug }: { slug: StandaloneToolDef["slug"] }) {
 		case "proxy-format-converter": return <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "my-ip-lookup": return <MapPin className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "user-agent-parser": return <Terminal className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "browserscan-alternative": return <Radar className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "creepjs-alternative": return <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />;
 	}
 }
 
@@ -145,9 +149,17 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 			"zh-cn": { label: "速答 TL;DR", text: "实测当前浏览器代理出口到 4 个真实 HTTPS 端点的 RTT、P95、抖动、失败率与下载 Mbps，并回显实际接入 POP 位置，绝不虚构海外节点。" },
 			en: { label: "Quick Answer", text: "Run a real browser proxy speed test to measure RTT, P95 latency, jitter, packet loss, concurrent download Mbps, and observed edge POP location over your live egress path — zero fake regional nodes." }
 		},
-		"user-agent-parser": {
+				"user-agent-parser": {
 			"zh-cn": { label: "速答 TL;DR", text: "实时读取 UA 与 navigator.userAgentData 高熵字段，并与服务端 HTTP 请求头对比，快速定位 Selenium/Headless 自动化特征及 OS/内核/版本不一致风控。" },
 			en: { label: "Quick Answer", text: "Detect Selenium browser fingerprint drift and browser fingerprint API mismatches by comparing live navigator.userAgentData, Sec-CH-UA, HTTP User-Agent headers, and pasted UA strings locally." }
+		},
+		"browserscan-alternative": {
+			"zh-cn": { label: "速答 TL;DR", text: "免登录跑通 8 合 1 实时指纹总分、11 套公开离线 IP 库、WebRTC/DNS、Canvas/WebGL/Audio 与 TLS/JA4 诊断，并附与 BrowserScan 的诚实功能对比。" },
+			en: { label: "Quick Answer", text: "Free BrowserScan alternative with instant 8-in-1 fingerprint score, 11 disclosed offline IP DBs, WebRTC/DNS, Canvas/WebGL/Audio, TLS/JA4, and a 5-context Worker/Iframe matrix — no login." }
+		},
+		"creepjs-alternative": {
+			"zh-cn": { label: "速答 TL;DR", text: "实时执行 10 项原型篡改测谎（toDataURL/getParameter/webdriver 等 native code 与 Illegal invocation）、12 项 Brotector/CDP 护盾与 5 上下文矩阵。" },
+			en: { label: "Quick Answer", text: "Free CreepJS alternative checking 10 prototype lie invariants (toDataURL, getParameter, webdriver), 12 Brotector/CDP probes, and Window/Worker/Iframe drift in browser memory." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];
@@ -183,6 +195,8 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "proxy-format-converter" && <ProxyFormatConverterLab locale={locale} />}
 				{tool.slug === "my-ip-lookup" && <MyIpLookupLab locale={locale} />}
 				{tool.slug === "user-agent-parser" && <UserAgentParserLab locale={locale} />}
+				{tool.slug === "browserscan-alternative" && <BrowserscanAlternativeLab locale={locale} />}
+				{tool.slug === "creepjs-alternative" && <CreepjsAlternativeLab locale={locale} />}
 			</div>
 
 			<section className="mt-10">

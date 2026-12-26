@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
 type TargetResult = {
 	id: string;
@@ -463,6 +464,7 @@ export function ProxySpeedTestLab({ locale = "en" }: { locale?: Locale }) {
 
 	const runTest = useCallback(async () => {
 		setRunning(true);
+		trackToolRun("proxy-speed-test", locale);
 		const list = makeInitialTargets();
 		const trimmedCustom = customUrl.trim();
 		if (trimmedCustom && /^https:\/\/.+/i.test(trimmedCustom)) {
@@ -575,7 +577,7 @@ export function ProxySpeedTestLab({ locale = "en" }: { locale?: Locale }) {
 
 		setTestedAt(new Date().toISOString());
 		setRunning(false);
-	}, [customUrl, probeTarget, t.statusUnavailable, tier]);
+	}, [customUrl, locale, probeTarget, t.statusUnavailable, tier]);
 
 	const doneTargets = targets.filter(item => item.status === "done" && item.avgMs !== null);
 	const bestAvg = doneTargets.length ? Math.min(...doneTargets.map(i => i.avgMs as number)) : null;
@@ -612,6 +614,7 @@ export function ProxySpeedTestLab({ locale = "en" }: { locale?: Locale }) {
 			].join("\n");
 		try {
 			await navigator.clipboard.writeText(text);
+			trackCopyToolOutput("proxy-speed-test", kind, locale);
 			setCopiedKind(kind);
 			window.setTimeout(() => setCopiedKind(null), 1600);
 		} catch {

@@ -103,10 +103,92 @@ export function pageMeta(locale: Locale, path: string) {
 		return { title, description: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}` };
 	}
 	if (kind === "browsers") {
+		if (slug === "multilogin") {
+			return {
+				title: locale === "en" ? "Multilogin Browser Review & Pricing (2026)" : locale === "zh-cn" ? "Multilogin 浏览器评测、价格与免费替代 (2026)" : `${name} | ${section}`,
+				description: locale === "en"
+					? "Multilogin browser 2026 review: Mimic/Stealthfox engines, proxy support, pricing snapshot, automation API, and free anti-detect browser alternatives."
+					: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}`
+			};
+		}
 		const title = locale === "en" ? `${name}: Review, Pricing & Specs` : locale === "zh-cn" ? `${name} 评测、价格与免费额度` : `${name} | ${section}`;
 		return { title, description: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}` };
 	}
 	if (kind === "tools") {
+		const exactMeta: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+			"fingerprint-playground": {
+				en: {
+					title: "Free Fingerprint Playground & Demo (No Login)",
+					description: "Free Live Fingerprint Playground & Demo — instant browser fingerprint score, Canvas/WebGL/Audio hashes, and bot checks with zero login. Compare with Fingerprint.com."
+				},
+				"zh-cn": {
+					title: "Fingerprint Playground 免费在线演示与检测",
+					description: "免费在线 Fingerprint Playground 实时演示：免登录秒测浏览器指纹得分、Canvas/WebGL/Audio 哈希与反自动化检测，无需注册。"
+				}
+			},
+			browserscan: {
+				en: {
+					title: "BrowserScan Alternative: Free Live Check",
+					description: "Free BrowserScan alternative with instant 8-in-1 fingerprint score, 11 offline IP DBs, WebRTC/DNS leaks, Canvas/WebGL, and TLS/JA4 checks. No login required."
+				},
+				"zh-cn": {
+					title: "BrowserScan 免费替代：8 合 1 指纹实时检测",
+					description: "免费 BrowserScan 替代实验室：免登录即测 8 合 1 指纹总分、11 套公开离线 IP 库、WebRTC/DNS、Canvas/WebGL 与 TLS/JA4。"
+				}
+			},
+			browserleaks: {
+				en: {
+					title: "BrowserLeaks Alternative: IP, DNS & WebRTC",
+					description: "Free BrowserLeaks & BrowserLeaks DNS alternative — instant IPv4/IPv6, WebRTC leak, Canvas, WebGL, fonts, and TLS/JA4 diagnostics with copy-ready Chrome flags."
+				},
+				"zh-cn": {
+					title: "BrowserLeaks 替代：IP、DNS 与 WebRTC 检测",
+					description: "免费 BrowserLeaks 与 BrowserLeaks DNS 替代工具：实时排查 IPv4/IPv6、WebRTC 泄漏、Canvas、WebGL、字体栈与 TLS/JA4，免登录即用。"
+				}
+			},
+			creepjs: {
+				en: {
+					title: "CreepJS Alternative: Free Lie & CDP Detector",
+					description: "Free CreepJS alternative with instant lie/prototype tamper probes, 12 CDP/Brotector checks, and Window/Worker/Iframe isolation matrix. No login needed."
+				},
+				"zh-cn": {
+					title: "CreepJS 免费替代：测谎与 CDP 原型篡改检测",
+					description: "免费 CreepJS 替代检测页：实时排查 API 原型篡改、12 项 Brotector/CDP 自动化护盾与 5 上下文跨线程一致性矩阵，免登录。"
+				}
+			},
+			ipqualityscore: {
+				en: {
+					title: "IPQualityScore (IPQS) Free Alternative",
+					description: "Free IPQualityScore (IPQS) & Scamalytics alternative — instant 0–100 IP purity score across 11 offline DBs for hosting, Tor, VPN, and blocklist checks."
+				},
+				"zh-cn": {
+					title: "IPQualityScore (IPQS) 免费替代与纯净度检测",
+					description: "免费 IPQualityScore (IPQS) 与 Scamalytics 替代工具：11 套离线库秒查住宅/机房/Tor/VPN/黑名单与原生属性，无需注册。"
+				}
+			},
+			dnsleaktest: {
+				en: {
+					title: "DNSLeakTest Free Alt: IPv6 + SOCKS5 Flags",
+					description: "Free DNSLeakTest & BrowserLeaks DNS alternative — instant IPv4/IPv6 leak check, timezone parity, and copy-ready Chrome SOCKS5h flags. Zero login."
+				},
+				"zh-cn": {
+					title: "DNSLeakTest 免费替代：IPv6 与 SOCKS5 参数",
+					description: "免费 DNSLeakTest 与 BrowserLeaks DNS 替代检测：实时排查出口 IPv4/IPv6、时区语言错配与 WebRTC 泄漏，附 Chrome SOCKS5h 命令。"
+				}
+			},
+			fingerbank: {
+				en: {
+					title: "FingerBank: Free TLS, JA3/JA4 & Header Lab",
+					description: "Free FingerBank companion and live TLS/JA3/JA4 decoder — inspect HTTP/2, TLS version, cipher suites, and request headers instantly. Zero login."
+				},
+				"zh-cn": {
+					title: "FingerBank 与免费 TLS/JA3/JA4 请求头检测",
+					description: "免费 FingerBank 参考页与在线 TLS/JA3/JA4 握手解码器：秒显 HTTP/2、TLS 版本、加密套件与完整请求头，免登录。"
+				}
+			}
+		};
+		const override = exactMeta[slug]?.[locale];
+		if (override) return override;
 		const ipTools = new Set(["ipqualityscore", "proxydetect", "dnsleaktest"]);
 		const antiBotTools = new Set(["brotector", "sannysoft", "rebrowser-detector", "incolumitas-bot"]);
 		const fpTools = new Set(["browserscan", "pixelscan", "creepjs", "fingerprint-playground", "browserleaks", "amiunique", "cover-your-tracks"]);

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
 import type { StandaloneToolSlug } from "@/data/standalone-tools";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
 type CandidateInfo = {
 	raw: string;
@@ -63,6 +64,7 @@ export function WebrtcLeakLab({ locale = "en", standaloneSlug }: { locale?: Loca
 	const runLiveProbe = async () => {
 		setProbing(true);
 		setStatusMsg("");
+		trackToolRun(standaloneSlug ?? "webrtc-leak-test", locale);
 		const found: string[] = [];
 		try {
 			const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
@@ -97,6 +99,7 @@ export function WebrtcLeakLab({ locale = "en", standaloneSlug }: { locale?: Loca
 	};
 
 	const analyzeSdp = () => {
+		trackToolRun(standaloneSlug ?? "webrtc-leak-test", locale);
 		const parsed = parseSdpCandidates(sdpInput);
 		setCandidates(parsed);
 		setStatusMsg(zh ? `已离线解析 ${parsed.length} 条唯一候选。` : `Parsed ${parsed.length} unique candidate(s) offline.`);
@@ -109,6 +112,7 @@ export function WebrtcLeakLab({ locale = "en", standaloneSlug }: { locale?: Loca
 
 	const copyFlags = async () => {
 		await navigator.clipboard.writeText(cliFlag);
+		trackCopyToolOutput(standaloneSlug ?? "webrtc-leak-test", "chrome_flags", locale);
 		setCopied(true);
 		setTimeout(() => setCopied(false), 1800);
 	};

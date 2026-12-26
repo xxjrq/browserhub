@@ -6,7 +6,7 @@ import { localizedGuideCopy } from "@/data/guide-translations";
 import { browsers, comparisons, guides, technologies, tools } from "@/data/resources";
 import { standaloneTools } from "@/data/standalone-tools";
 import { verifiedProducts } from "@/data/verified-products";
-import { comparisonCopy, localizedResourceDescription } from "@/lib/i18n";
+import { comparisonCopy, pageMeta } from "@/lib/i18n";
 import { contentLocales, isLocale, localeMeta, localePath, locales, t, type Locale } from "@/lib/locale-ui";
 
 export const dynamic = "force-static";
@@ -64,7 +64,7 @@ const link = (locale: Locale, path: string) => `${SITE}${localePath(locale, path
 function browserEntry(locale: Locale, browser: (typeof browsers)[number]) {
 	const evidence = verifiedProducts[browser.slug];
 	const text = evidenceCopy[locale];
-	const description = localizedResourceDescription(locale, "browsers", browser);
+	const description = pageMeta(locale, `browsers/${browser.slug}`).description;
 	const url = link(locale, `browsers/${browser.slug}`);
 	if (!evidence) return `- [${browser.name}](${url}) — ${description}`;
 	const pricing = evidence.pricingStatus === "verified" ? text.priceConfirmed : text.priceUnverified;
@@ -73,7 +73,7 @@ function browserEntry(locale: Locale, browser: (typeof browsers)[number]) {
 }
 
 function toolEntry(locale: Locale, tool: (typeof tools)[number]) {
-	return `- [${tool.name}](${link(locale, `tools/${tool.slug}`)}) — ${localizedResourceDescription(locale, "tools", tool)}`;
+	return `- [${tool.name}](${link(locale, `tools/${tool.slug}`)}) — ${pageMeta(locale, `tools/${tool.slug}`).description}`;
 }
 
 function standaloneToolEntry(locale: Locale, tool: (typeof standaloneTools)[number]) {
@@ -82,7 +82,7 @@ function standaloneToolEntry(locale: Locale, tool: (typeof standaloneTools)[numb
 }
 
 function technologyEntry(locale: Locale, technology: (typeof technologies)[number]) {
-	return `- [${technology.name}](${link(locale, `fingerprint/${technology.slug}`)}) — ${localizedResourceDescription(locale, "fingerprint", technology)}`;
+	return `- [${technology.name}](${link(locale, `fingerprint/${technology.slug}`)}) — ${pageMeta(locale, `fingerprint/${technology.slug}`).description}`;
 }
 
 function comparisonEntry(locale: Locale, comparison: (typeof comparisons)[number]) {

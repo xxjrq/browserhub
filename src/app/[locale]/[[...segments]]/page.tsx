@@ -391,7 +391,59 @@ function Detail({ locale, kind, item: rawItem }: { locale: Locale; kind: Localiz
 			"cover-your-tracks": "overview"
 		};
 		const matchedTab = toolLabTab[item.slug];
-		return <Shell locale={locale} path={path} related={relatedSlot}><article className={cn("mx-auto", matchedTab ? "max-w-6xl" : "max-w-4xl")}><header className="mb-8 flex items-center gap-4"><ResourceIcon name={item.name} src={item.icon} website={item.website} size={60} /><div><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{item.name}</h1><p className="mt-2 text-sm text-muted-foreground">{locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)} · {item.platforms.join(", ")}</p></div></header><p className="mb-8 text-lg leading-8 text-muted-foreground">{localizedResourceDescription(locale, kind, item)}</p>{matchedTab && <WorkbenchLab locale={locale} defaultTab={matchedTab} />}<h2 className="mt-10 text-xl font-semibold">{labels.features}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2">{item.features.map(feature => <li key={feature} className="bento-card rounded-lg px-4 py-3 text-sm"><Check className="mr-2 inline h-4 w-4 text-success" />{feature}</li>)}</ul><h2 className="mt-10 text-xl font-semibold">{labels.howTo}</h2><ol className="mt-4 list-decimal space-y-3 pl-6 text-sm leading-7 text-muted-foreground">{toolHowToSteps(locale).map(step => <li key={step}>{step}</li>)}</ol><div className="mt-10 space-y-8">{toolSectionsFor({ name: item.name, slug: item.slug, categorySlug: item.categorySlug, website: item.website }, locale).map(section => <section key={section.heading}><h2 className="text-xl font-semibold">{section.heading}</h2><SectionBody body={section.body} className="mt-4" /></section>)}</div><a href={item.website} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "mt-10")}><ExternalLink className="mr-2 h-4 w-4" />{labels.official}</a>{renderFaqBlock(toolDetailFaqs(locale, item))}</article></Shell>;
+		const toolHook: Record<string, { zh: string; en: string; target?: string; ctaZh?: string; ctaEn?: string }> = {
+			"fingerprint-playground": {
+				zh: "免登录在线演示：打开即跑 Canvas / WebGL / Audio / 字体与反自动化检测，无需注册即可获取完整得分。",
+				en: "Free Live Fingerprint Playground & Demo — Instant Score, No Login. Inspect Canvas, WebGL, Audio, WebRTC, and bot checks right below.",
+				target: "browserscan-alternative",
+				ctaZh: "打开 8 合 1 替代实验室",
+				ctaEn: "Open 8-in-1 Live Lab"
+			},
+			browserscan: {
+				zh: "想查看 11 套公开离线 IP 库与 5 上下文跨线程对比？进入我们的 BrowserScan 免费替代实验室。",
+				en: "Need disclosed 11-DB IP sources, 5-context Worker/Iframe checks, and MD/JSON export with no login?",
+				target: "browserscan-alternative",
+				ctaZh: "打开 BrowserScan 替代页",
+				ctaEn: "Open BrowserScan Alternative"
+			},
+			browserleaks: {
+				zh: "支持一键排查 IPv4/IPv6、WebRTC SDP、DNS 泄漏与时区一致性，免登录直出 Chrome 加固参数。",
+				en: "Free BrowserLeaks & BrowserLeaks DNS alternative — instant IP, WebRTC SDP, and IPv6 checks with copy-ready Chrome flags.",
+				target: "dns-leak-test",
+				ctaZh: "运行 DNS / IPv6 泄漏检测",
+				ctaEn: "Run DNS / IPv6 Leak Test"
+			},
+			creepjs: {
+				zh: "内置 10 项 API 原型篡改测谎（toDataURL/getParameter）、12 项 Brotector/CDP 护盾与 5 上下文隔离矩阵。",
+				en: "Catch lying APIs (toDataURL, getParameter, webdriver), 12 Brotector/CDP probes, and Window/Worker/Iframe drift free.",
+				target: "creepjs-alternative",
+				ctaZh: "运行 CreepJS 测谎替代",
+				ctaEn: "Open CreepJS Alternative"
+			},
+			ipqualityscore: {
+				zh: "免登录查 IPQualityScore (IPQS) & Scamalytics 替代评分：11 套公开离线库透明可核验。",
+				en: "Free IPQualityScore (IPQS) & Scamalytics alternative — check hosting, Tor, VPN, and blocklist flags across 11 offline DBs.",
+				target: "scamalytics-alternative",
+				ctaZh: "打开 IPQS 免费替代查分",
+				ctaEn: "Open IPQS / Scamalytics Alt"
+			},
+			dnsleaktest: {
+				zh: "免费排查 DNS 泄漏、IPv6 双栈暴露与时区错配，附 Chrome socks5h:// 远程解析加固参数。",
+				en: "Free DNSLeakTest & BrowserLeaks DNS alternative with IPv6 WebRTC check and copy-ready Chrome SOCKS5h flags.",
+				target: "dns-leak-test",
+				ctaZh: "打开 DNS 泄漏检测器",
+				ctaEn: "Open DNS Leak Test"
+			},
+			fingerbank: {
+				zh: "实时回显当前连接 HTTP/2、TLS 版本、加密套件，并支持离线解码 36 位 JA4 字符串。",
+				en: "Live HTTP/2, TLS version, and header echo paired with our offline 36-char JA3/JA4 fingerprint decoder.",
+				target: "ja4-fingerprint-lookup",
+				ctaZh: "打开 JA4 / TLS 解码器",
+				ctaEn: "Open JA4 / TLS Decoder"
+			}
+		};
+		const hook = toolHook[item.slug];
+		return <Shell locale={locale} path={path} related={relatedSlot}><article className={cn("mx-auto", matchedTab ? "max-w-6xl" : "max-w-4xl")}><header className="mb-8 flex items-center gap-4"><ResourceIcon name={item.name} src={item.icon} website={item.website} size={60} /><div><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{item.name}</h1><p className="mt-2 text-sm text-muted-foreground">{locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)} · {item.platforms.join(", ")}</p></div></header><p className="mb-6 text-lg leading-8 text-muted-foreground">{localizedResourceDescription(locale, kind, item)}</p>{hook && <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[0.06] px-4 py-3 text-sm"><p className="min-w-0 flex-1 leading-6 text-foreground/90">{locale === "zh-cn" ? hook.zh : hook.en}</p>{hook.target && <Link href={localePath(locale, `tools/${hook.target}`)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/40 bg-card px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"><span>{locale === "zh-cn" ? hook.ctaZh : hook.ctaEn}</span><ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>}</div>}{matchedTab && <WorkbenchLab locale={locale} defaultTab={matchedTab} />}<h2 className="mt-10 text-xl font-semibold">{labels.features}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2">{item.features.map(feature => <li key={feature} className="bento-card rounded-lg px-4 py-3 text-sm"><Check className="mr-2 inline h-4 w-4 text-success" />{feature}</li>)}</ul><h2 className="mt-10 text-xl font-semibold">{labels.howTo}</h2><ol className="mt-4 list-decimal space-y-3 pl-6 text-sm leading-7 text-muted-foreground">{toolHowToSteps(locale).map(step => <li key={step}>{step}</li>)}</ol><div className="mt-10 space-y-8">{toolSectionsFor({ name: item.name, slug: item.slug, categorySlug: item.categorySlug, website: item.website }, locale).map(section => <section key={section.heading}><h2 className="text-xl font-semibold">{section.heading}</h2><SectionBody body={section.body} className="mt-4" /></section>)}</div><a href={item.website} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "mt-10")}><ExternalLink className="mr-2 h-4 w-4" />{labels.official}</a>{renderFaqBlock(toolDetailFaqs(locale, item))}</article></Shell>;
 	}
 	if (kind === "fingerprint" && "doc" in item) {
 		const fpLab = ["canvas", "webgl", "audio-context", "timezone", "language", "hardware"].includes(item.slug)

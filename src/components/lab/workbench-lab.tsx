@@ -16,6 +16,7 @@ import { ProxyCidrLab } from "./proxy-cidr-lab";
 import { CookieConverterLab } from "./cookie-converter-lab";
 import { Ja4TlsLab } from "./ja4-tls-lab";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 import type { StandaloneToolSlug } from "@/data/standalone-tools";
 
 type TabId = "overview" | "ip-purity" | "antibot" | "webrtc" | "fonts" | "proxy" | "cookie" | "ja4";
@@ -40,10 +41,11 @@ export function WorkbenchLab({ locale = "en", defaultTab = "overview", standalon
 
 	const runScan = useCallback(async () => {
 		setScanning(true);
+		trackToolRun(standaloneSlug ?? "workbench-lab", locale);
 		const data = await runFullDiagnostic();
 		setResult(data);
 		setScanning(false);
-	}, []);
+	}, [locale, standaloneSlug]);
 
 	useEffect(() => {
 		const id = window.setTimeout(() => { void runScan(); }, 40);
@@ -59,6 +61,7 @@ export function WorkbenchLab({ locale = "en", defaultTab = "overview", standalon
 		a.download = `browserhub-report-${result.visitorId}.json`;
 		a.click();
 		URL.revokeObjectURL(url);
+		trackCopyToolOutput(standaloneSlug ?? "workbench-lab", "download_json", locale);
 	};
 
 	const copyMarkdown = async () => {
@@ -74,6 +77,7 @@ export function WorkbenchLab({ locale = "en", defaultTab = "overview", standalon
 			`- Conflicts: ${result.deductions.length}`
 		].join("\n");
 		await navigator.clipboard.writeText(md);
+		trackCopyToolOutput(standaloneSlug ?? "workbench-lab", "markdown", locale);
 		setCopiedMd(true);
 		setTimeout(() => setCopiedMd(false), 1800);
 	};

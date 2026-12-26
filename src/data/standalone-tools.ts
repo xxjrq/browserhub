@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/locale-ui";
 import { standaloneToolsWave9 } from "./standalone-tools-wave9";
+import { standaloneToolsWave10 } from "./standalone-tools-wave10";
 
 export type StandaloneToolSlug =
 	| "webrtc-leak-test"
@@ -14,7 +15,9 @@ export type StandaloneToolSlug =
 	| "proxy-speed-test"
 	| "proxy-format-converter"
 	| "my-ip-lookup"
-	| "user-agent-parser";
+	| "user-agent-parser"
+	| "browserscan-alternative"
+	| "creepjs-alternative";
 
 export type StandaloneToolLocaleCopy = {
 	name: string;
@@ -56,6 +59,7 @@ export type StandaloneToolDef = {
 };
 
 export const standaloneTools: StandaloneToolDef[] = [
+	...standaloneToolsWave10,
 	...standaloneToolsWave9,
 	{
 		slug: "webrtc-leak-test",
@@ -395,11 +399,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			en: {
 				name: "IP Purity & Proxy Checker",
-				title: "Free Proxy IP Checker & Purity Score Test",
+				title: "Free Proxy IP Checker (IPQS & Purity Score)",
 				eyebrow: "11 Offline DBs · Live Scoring",
-				h1: "Free Proxy IP Checker & IP Purity Score Test",
+				h1: "Free Proxy IP Checker — IPQualityScore (IPQS) & Scamalytics Alternative",
 				shortDesc: "Live proxy IP checker scoring 0–100 purity across 11 offline DBs plus timezone and UA parity.",
-				description: "Free live proxy IP checker backed by 11 offline DBs (DB-IP Lite, RIR, Tor, X4BNet, FireHOL, Spamhaus). Check if any IPv4/IPv6 is a datacenter, VPN, Tor, or clean residential IP.",
+				description: "Free IPQualityScore (IPQS) & Scamalytics alternative proxy IP checker backed by 11 offline DBs. Check residential, hosting, Tor, VPN, and blocklist flags — no login.",
 				featuresHeading: "What This Check Inspects",
 				features: [
 					"Live 0–100 IP purity gauge classifying residential, mobile, hosting, and Tor exits",
@@ -1543,11 +1547,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 		"copy": {
 			"zh-cn": {
 				"name": "DNS 泄漏与时区检测",
-				"title": "DNS 泄漏检测：在线排查 DNS 泄露与时区 IPv6 一致性",
+				"title": "DNS 泄漏检测：DNSLeakTest 与 BrowserLeaks DNS 替代",
 				"eyebrow": "实时探测 · 11 套离线库",
-				"h1": "在线 DNS 泄漏检测与出口环境一致性排查",
+				"h1": "DNSLeakTest & BrowserLeaks DNS 免费替代（IPv6 + SOCKS5 参数）",
 				"shortDesc": "联动 /fpapi/ 实时核查出口 IP、ASN 属性、IP 时区与浏览器语言一致性，检测 WebRTC IPv4/IPv6 并生成加固命令。",
-				"description": "免费在线 DNS 泄漏检测工具：检查出口 IP、机房/住宅 ASN、时区语言错配与 WebRTC IPv4/IPv6 公网候选泄漏，附带一键复制的 Chrome、curl socks5h://、Playwright 与本地 DNS 刷新命令。",
+				"description": "免费 DNSLeakTest 与 BrowserLeaks DNS 替代工具：检查出口 IP、机房/住宅 ASN、时区语言错配与 IPv6 泄漏，附 Chrome socks5h:// 强制远程解析参数。",
 				"featuresHeading": "核心排查维度",
 				"features": [
 					"实时调用 11 套离线库识别出口 IP、国家城市与 ASN 机房/住宅类型",
@@ -1609,11 +1613,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			"en": {
 				"name": "DNS Leak Test",
-				"title": "DNS Leak Test: Check for DNS Leaks & IPv6 Drift",
+				"title": "DNSLeakTest & BrowserLeaks DNS Free Alt",
 				"eyebrow": "Live /fpapi/ · 11 Databases",
-				"h1": "Free DNS Leak Test & Proxy Consistency Checker",
+				"h1": "DNSLeakTest & BrowserLeaks DNS Free Alternative — IPv6 + SOCKS5 Flags",
 				"shortDesc": "Check for DNS leaks, exit IP/ASN, timezone parity, and WebRTC IPv4/IPv6 candidates with copy-ready SOCKS5h recipes.",
-				"description": "Free DNS leak detector to check for DNS leaks, IPv6 WebRTC exposure, timezone drift, and language mismatches. Includes copy-ready Chrome, curl socks5h://, Playwright, and flush-DNS commands.",
+				"description": "Free DNSLeakTest and BrowserLeaks DNS alternative — instant exit IP, IPv6 WebRTC exposure, timezone parity, and copy-ready Chrome SOCKS5h flags. No login.",
 				"featuresHeading": "What This Test Checks",
 				"features": [
 					"Live exit IP, country/city, and residential vs datacenter ASN via 11 offline DBs",
@@ -2687,11 +2691,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 		"copy": {
 			"zh-cn": {
 				"name": "Scamalytics 替代查分",
-				"title": "Scamalytics 替代：免费 IP 纯净度与风险查分",
-				"eyebrow": "替代 Scamalytics · 11 库评分",
-				"h1": "Scamalytics 替代工具：免费 IP 欺诈分与纯净度查询",
+				"title": "IPQS 与 Scamalytics 免费替代：IP 纯净度查询",
+				"eyebrow": "替代 IPQS / Scamalytics · 11 库",
+				"h1": "IPQualityScore (IPQS) & Scamalytics 免费替代查分工具",
 				"shortDesc": "免排队、无次数卡壳，支持输入任意 IPv4/IPv6 查询住宅/机房属性、黑名单命中与海外服务可用性。",
-				"description": "免费 Scamalytics 与 IPQS 替代查询工具：直连 11 套本地离线库，实时输出 IP 纯净度得分、ASN 机房/住宅判定、原生/广播归属与黑名单状态。",
+				"description": "免费 IPQualityScore (IPQS) 与 Scamalytics 替代查询工具：直连 11 套本地离线库，免登录实时输出 IP 纯净度得分、ASN 判定、原生/广播与黑名单状态。",
 				"featuresHeading": "为什么选本工具替代 Scamalytics",
 				"features": [
 					"直连 11 套开源与离线 IP 库，实时得出 0-100 纯净度评分",
@@ -2745,11 +2749,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			"en": {
 				"name": "Scamalytics Alternative",
-				"title": "Scamalytics Alt: Proxy IP & Purity Checker",
-				"eyebrow": "11 Offline DBs · Scamalytics Alt",
-				"h1": "Scamalytics Alternative: Proxy IP & Purity Score Checker",
+				"title": "IPQS & Scamalytics Free Alternative (2026)",
+				"eyebrow": "11 Offline DBs · IPQS & Scamalytics Alt",
+				"h1": "IPQualityScore (IPQS) & Scamalytics Free Alternative",
 				"shortDesc": "Check any proxy IPv4/IPv6 against 11 offline DBs for location, datacenter flags, native status, and blocklists.",
-				"description": "Free Scamalytics alternative, proxy IP checker, and proxy location checker. Score any IPv4/IPv6 across 11 offline DBs for ASN, Tor/VPN, native/broadcast, and blocklists.",
+				"description": "Free IPQualityScore (IPQS) & Scamalytics alternative — instant proxy IPv4/IPv6 purity score across 11 offline DBs for ASN, Tor/VPN, native status, and blocklists.",
 				"featuresHeading": "Key Capabilities",
 				"features": [
 					"0-100 live IP purity speedometer backed by 11 offline databases",

@@ -54,6 +54,16 @@ export function EngagementTracking() {
 					utm_campaign: toSlug
 				});
 			}
+			if (target.hostname.endsWith("ebrower.com")) {
+				window._hmt?.push(["_trackEvent", "browserhub_tool_cta", "outbound_ebrower_click", `${language}:${isToolResultCta ? toSlug : fromSlug}`]);
+				window.gtag?.("event", "outbound_ebrower_click", {
+					event_category: "browserhub_tool_cta",
+					language,
+					tool_slug: isToolResultCta ? toSlug : fromSlug,
+					utm_medium: target.searchParams.get("utm_medium") || "referral",
+					utm_campaign: target.searchParams.get("utm_campaign") || fromSlug
+				});
+			}
 		};
 		document.addEventListener("click", onClick, { capture: true });
 		return () => document.removeEventListener("click", onClick, { capture: true });

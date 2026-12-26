@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/locale-ui";
 import { COUNTRY_LANGS } from "./fp-catalog";
 import type { EchoApiData, IpApiData } from "./fp-engine";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
 type CopyBundle = {
 	yourIp: string;
@@ -353,6 +354,7 @@ export function MyIpLookupLab({ locale = "en" }: { locale?: Locale }) {
 	const runScan = useCallback(async () => {
 		setLoading(true);
 		setOffline(false);
+		trackToolRun("my-ip-lookup", locale);
 		setBrowserTz(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
 		setBrowserLang(navigator.language || "");
 		setBrowserUa(navigator.userAgent || "");
@@ -369,7 +371,7 @@ export function MyIpLookupLab({ locale = "en" }: { locale?: Locale }) {
 		}
 		setWebrtcIps(rtcIps);
 		setLoading(false);
-	}, []);
+	}, [locale]);
 
 	useEffect(() => {
 		const id = window.setTimeout(() => { void runScan(); }, 30);
@@ -437,6 +439,7 @@ export function MyIpLookupLab({ locale = "en" }: { locale?: Locale }) {
 			}, null, 2);
 		try {
 			await navigator.clipboard.writeText(content);
+			trackCopyToolOutput("my-ip-lookup", kind, locale);
 			setCopied(kind);
 			window.setTimeout(() => setCopied(null), 1600);
 		} catch {

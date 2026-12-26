@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
 const BASE32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 const SAMPLE_SINGLE = "JBSWY3DPEHPK3PXP";
@@ -305,12 +306,13 @@ export function Totp2faLab({ locale = "en" }: { locale?: Locale }) {
 	const handleCopy = useCallback(async (id: string, code: string) => {
 		try {
 			await navigator.clipboard.writeText(code);
+			trackCopyToolOutput("2fa-authenticator", "totp_code", locale);
 			setCopiedId(id);
 			window.setTimeout(() => setCopiedId(prev => (prev === id ? null : prev)), 1500);
 		} catch {
 			// clipboard unavailable in restricted environments
 		}
-	}, []);
+	}, [locale]);
 
 	const validCount = entries.filter(e => !e.error && codes[e.id]).length;
 
@@ -321,7 +323,7 @@ export function Totp2faLab({ locale = "en" }: { locale?: Locale }) {
 					<div className="inline-flex rounded-lg border border-border/80 bg-background/60 p-1">
 						<button
 							type="button"
-							onClick={() => setMode("single")}
+							onClick={() => { setMode("single"); trackToolRun("2fa-authenticator", locale); }}
 							className={cn(
 								"inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
 								mode === "single" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
@@ -332,7 +334,7 @@ export function Totp2faLab({ locale = "en" }: { locale?: Locale }) {
 						</button>
 						<button
 							type="button"
-							onClick={() => setMode("batch")}
+							onClick={() => { setMode("batch"); trackToolRun("2fa-authenticator", locale); }}
 							className={cn(
 								"inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
 								mode === "batch" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"

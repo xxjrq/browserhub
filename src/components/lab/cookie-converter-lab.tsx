@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
 import type { StandaloneToolSlug } from "@/data/standalone-tools";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
 type CookieItem = {
 	domain: string;
@@ -68,6 +69,7 @@ export function CookieConverterLab({ locale = "en", standaloneSlug }: { locale?:
 	const run = (target: "toNetscape" | "toJson") => {
 		setError("");
 		setMode(target);
+		trackToolRun(standaloneSlug ?? "cookie-converter", locale);
 		try {
 			setOutput(target === "toNetscape" ? jsonToNetscape(input) : netscapeToJson(input));
 		} catch (err) {
@@ -79,6 +81,7 @@ export function CookieConverterLab({ locale = "en", standaloneSlug }: { locale?:
 	const copyOut = async () => {
 		if (!output) return;
 		await navigator.clipboard.writeText(output);
+		trackCopyToolOutput(standaloneSlug ?? "cookie-converter", mode, locale);
 		setCopied(true);
 		setTimeout(() => setCopied(false), 1800);
 	};

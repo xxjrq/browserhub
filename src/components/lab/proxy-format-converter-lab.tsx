@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale-ui";
 import { ToolResultCta } from "./tool-result-cta";
+import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
 type OutputFormat = "colon" | "at" | "socks5" | "http" | "csv" | "json" | "clash";
 
@@ -423,6 +424,7 @@ export function ProxyFormatConverterLab({ locale = "en" }: { locale?: Locale }) 
 		if (!outputPreview) return;
 		try {
 			await navigator.clipboard.writeText(maskPw ? outputPreview : outputReal);
+			trackCopyToolOutput("proxy-format-converter", format, locale);
 			setCopied(true);
 			window.setTimeout(() => setCopied(false), 1600);
 		} catch {
@@ -439,6 +441,7 @@ export function ProxyFormatConverterLab({ locale = "en" }: { locale?: Locale }) 
 		a.download = `browserhub-proxies.${ext}`;
 		a.click();
 		URL.revokeObjectURL(url);
+		trackToolRun("proxy-format-converter", locale);
 	};
 
 	const riskDetected = analysis.overlaps.length > 0 || analysis.errors.length > 0 || analysis.dupes > 0;
