@@ -8,7 +8,7 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 		relatedToolSlugs: ["creepjs", "browserscan", "browserleaks"],
 		relatedGuideSlugs: ["canvas-fingerprint-test", "webgl-fingerprint-test", "browser-fingerprint-testing-checklist"],
 		relatedFingerprintSlugs: ["canvas", "webgl"],
-		keywords: ["canvas fingerprint test", "webgl fingerprint test", "canvas noise detector", "toDataURL tamper check", "canvas指纹检测"],
+		keywords: ["canvas fingerprint test", "vpn canvas fingerprinting test", "canvas fingerprint defender", "webgl fingerprint test", "canvas noise detector", "toDataURL tamper check", "canvas指纹检测"],
 		copy: {
 			"zh-cn": {
 				name: "Canvas 与 WebGL 指纹检测",
@@ -39,11 +39,17 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					{
 						heading: "图像熵值与全网唯一性的区别",
 						body: "本工具展示的熵值（bits）与唯一色数是基于当前 300×96 测试画布的实测像素分布计算而来，用来衡量画布细节复杂度。真正的全网唯一率需要千万级样本库统计，因此我们如实标注本地实测口径，绝不编造虚假比例。"
+					},
+					{
+						heading: "VPN Canvas 指纹测试与 Canvas Fingerprint Defender 插件实测区别",
+						body: "开启 VPN 只会改变网络出口 IP 与路由，无法阻止网页在浏览器本地调用 Canvas 2D 与 WebGL 渲染接口——因此连接 VPN 前后 Canvas 哈希通常完全不变（这就是为什么 VPN 用户仍需做 VPN Canvas fingerprinting test）。\n\n另一方面，类似 Canvas Fingerprint Defender 的随机加噪插件会在每次读取像素时注入微小扰动，但双次渲染比对（Render #1 vs Render #2）会立即发现像素差异，且 JS 包装函数往往无法通过 native code 与描述符校验。相比之下，真正稳妥的方案是按账号使用独立隔离环境，保持单环境内渲染栈稳定一致。"
 					}
 				],
 				faqHeading: "Canvas 指纹检测常见问题",
 				faq: [
 					{ question: "我的 Canvas 图像或 GPU 型号会被上传吗？", answer: "不会。全部绘制、SHA-256 哈希、噪声对比与原型检查都在浏览器本地内存中完成，零服务器上传。" },
+					{ question: "开启 VPN 能通过 Canvas 指纹测试吗？", answer: "不能。VPN 只隐藏公网 IP，不改变操作系统字体、GPU 驱动和 Chromium 渲染结果。断开或开启 VPN 后 Canvas 哈希通常完全一致。" },
+					{ question: "Canvas Fingerprint Defender 类加噪插件安全吗？", answer: "它能改变默认哈希，但在双次渲染噪声检测（dual-render diff）和原型篡改校验面前容易暴露随机扰动痕迹，部分站点会把不稳定哈希标记为异常。" },
 					{ question: "双次渲染哈希不一致说明什么？", answer: "说明有扩展或浏览器防追踪策略在动态修改 Canvas 像素输出。某些站点会把不稳定噪声直接标记为可疑篡改信号。" },
 					{ question: "看到 SwiftShader 或 llvmpipe 会有风险吗？", answer: "是的，它们属于软件渲染器，常见于服务器无头浏览器或虚拟机环境，建议结合 WebGL 与 CreepJS 替代工具交叉排查。" }
 				],
@@ -89,11 +95,17 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					{
 						heading: "Local Image Entropy vs Population Uniqueness",
 						body: "Entropy bits and unique color counts shown here are measured directly from the 300×96 test canvas rendered in your browser. Real global uniqueness requires massive cross-device datasets, so BrowserHub discloses this as local measured entropy without inventing percentages."
+					},
+					{
+						heading: "VPN Canvas Fingerprinting Test vs Canvas Fingerprint Defender",
+						body: "Running a VPN canvas fingerprinting test reveals an important limit: a VPN only tunnels network traffic and swaps your exit IP. It does not change your GPU driver, OS fonts, or Chromium 2D rendering pipeline, so your Canvas hash stays identical with the VPN on or off.\n\nExtensions such as Canvas Fingerprint Defender try to mask that hash by injecting tiny pixel offsets into `toDataURL` or `getImageData`. Under a dual-render diff (Render #1 vs Render #2) and prototype `native code` check, dynamic noise stands out immediately as an unstable override. Dedicated isolated browser profiles keep each account's rendering environment deterministic instead of oscillating on every call."
 					}
 				],
 				faqHeading: "Canvas Fingerprint Test FAQ",
 				faq: [
 					{ question: "Are my Canvas pixels or GPU specs uploaded?", answer: "No. Every render, SHA-256 hash, noise comparison, and prototype audit runs purely in local browser memory with zero uploads." },
+					{ question: "Does a VPN stop Canvas fingerprinting?", answer: "No. A VPN only changes your IP address and routing; run a VPN canvas fingerprinting test with your VPN on and off and you will normally see the exact same local Canvas 2D hash." },
+					{ question: "Are Canvas Fingerprint Defender extensions detectable?", answer: "Often yes. If the extension adds fresh random noise on every call, our dual-render diff flags differing pixels and prototype checks inspect whether toDataURL still passes native code integrity." },
 					{ question: "What does a dual-render hash mismatch mean?", answer: "An extension or privacy shield is injecting random noise into Canvas output. Many anti-bot systems flag unstable double-render outputs as tampering." },
 					{ question: "Why are SwiftShader or llvmpipe flagged?", answer: "They are software renderers typical of headless servers or virtual machines. Verify your full stack with CreepJS Alternative and BrowserScan Alternative." }
 				],
@@ -132,11 +144,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"JSON レポートを保存し、ブラウザ更新後の比較に活用します。"
 				],
 				sections: [
-					{ heading: "ランダムノイズ拡張が逆効果になる理由", body: "毎回異なるノイズを混ぜる拡張機能は、2 回描画の比較や native code チェックで簡単に改ざんとして検出されます。" }
+					{ heading: "ランダムノイズ拡張が逆効果になる理由", body: "毎回異なるノイズを混ぜる拡張機能は、2 回描画の比較や native code チェックで簡単に改ざんとして検出されます。" },
+					{ heading: "VPN 利用時の Canvas 指紋テストと Defender 拡張の限界", body: "VPN は IP アドレスを変えるだけで、GPU や OS フォントによる Canvas 2D 描画ハッシュ自体は変わりません。Canvas Fingerprint Defender 系のノイズ拡張は二重描画差分で検知されやすく、安定した分離プロファイル運用が推奨されます。" }
 				],
 				faqHeading: "よくある質問（Canvas 指紋）",
 				faq: [
-					{ question: "画像や GPU 情報は送信されますか？", answer: "いいえ。すべての描画・ハッシュ計算・検証はブラウザ内メモリのみで完結します。" }
+					{ question: "画像や GPU 情報は送信されますか？", answer: "いいえ。すべての描画・ハッシュ計算・検証はブラウザ内メモリのみで完結します。" },
+					{ question: "VPN をオンにすると Canvas フィンガープリントは防げますか？", answer: "防げません。VPN はネットワーク経路のみを変更するため、Canvas 2D ハッシュは通常同一のままです。" },
+					{ question: "Canvas Fingerprint Defender 系の拡張は検知されますか？", answer: "毎回ランダムなノイズを加える場合、2 回描画の差分検証や native code 検証で不自然な改変として検出されることがあります。" }
 				],
 				relatedHeading: "関連ツールとガイド",
 				cta: {
@@ -173,11 +188,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"JSON 보고서를 복사해 업데이트 전후 기준으로 보관합니다."
 				],
 				sections: [
-					{ heading: "무작위 Canvas 노이즈 확장이 위험한 이유", body: "매번 픽셀을 무작위로 바꾸면 이중 렌더링 비교와 native code 검사에서 즉시 변조로 식별됩니다." }
+					{ heading: "무작위 Canvas 노이즈 확장이 위험한 이유", body: "매번 픽셀을 무작위로 바꾸면 이중 렌더링 비교와 native code 검사에서 즉시 변조로 식별됩니다." },
+					{ heading: "VPN Canvas 테스트와 Fingerprint Defender 확장의 한계", body: "VPN은 IP와 네트워크 경로만 바꾸므로 로컬 GPU와 폰트로 계산되는 Canvas 2D 해시는 동일하게 유지됩니다. Canvas Fingerprint Defender류 노이즈 확장은 이중 렌더링 차이 검사로 드러날 수 있습니다." }
 				],
 				faqHeading: "자주 묻는 질문 (Canvas)",
 				faq: [
-					{ question: "캔버스 이미지가 서버로 전송되나요?", answer: "아니요. 모든 렌더링과 해시 계산은 브라우저 메모리에서만 수행됩니다." }
+					{ question: "캔버스 이미지가 서버로 전송되나요?", answer: "아니요. 모든 렌더링과 해시 계산은 브라우저 메모리에서만 수행됩니다." },
+					{ question: "VPN을 켜면 Canvas 핑거프린팅을 막을 수 있나요?", answer: "아니요. VPN은 IP만 바꾸며 로컬 그래픽 렌더링 해시는 그대로 남습니다." },
+					{ question: "Canvas Fingerprint Defender 확장도 탐지되나요?", answer: "호출마다 무작위 노이즈를 주입하는 방식은 이중 렌더링 차이와 native code 검사에서 흔적이 남기 쉽습니다." }
 				],
 				relatedHeading: "관련 도구 및 가이드",
 				cta: {
@@ -214,11 +232,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"Descarga el informe JSON como línea base."
 				],
 				sections: [
-					{ heading: "Por qué el ruido aleatorio en Canvas suele delatarse", body: "Inyectar ruido en cada llamada toDataURL rompe la consistencia entre dos renders idénticos y falla las verificaciones de código nativo." }
+					{ heading: "Por qué el ruido aleatorio en Canvas suele delatarse", body: "Inyectar ruido en cada llamada toDataURL rompe la consistencia entre dos renders idénticos y falla las verificaciones de código nativo." },
+					{ heading: "Prueba de Canvas con VPN vs extensiones Fingerprint Defender", body: "Una VPN solo cambia la dirección IP; no modifica la GPU ni el renderizado Canvas 2D local, por lo que el hash sigue siendo idéntico. Extensiones tipo Canvas Fingerprint Defender suelen ser visibles mediante comparación de doble render y revisión native code." }
 				],
 				faqHeading: "Preguntas frecuentes sobre Canvas",
 				faq: [
-					{ question: "¿Se suben mis imágenes o datos GPU?", answer: "No. Todo el análisis ocurre localmente en la memoria del navegador." }
+					{ question: "¿Se suben mis imágenes o datos GPU?", answer: "No. Todo el análisis ocurre localmente en la memoria del navegador." },
+					{ question: "¿Una VPN bloquea el fingerprinting de Canvas?", answer: "No. La VPN oculta tu IP pero deja intacto el hash local de Canvas 2D." },
+					{ question: "¿Se detectan extensiones como Canvas Fingerprint Defender?", answer: "Sí, si alteran píxeles aleatoriamente en cada llamada, el doble render y la verificación native code lo detectan fácilmente." }
 				],
 				relatedHeading: "Herramientas y guías relacionadas",
 				cta: {
@@ -255,11 +276,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"Copie o relatório JSON para referência."
 				],
 				sections: [
-					{ heading: "Por que extensões de ruído podem falhar", body: "Adicionar ruído aleatório em cada chamada toDataURL gera hashes instáveis detectáveis facilmente por renderização dupla." }
+					{ heading: "Por que extensões de ruído podem falhar", body: "Adicionar ruído aleatório em cada chamada toDataURL gera hashes instáveis detectáveis facilmente por renderização dupla." },
+					{ heading: "Teste de Canvas com VPN vs Canvas Fingerprint Defender", body: "Uma VPN troca apenas o IP de saída e não impede a coleta local de Canvas 2D. Já extensões do tipo Canvas Fingerprint Defender costumam falhar no teste de renderização dupla e na checagem native code." }
 				],
 				faqHeading: "Dúvidas sobre Canvas",
 				faq: [
-					{ question: "Meus dados de GPU são enviados?", answer: "Não. Tudo roda localmente na memória do navegador." }
+					{ question: "Meus dados de GPU são enviados?", answer: "Não. Tudo roda localmente na memória do navegador." },
+					{ question: "A VPN impede o fingerprinting de Canvas?", answer: "Não. O hash local de Canvas permanece igual com ou sem VPN." },
+					{ question: "Extensões Canvas Fingerprint Defender são detectáveis?", answer: "Sim, quando injetam ruído diferente a cada leitura, o diff de renderização dupla expõe a alteração." }
 				],
 				relatedHeading: "Ferramentas e guias relacionados",
 				cta: {
@@ -296,11 +320,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"Сохраните JSON-отчёт как эталон."
 				],
 				sections: [
-					{ heading: "Почему случайный шум в Canvas легко палится", body: "Рандомизация пикселей при каждом вызове toDataURL сразу выявляется двойной отрисовкой и проверкой native code." }
+					{ heading: "Почему случайный шум в Canvas легко палится", body: "Рандомизация пикселей при каждом вызове toDataURL сразу выявляется двойной отрисовкой и проверкой native code." },
+					{ heading: "Тест Canvas с VPN и ограничения Fingerprint Defender", body: "VPN меняет только IP-адрес и не влияет на локальный рендер Canvas 2D, поэтому хэш остаётся прежним. Плагины класса Canvas Fingerprint Defender часто видны по разнице двойного рендера и проверке native code." }
 				],
 				faqHeading: "Вопросы о Canvas",
 				faq: [
-					{ question: "Отправляются ли изображения на сервер?", answer: "Нет, все вычисления выполняются локально в памяти браузера." }
+					{ question: "Отправляются ли изображения на сервер?", answer: "Нет, все вычисления выполняются локально в памяти браузера." },
+					{ question: "Защищает ли VPN от Canvas-фингерпринтинга?", answer: "Нет. VPN скрывает IP, но локальный хэш Canvas 2D обычно остаётся идентичным." },
+					{ question: "Обнаруживается ли Canvas Fingerprint Defender?", answer: "Да, при случайном шуме на каждом вызове двойной рендер и проверка native code фиксируют нестабильность." }
 				],
 				relatedHeading: "Связанные инструменты",
 				cta: {
@@ -324,7 +351,7 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 		relatedToolSlugs: ["whoer", "browserleaks", "browserscan"],
 		relatedGuideSlugs: ["browser-timezone-language-check", "dns-leak-test-browser-proxy", "webrtc-leak-check"],
 		relatedFingerprintSlugs: ["dns", "webrtc"],
-		keywords: ["timezone leak test", "browser timezone checker", "language mismatch checker", "chrome --lang TZ", "时区语言一致性检测"],
+		keywords: ["timezone leak test", "check timezone linux", "how to check timezone in meta business suite", "browser timezone checker", "language mismatch checker", "chrome --lang TZ", "时区语言一致性检测"],
 		copy: {
 			"zh-cn": {
 				name: "时区与语言一致性检测",
@@ -355,11 +382,21 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					{
 						heading: "离线库未提供 tz 字段时如何解读？",
 						body: "当同源离线 IP 库（DB-IP）某段 IP 的 tz 字段为空时，本工具会如实标注「按国家代码参考常用 IANA 时区」，并允许你手动选定准确的目标地区进行比对。"
+					},
+					{
+						heading: "Linux 终端查看时区命令（timedatectl / date）",
+						body: "在 Linux 服务器或无头自动化容器排查时区前，建议先运行只读系统命令核对：\n\n```bash\ntimedatectl\ndate +%Z%z\n```\n\n`timedatectl` 会显示当前 IANA 时区（如 `UTC` 或 `America/New_York`）与 NTP 同步状态，`date +%Z%z` 则直接输出缩写与 UTC 偏移（如 `EST-0500`）。确认后再与本页的浏览器 `Intl.DateTimeFormat` 时区对齐。"
+					},
+					{
+						heading: "如何在 Meta Business Suite 查看广告账户时区并与浏览器对齐",
+						body: "运营跨区广告账户时，可在 Meta Business Suite / 广告管理工具的账户设置或账单设置（不同 UI 版本入口文案可能微调，通常位于 Account settings 或 Billing & payments）中查看该广告账户绑定的时区。确认目标时区后，在本页手动下拉选择对应国家，检查浏览器 `Intl` 时区、UTC 偏移与代理出口 IP 是否一致。"
 					}
 				],
 				faqHeading: "时区与语言检测常见问题",
 				faq: [
 					{ question: "修改系统时区会影响本机其他软件吗？", answer: "会的。如果不想改动整机时间，可使用本页提供的 TZ 环境变量与 Chrome --lang 参数仅作用于目标浏览器进程。" },
+					{ question: "Linux 下如何快速查看当前系统时区？", answer: "在终端执行 timedatectl 或 date +%Z%z 即可读取 IANA 时区、NTP 同步状态与精确 UTC 偏移量。" },
+					{ question: "如何在 Meta Business Suite 检查广告账户时区？", answer: "打开 Meta Business Suite 或广告管理工具的账户设置 / 账单设置（具体菜单名随改版可能略有变化），查看绑定的 Time zone 后再在本页与浏览器 Intl 时区及代理 IP 核对。" },
 					{ question: "Accept-Language 与 navigator.languages 有何区别？", answer: "前者是 HTTP 请求头（服务端可见），后者是 JavaScript 属性。两者首选语言不一致时极易被风控识别为扩展伪造。" },
 					{ question: "这个工具会记录我的 IP 或位置吗？", answer: "不会。仅做同源只读回显与客户端计算，零日志落盘。" }
 				],
@@ -405,11 +442,21 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					{
 						heading: "Transparent Handling When GeoIP Omits tz",
 						body: "When an offline IP database omits a granular tz field, this checker transparently discloses that it is matching against common IANA timezones for that country code and lets you pick a target manually."
+					},
+					{
+						heading: "How to Check Timezone on Linux (timedatectl & date)",
+						body: "When debugging headless browsers or Docker containers on Linux, check the host timezone before comparing against your browser's `Intl` reading:\n\n```bash\ntimedatectl\ndate +%Z%z\n```\n\n`timedatectl` prints the active IANA timezone and NTP sync status, while `date +%Z%z` prints the compact abbreviation and UTC offset (for example `EST-0500` or `UTC+0000`)."
+					},
+					{
+						heading: "How to Check Timezone in Meta Business Suite & Align Browser Intl",
+						body: "When managing regional ad accounts, check the account timezone inside Meta Business Suite / Ads Manager settings (exact menu labels vary slightly by UI rollout, typically under Account settings or Billing & payments). Then select that target country in this checker to confirm your browser `Intl` timezone, UTC offset, `Accept-Language`, and exit proxy IP all agree."
 					}
 				],
 				faqHeading: "Timezone & Language Checker FAQ",
 				faq: [
 					{ question: "Does setting TZ change my entire OS clock?", answer: "No. Prefixing TZ before launching Chrome on macOS/Linux (or in a dedicated PowerShell session) scopes it to that browser process." },
+					{ question: "How do I check timezone on Linux quickly?", answer: "Run timedatectl to inspect the full IANA timezone and NTP status, or date +%Z%z to print the exact timezone abbreviation and UTC offset." },
+					{ question: "How do I check timezone in Meta Business Suite?", answer: "Open Meta Business Suite or Ads Manager settings (under Account settings or Billing & payments depending on UI version) to confirm the ad account timezone, then compare it with your browser Intl timezone above." },
 					{ question: "Why check both navigator.languages and HTTP Accept-Language?", answer: "Extensions often alter JS values without updating HTTP headers, creating an instant header-vs-JS mismatch." },
 					{ question: "Does BrowserHub store my IP or timezone?", answer: "No. Checks rely on browser APIs and same-origin read-only echo endpoints with zero storage." }
 				],
@@ -448,11 +495,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"不一致時は起動フラグをコピーして適用します。"
 				],
 				sections: [
-					{ heading: "IP が綺麗でもタイムゾーン不一致で検出される理由", body: "住宅プロキシでもブラウザのタイムゾーンと言語が国と異なると即座に矛盾が露見します。" }
+					{ heading: "IP が綺麗でもタイムゾーン不一致で検出される理由", body: "住宅プロキシでもブラウザのタイムゾーンと言語が国と異なると即座に矛盾が露見します。" },
+					{ heading: "Linux のタイムゾーン確認と Meta Business Suite 整合", body: "Linux では `timedatectl` と `date +%Z%z` でホストのタイムゾーンを確認できます。Meta Business Suite / 広告マネージャのアカウント設定（UI 版により表記は変動）で広告アカウントのタイムゾーンを確認し、ブラウザの Intl 値と一致させましょう。" }
 				],
 				faqHeading: "よくある質問（タイムゾーン）",
 				faq: [
-					{ question: "TZ 指定で OS 全体の時計が変わりますか？", answer: "いいえ。対象プロセス起動時のみに適用されます。" }
+					{ question: "TZ 指定で OS 全体の時計が変わりますか？", answer: "いいえ。対象プロセス起動時のみに適用されます。" },
+					{ question: "Linux でタイムゾーンを確認するコマンドは？", answer: "timedatectl または date +%Z%z を実行してください。" },
+					{ question: "Meta Business Suite のタイムゾーン確認手順は？", answer: "アカウント設定または請求設定内の Time zone を確認し、本ページのブラウザ Intl 値と比較します。" }
 				],
 				relatedHeading: "関連ツールとガイド",
 				cta: {
@@ -489,11 +539,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"불일치가 있으면 Chrome 실행 플래그를 복사합니다."
 				],
 				sections: [
-					{ heading: "깨끗한 IP라도 시간대 불일치로 탐지되는 이유", body: "주거용 IP를 써도 브라우저 시간대와 언어가 국가와 다르면 쉽게 이상 환경으로 분류됩니다." }
+					{ heading: "깨끗한 IP라도 시간대 불일치로 탐지되는 이유", body: "주거용 IP를 써도 브라우저 시간대와 언어가 국가와 다르면 쉽게 이상 환경으로 분류됩니다." },
+					{ heading: "Linux 시간대 확인 명령과 Meta Business Suite 정렬", body: "Linux에서는 `timedatectl`과 `date +%Z%z` 명령으로 시스템 시간대를 확인합니다. Meta Business Suite / 광고 관리자의 계정 또는 결제 설정(UI 버전에 따라 메뉴명 상이)에서 시간대를 확인한 뒤 브라우저 Intl 값과 맞추세요." }
 				],
 				faqHeading: "자주 묻는 질문 (시간대)",
 				faq: [
-					{ question: "TZ 플래그가 시스템 전체 시간을 바꾸나요?", answer: "아니요. 지정한 Chrome 프로세스에만 적용됩니다." }
+					{ question: "TZ 플래그가 시스템 전체 시간을 바꾸나요?", answer: "아니요. 지정한 Chrome 프로세스에만 적용됩니다." },
+					{ question: "Linux에서 시간대를 어떻게 확인하나요?", answer: "터미널에서 timedatectl 또는 date +%Z%z를 실행하세요." },
+					{ question: "Meta Business Suite 시간대는 어디서 확인하나요?", answer: "광고 계정 설정이나 결제 설정의 시간대 항목을 확인해 이 페이지의 브라우저 Intl 값과 비교하세요." }
 				],
 				relatedHeading: "관련 도구 및 가이드",
 				cta: {
@@ -530,11 +583,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"Copia los parámetros Chrome --lang y TZ si hay alertas."
 				],
 				sections: [
-					{ heading: "Por qué una IP limpia falla si la zona horaria no coincide", body: "Dejar el navegador en otra zona horaria o idioma respecto a la IP es una de las señales antifraude más fáciles de detectar." }
+					{ heading: "Por qué una IP limpia falla si la zona horaria no coincide", body: "Dejar el navegador en otra zona horaria o idioma respecto a la IP es una de las señales antifraude más fáciles de detectar." },
+					{ heading: "Cómo ver la zona horaria en Linux y Meta Business Suite", body: "En Linux usa `timedatectl` o `date +%Z%z` para revisar la zona y el desfase UTC del host. En Meta Business Suite / Administrador de anuncios, revisa la zona horaria en configuración de cuenta o facturación y compárala con Intl del navegador." }
 				],
 				faqHeading: "Preguntas frecuentes",
 				faq: [
-					{ question: "¿Cambiar TZ altera el reloj del sistema?", answer: "No, solo afecta al proceso de Chrome lanzado con esa variable." }
+					{ question: "¿Cambiar TZ altera el reloj del sistema?", answer: "No, solo afecta al proceso de Chrome lanzado con esa variable." },
+					{ question: "¿Cómo comprobar la zona horaria en Linux?", answer: "Ejecuta timedatectl o date +%Z%z en la terminal." },
+					{ question: "¿Cómo revisar la zona horaria en Meta Business Suite?", answer: "Consulta la configuración de la cuenta publicitaria o facturación y compárala con la zona horaria Intl de esta página." }
 				],
 				relatedHeading: "Herramientas relacionadas",
 				cta: {
@@ -571,11 +627,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"Copie as flags Chrome --lang e TZ caso haja conflito."
 				],
 				sections: [
-					{ heading: "Por que o fuso horário importa mesmo com IP residencial", body: "Divergência entre fuso horário/idioma do navegador e país do IP é uma inconsistência simples e muito vigiada." }
+					{ heading: "Por que o fuso horário importa mesmo com IP residencial", body: "Divergência entre fuso horário/idioma do navegador e país do IP é uma inconsistência simples e muito vigiada." },
+					{ heading: "Como conferir o fuso no Linux e no Meta Business Suite", body: "No Linux execute `timedatectl` ou `date +%Z%z` para ver o fuso e deslocamento UTC. No Meta Business Suite / Gerenciador de Anúncios, verifique o fuso nas configurações da conta ou cobrança e alinhe com o Intl do navegador." }
 				],
 				faqHeading: "Dúvidas frequentes",
 				faq: [
-					{ question: "Definir TZ muda o relógio do sistema?", answer: "Não, afeta apenas o processo do navegador iniciado." }
+					{ question: "Definir TZ muda o relógio do sistema?", answer: "Não, afeta apenas o processo do navegador iniciado." },
+					{ question: "Como verificar o fuso horário no Linux?", answer: "Execute timedatectl ou date +%Z%z no terminal." },
+					{ question: "Como ver o fuso horário no Meta Business Suite?", answer: "Abra as configurações da conta de anúncios ou faturamento e compare com o fuso Intl exibido aqui." }
 				],
 				relatedHeading: "Ferramentas relacionadas",
 				cta: {
@@ -612,11 +671,14 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 					"Скопируйте флаги Chrome --lang и TZ при обнаружении конфликта."
 				],
 				sections: [
-					{ heading: "Почему даже чистый IP палится при чужом поясе", body: "Несовпадение часового пояса и языка браузера со страной IP — один из самых простых триггеров антифрод-систем." }
+					{ heading: "Почему даже чистый IP палится при чужом поясе", body: "Несовпадение часового пояса и языка браузера со страной IP — один из самых простых триггеров антифрод-систем." },
+					{ heading: "Проверка пояса в Linux и Meta Business Suite", body: "В Linux выполните `timedatectl` или `date +%Z%z`, чтобы увидеть IANA-пояс и смещение UTC. В Meta Business Suite / Ads Manager проверьте часовой пояс в настройках аккаунта или биллинга и сверьте его со значением Intl браузера." }
 				],
 				faqHeading: "Частые вопросы",
 				faq: [
-					{ question: "Переменная TZ меняет системные часы?", answer: "Нет, она применяется только к запущенному процессу Chrome." }
+					{ question: "Переменная TZ меняет системные часы?", answer: "Нет, она применяется только к запущенному процессу Chrome." },
+					{ question: "Как проверить часовой пояс в Linux?", answer: "Запустите timedatectl или date +%Z%z в терминале." },
+					{ question: "Как узнать часовой пояс в Meta Business Suite?", answer: "Откройте настройки рекламного аккаунта или раздела оплаты и сравните пояс со значением Intl на этой странице." }
 				],
 				relatedHeading: "Связанные инструменты",
 				cta: {

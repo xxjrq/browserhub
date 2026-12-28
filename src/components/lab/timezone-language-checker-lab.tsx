@@ -425,7 +425,7 @@ export function TimezoneLanguageCheckerLab({ locale = "en" }: { locale?: Locale 
 		? `TZ="${suggestedTz}" google-chrome --lang=${suggestedLang} --accept-lang=${suggestedLang}`
 		: `$env:TZ="${suggestedTz}"; & "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --lang=${suggestedLang} --accept-lang=${suggestedLang}`;
 
-	const copyText = async (text: string, kind: "json" | "chrome_flags") => {
+	const copyText = async (text: string, kind: "json" | "chrome_flags" | "linux_tz_cmd") => {
 		try {
 			await navigator.clipboard.writeText(text);
 			trackCopyToolOutput("timezone-language-checker", kind, locale);
@@ -545,6 +545,21 @@ export function TimezoneLanguageCheckerLab({ locale = "en" }: { locale?: Locale 
 						</div>
 					</div>
 					<pre className="mt-2.5 overflow-x-auto rounded-lg border border-border/60 bg-background p-3 font-mono text-[11px] leading-5 text-foreground/90"><code>{flagsCmd}</code></pre>
+				</div>
+
+				{/* Copyable Linux timezone check commands */}
+				<div className="mt-3 rounded-xl border border-border/80 bg-background/50 p-4">
+					<div className="flex flex-wrap items-center justify-between gap-2">
+						<h3 className="flex items-center gap-2 text-xs font-semibold">
+							<Terminal className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+							{locale === "zh-cn" ? "Linux 查看系统时区命令（timedatectl / date）" : "Linux Timezone Check (timedatectl / date)"}
+						</h3>
+						<button type="button" onClick={() => void copyText("timedatectl\ndate +%Z%z", "linux_tz_cmd")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-7 px-2.5 text-[11px]")}>
+							{copiedKind === "linux_tz_cmd" ? <Check className="mr-1 h-3 w-3 text-emerald-400" aria-hidden="true" /> : <Copy className="mr-1 h-3 w-3" aria-hidden="true" />}
+							{copiedKind === "linux_tz_cmd" ? t.copied : t.copyFlags}
+						</button>
+					</div>
+					<pre className="mt-2 overflow-x-auto rounded-lg border border-border/60 bg-background p-3 font-mono text-[11px] leading-5 text-foreground/90"><code>{"timedatectl\ndate +%Z%z"}</code></pre>
 				</div>
 
 				<div className="mt-4 flex flex-wrap items-center gap-2 text-xs">

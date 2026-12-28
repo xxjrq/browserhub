@@ -718,6 +718,12 @@ export function CanvasFingerprintTestLab({ locale = "en" }: { locale?: Locale })
 					</p>
 				</div>
 
+				<div className="mt-4 rounded-xl border border-border/70 bg-background/40 p-3.5 text-xs leading-5 text-muted-foreground">
+					{locale === "zh-cn"
+						? "实测提示：开启 VPN 前后重复点击「重新检测」，你会看到 Canvas 哈希通常保持不变（VPN 不拦截本地 Canvas 采集）；若启用了 Canvas Fingerprint Defender 等加噪插件，双次渲染差异像素（diffPixels）和上方原型表会标记异常。"
+						: "Quick tip: Toggle your VPN and click Re-run — your Canvas 2D hash usually stays identical because VPNs only change IP routing. Extensions like Canvas Fingerprint Defender trigger noise diffs or native-code flags above."}
+				</div>
+
 				<div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
 					<span className="text-muted-foreground">{t.nextHeading}</span>
 					<Link href={localePath(locale, "tools/creepjs-alternative")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-7 gap-1 px-2.5 text-[11px]")}>
