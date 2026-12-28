@@ -2,6 +2,7 @@ import { usecaseTranslations202612 } from "./usecase-guides-2026-12";
 import { antidetectGrowthTranslations202612 } from "./antidetect-growth-2026-12";
 import { wave6Translations202612 } from "./wave6-guides-2026-12";
 import { wave7Translations202612 } from "./wave7-guides-2026-12";
+import { chromiumEngineeringBatch1Translations202612 } from "./chromium-engineering-batch1-2026-12";
 import { aiTasksTranslations27 } from "./ai-tasks-2026-10-27";
 import { aiApplicationsTranslations28 } from "./ai-applications-2026-10-28";
 import { aiCycleTranslations29 } from "./ai-cycle-2026-10-29";
@@ -49,6 +50,7 @@ import { dailyGuideTranslations } from "./daily-guides-2026-10-20";
 
 /** Complete editions only; untranslated legacy URLs retain labelled English. */
 export const guideEditions = {
+  ...chromiumEngineeringBatch1Translations202612,
   ...wave7Translations202612,
   ...wave6Translations202612,
   ...usecaseTranslations202612,

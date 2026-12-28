@@ -320,7 +320,8 @@ export function guideCategoryLabel(locale: Locale, category: string): string {
 		"浏览器智能体指南": { en: "Browser agent guide", ja: "エージェントガイド", ko: "에이전트 가이드", es: "Guía de agentes", pt: "Guia de agentes", ru: "Руководство по агентам" },
 		"平台指南": { en: "Platform guide", ja: "プラットフォームガイド", ko: "플랫폼 가이드", es: "Guía de plataforma", pt: "Guia de plataforma", ru: "Руководство по платформе" },
 		"团队实践": { en: "Team workflow", ja: "チーム運用", ko: "팀 워크플로", es: "Trabajo en equipo", pt: "Fluxo em equipe", ru: "Командная работа" },
-		"自动化指南": { en: "Automation guide", ja: "自動化ガイド", ko: "자동화 가이드", es: "Guía de automatización", pt: "Guia de automação", ru: "Руководство по автоматизации" }
+		"自动化指南": { en: "Automation guide", ja: "自動化ガイド", ko: "자동화 가이드", es: "Guía de automatización", pt: "Guia de automação", ru: "Руководство по автоматизации" },
+		"Chromium 内核开发": { en: "Chromium engineering", ja: "Chromium 開発", ko: "Chromium 엔지니어링", es: "Ingeniería de Chromium", pt: "Engenharia do Chromium", ru: "Разработка Chromium" }
 	};
 	const entry = map[category];
 	if (!entry) return category;
