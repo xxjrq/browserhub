@@ -44,7 +44,13 @@ export const guideSeries = [
 			"chromium-client-hints-navigator-timezone-parity",
 			"chrome-devtools-protocol-runtime-enable-detection-architecture",
 			"chromium-boringssl-ja3-ja4-webrtc-leak-architecture",
-			"chromium-profile-isolation-cookie-encryption-architecture"
+			"chromium-profile-isolation-cookie-encryption-architecture",
+			"chromium-source-code-navigation-guide",
+			"webgl-unmasked-renderer-angle-swiftshader-guide",
+			"chromium-web-worker-service-worker-fingerprint-parity",
+			"puppeteer-extra-plugin-stealth-2026-internals",
+			"chromium-http2-http3-quic-fingerprint-analysis",
+			"chromium-app-bound-encryption-cookie-migration"
 		]
 	}
 ];
