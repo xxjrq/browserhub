@@ -142,14 +142,14 @@ function PageHeader({ locale, eyebrow, title, description, count }: { locale: Lo
 function Home({ locale }: { locale: Locale }) {
 	const labels = t(locale);
 	const coreGuideSlugs = [
+		"connect-playwright-mcp-antidetect-profile",
+		"selenium-browser-fingerprint-detection-fix",
 		"best-antidetect-browsers-2026",
 		"free-antidetect-browser-quotas-2026",
 		"antidetect-browser-for-amazon-ecommerce",
 		"antidetect-browser-for-tiktok-facebook-ads",
 		"antidetect-browser-for-crypto-web3-airdrops",
-		"open-source-antidetect-browsers",
-		"webrtc-leak-check",
-		"configure-socks5-proxy"
+		"open-source-antidetect-browsers"
 	];
 	const homeGuides = coreGuideSlugs.map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 	const featured = browserDisplay(browsers.find(item => item.featured) ?? browsers[0], locale);
@@ -193,6 +193,23 @@ function Home({ locale }: { locale: Locale }) {
 		<div className="container py-14 space-y-14">
 			<section>
 				<div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.tools}</h2><Link href={localePath(locale, "tools") + "#interactive-lab"} className="text-sm text-primary hover:underline">{labels.browse} →</Link></div>
+				<div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+					<Link href={localePath(locale, "tools/browserscan-alternative")} className="min-w-0 rounded-xl border border-primary/50 bg-primary/[0.08] p-4 transition-colors hover:border-primary">
+						<span className="font-mono text-[10px] font-semibold tracking-wider text-primary uppercase">Featured · 8-in-1</span>
+						<h3 className="mt-1 text-sm font-semibold">{locale === "zh-cn" ? "BrowserScan 8 合 1 替代" : "BrowserScan Alternative"}</h3>
+						<p className="mt-1 text-xs text-muted-foreground">{locale === "zh-cn" ? "免登录即时指纹得分、11 套离线 IP 库与诚实对比表。" : "Free instant 8-in-1 score, 11 IP DBs & honest comparison."}</p>
+					</Link>
+					<Link href={localePath(locale, "tools/creepjs-alternative")} className="min-w-0 rounded-xl border border-primary/50 bg-primary/[0.08] p-4 transition-colors hover:border-primary">
+						<span className="font-mono text-[10px] font-semibold tracking-wider text-primary uppercase">Featured · Lie Audit</span>
+						<h3 className="mt-1 text-sm font-semibold">{locale === "zh-cn" ? "CreepJS 测谎与 CDP 检测" : "CreepJS Alternative"}</h3>
+						<p className="mt-1 text-xs text-muted-foreground">{locale === "zh-cn" ? "10 项原型篡改校验、12 项 Brotector/CDP 与 5 上下文矩阵。" : "Prototype lie checks, 12 CDP probes & Worker matrix."}</p>
+					</Link>
+					<Link href={localePath(locale, "tools/fingerprint-playground")} className="min-w-0 rounded-xl border border-primary/50 bg-primary/[0.08] p-4 transition-colors hover:border-primary">
+						<span className="font-mono text-[10px] font-semibold tracking-wider text-primary uppercase">Featured · Live Demo</span>
+						<h3 className="mt-1 text-sm font-semibold">Fingerprint Playground Demo</h3>
+						<p className="mt-1 text-xs text-muted-foreground">{locale === "zh-cn" ? "免登录 2 秒跑完 Canvas、WebGL、Audio 与反自动化演示。" : "Instant live score — Canvas, WebGL, Audio & bots, no login."}</p>
+					</Link>
+				</div>
 				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{labLinks.map(item => <Link key={item.href} href={item.href} className="rounded-xl border border-primary/25 bg-card p-4 transition-colors hover:border-primary"><h3 className="text-sm font-semibold">{item.title}</h3><p className="mt-1 text-xs text-muted-foreground">{item.desc}</p></Link>)}</div>
 				<div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary/25 bg-primary/[0.04] p-4">
 					<div className="min-w-0">

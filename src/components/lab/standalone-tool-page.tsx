@@ -160,6 +160,14 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 		"creepjs-alternative": {
 			"zh-cn": { label: "速答 TL;DR", text: "实时执行 10 项原型篡改测谎（toDataURL/getParameter/webdriver 等 native code 与 Illegal invocation）、12 项 Brotector/CDP 护盾与 5 上下文矩阵。" },
 			en: { label: "Quick Answer", text: "Free CreepJS alternative checking 10 prototype lie invariants (toDataURL, getParameter, webdriver), 12 Brotector/CDP probes, and Window/Worker/Iframe drift in browser memory." }
+		},
+		"webrtc-leak-test": {
+			"zh-cn": { label: "速答 TL;DR", text: "一键发起 STUN 探测并离线解析 Raw SDP，快速区分 .local mDNS 与真实公网 srflx 泄漏；附 Chrome 禁非代理 UDP 参数，并可联动 DNS 泄漏检测排查双栈风险。" },
+			en: { label: "Quick Answer", text: "Check WebRTC leaks and check for DNS leaks alongside proxy exits: separate harmless .local mDNS placeholders from real public IPv4/IPv6 srflx candidates, and copy Chrome disable_non_proxied_udp flags." }
+		},
+		"2fa-authenticator": {
+			"zh-cn": { label: "速答 TL;DR", text: "纯本地 WebCrypto 离线计算 RFC 6238 动态验证码，支持单条与最多 50 个多账号批量卡片一键复制，私钥永不离机上传。" },
+			en: { label: "Quick Answer", text: "Free offline 2FA live authenticator using browser WebCrypto HMAC-SHA1: paste Base32 keys or otpauth:// URIs to track up to 50 batch TOTP codes locally with zero server upload." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];

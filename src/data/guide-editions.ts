@@ -1,5 +1,6 @@
 import { usecaseTranslations202612 } from "./usecase-guides-2026-12";
 import { antidetectGrowthTranslations202612 } from "./antidetect-growth-2026-12";
+import { wave6Translations202612 } from "./wave6-guides-2026-12";
 import { aiTasksTranslations27 } from "./ai-tasks-2026-10-27";
 import { aiApplicationsTranslations28 } from "./ai-applications-2026-10-28";
 import { aiCycleTranslations29 } from "./ai-cycle-2026-10-29";
@@ -47,6 +48,7 @@ import { dailyGuideTranslations } from "./daily-guides-2026-10-20";
 
 /** Complete editions only; untranslated legacy URLs retain labelled English. */
 export const guideEditions = {
+  ...wave6Translations202612,
   ...usecaseTranslations202612,
   ...antidetectGrowthTranslations202612,
   ...aiCycleTranslations26,

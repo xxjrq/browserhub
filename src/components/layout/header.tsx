@@ -38,6 +38,14 @@ export function Header() {
 		{ name: navShort.guides, path: "guides" },
 		{ name: navShort.compare, path: "compare" }
 	];
+	const featuredTools = [
+		{ label: locale === "zh-cn" ? "BrowserScan 8 合 1 替代" : "BrowserScan 8-in-1 Alt", path: "tools/browserscan-alternative" },
+		{ label: locale === "zh-cn" ? "CreepJS 测谎与 CDP 检测" : "CreepJS Lie & CDP Lab", path: "tools/creepjs-alternative" },
+		{ label: locale === "zh-cn" ? "Fingerprint Playground 演示" : "Fingerprint Playground Demo", path: "tools/fingerprint-playground" },
+		{ label: locale === "zh-cn" ? "IP 纯净度 & IPQS 替代" : "IP Purity & Proxy Checker", path: "tools/ip-purity-check" },
+		{ label: locale === "zh-cn" ? "DNSLeakTest 替代 (IPv6)" : "DNS Leak Test (IPv6)", path: "tools/dns-leak-test" },
+		{ label: locale === "zh-cn" ? "WebRTC 泄漏检测" : "WebRTC Leak Test", path: "tools/webrtc-leak-test" }
+	];
 	const hrefFor = (path: string) => isLocalized ? localePath(locale, path) : `/${path}/`;
 
 	useEffect(() => {
@@ -65,18 +73,43 @@ export function Header() {
 			</Link>
 			<nav className="hidden items-center gap-0.5 md:flex" aria-label={a11yText.mainNav}>
 				{navigation.map(item => (
-					<Link
-						key={item.path}
-						href={hrefFor(item.path)}
-						aria-current={isActive(item.path) ? "page" : undefined}
-						className={cn(
-							"relative whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors duration-150",
-							isActive(item.path) ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
-						)}
-					>
-						{item.name}
-						{isActive(item.path) && <span className="absolute inset-x-3 -bottom-[13px] h-px bg-primary" aria-hidden="true" />}
-					</Link>
+					item.path === "tools" ? (
+						<details key={item.path} className="group relative">
+							<summary
+								aria-current={isActive(item.path) ? "page" : undefined}
+								className={cn(
+									"relative list-none whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors duration-150",
+									isActive(item.path) ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
+								)}
+							>
+								{item.name}
+								{isActive(item.path) && <span className="absolute inset-x-3 -bottom-[13px] h-px bg-primary" aria-hidden="true" />}
+							</summary>
+							<div className="absolute top-10 left-0 z-50 grid min-w-60 gap-1 rounded-xl border bg-background p-2 shadow-xl">
+								{featuredTools.map(tool => (
+									<Link key={tool.path} href={hrefFor(tool.path)} className="rounded-lg px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted hover:text-primary">
+										{tool.label}
+									</Link>
+								))}
+								<Link href={hrefFor("tools")} className="mt-1 border-t px-3 pt-2 pb-1 text-xs font-semibold text-primary hover:underline">
+									{locale === "zh-cn" ? "查看全部检测工具 →" : "All detection tools →"}
+								</Link>
+							</div>
+						</details>
+					) : (
+						<Link
+							key={item.path}
+							href={hrefFor(item.path)}
+							aria-current={isActive(item.path) ? "page" : undefined}
+							className={cn(
+								"relative whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors duration-150",
+								isActive(item.path) ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
+							)}
+						>
+							{item.name}
+							{isActive(item.path) && <span className="absolute inset-x-3 -bottom-[13px] h-px bg-primary" aria-hidden="true" />}
+						</Link>
+					)
 				))}
 			</nav>
 			<div className="flex items-center gap-1.5">
@@ -101,6 +134,13 @@ export function Header() {
 					{navigation.map(item => (
 						<Link key={item.path} href={hrefFor(item.path)} onClick={() => setOpen(false)} className={cn("rounded-md px-3 py-2.5 text-sm", isActive(item.path) ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{item.name}</Link>
 					))}
+					<div className="mt-1 grid grid-cols-1 gap-0.5 border-t pt-2">
+						{featuredTools.slice(0, 3).map(tool => (
+							<Link key={tool.path} href={hrefFor(tool.path)} onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-xs font-medium text-primary hover:bg-muted">
+								{tool.label}
+							</Link>
+						))}
+					</div>
 					<div className="mt-2 grid grid-cols-2 gap-1 border-t pt-2">
 						{contentLocales(resourcePath).map(target => <Link key={target} href={contentPath(target, resourcePath)} onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">{localeMeta[target].label}</Link>)}
 					</div>

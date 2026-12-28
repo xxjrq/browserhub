@@ -118,12 +118,12 @@ export function pageMeta(locale: Locale, path: string) {
 		const exactMeta: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
 			"fingerprint-playground": {
 				en: {
-					title: "Free Fingerprint Playground & Demo (No Login)",
-					description: "Free Live Fingerprint Playground & Demo — instant browser fingerprint score, Canvas/WebGL/Audio hashes, and bot checks with zero login. Compare with Fingerprint.com."
+					title: "Fingerprint Playground Demo: Free Live Test",
+					description: "Free live Fingerprint Playground & demo — get an instant score for Canvas, WebGL, Audio, WebRTC, and bot checks in 2s. No login or signup required."
 				},
 				"zh-cn": {
-					title: "Fingerprint Playground 免费在线演示与检测",
-					description: "免费在线 Fingerprint Playground 实时演示：免登录秒测浏览器指纹得分、Canvas/WebGL/Audio 哈希与反自动化检测，无需注册。"
+					title: "Fingerprint Playground 免费在线演示与指纹检测",
+					description: "免费在线 Fingerprint Playground 演示：免登录 2 秒跑完浏览器指纹总分、Canvas/WebGL/Audio 哈希与反自动化检测，无需注册。"
 				}
 			},
 			browserscan: {
@@ -138,12 +138,12 @@ export function pageMeta(locale: Locale, path: string) {
 			},
 			browserleaks: {
 				en: {
-					title: "BrowserLeaks Alternative: IP, DNS & WebRTC",
-					description: "Free BrowserLeaks & BrowserLeaks DNS alternative — instant IPv4/IPv6, WebRTC leak, Canvas, WebGL, fonts, and TLS/JA4 diagnostics with copy-ready Chrome flags."
+					title: "BrowserLeaks Free Alt: IP, DNS & WebRTC",
+					description: "Free BrowserLeaks & DNS leak alternative — instant IPv4/IPv6, WebRTC SDP, Canvas, WebGL, fonts, and TLS/JA4 score. No login, copy-ready Chrome flags."
 				},
 				"zh-cn": {
-					title: "BrowserLeaks 替代：IP、DNS 与 WebRTC 检测",
-					description: "免费 BrowserLeaks 与 BrowserLeaks DNS 替代工具：实时排查 IPv4/IPv6、WebRTC 泄漏、Canvas、WebGL、字体栈与 TLS/JA4，免登录即用。"
+					title: "BrowserLeaks 免费替代：IP、DNS 与 WebRTC 秒测",
+					description: "免费 BrowserLeaks 与 DNS 泄漏替代工具：免登录秒测 IPv4/IPv6、WebRTC SDP、Canvas、WebGL、字体栈与 TLS/JA4，附 Chrome 加固参数。"
 				}
 			},
 			creepjs: {

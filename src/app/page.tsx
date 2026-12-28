@@ -22,14 +22,14 @@ const categories = [
 export function HomePage() {
 	const featured = browsers.find(browser => browser.featured) ?? browsers[0];
 	const featuredGuides = [
+		"connect-playwright-mcp-antidetect-profile",
+		"selenium-browser-fingerprint-detection-fix",
 		"best-antidetect-browsers-2026",
 		"free-antidetect-browser-quotas-2026",
 		"open-source-antidetect-browsers",
 		"browser-fingerprint-testing-checklist",
 		"webrtc-leak-check",
-		"configure-socks5-proxy",
-		"proxy-vs-vpn-vs-antidetect-browser",
-		"chrome-profiles-vs-antidetect-browser"
+		"configure-socks5-proxy"
 	].map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 	const hotCompareSlugs = [
 		"adspower-vs-gologin",
@@ -104,6 +104,23 @@ export function HomePage() {
 			<section className="border-b bg-primary/[0.03] py-12">
 				<div className="container">
 					<SectionHeader eyebrow="Live Telemetry Lab · 8-in-1" title="8 合 1 精密指纹与 IP 诊断指挥台" description="11 套离线库 IP 纯净度 + 5 大执行上下文隔离 + 12 项反自动化压力测试，不留存任何检测结果。" href="/zh-cn/tools/#interactive-lab" action="打开指挥台" />
+					<div className="mb-5 grid gap-4 sm:grid-cols-3">
+						<Link href="/zh-cn/tools/browserscan-alternative/" className="rounded-xl border border-primary/50 bg-primary/[0.08] p-5 transition-colors hover:border-primary">
+							<span className="font-mono text-[10px] font-semibold tracking-wider text-primary uppercase">精选 #1 · 免登录</span>
+							<h3 className="mt-1.5 text-base font-semibold">BrowserScan 8 合 1 替代</h3>
+							<p className="mt-1.5 text-xs leading-5 text-muted-foreground">实时指纹得分、11 套离线 IP 库、WebRTC/TLS/JA4 与诚实功能对比表。</p>
+						</Link>
+						<Link href="/zh-cn/tools/creepjs-alternative/" className="rounded-xl border border-primary/50 bg-primary/[0.08] p-5 transition-colors hover:border-primary">
+							<span className="font-mono text-[10px] font-semibold tracking-wider text-primary uppercase">精选 #2 · 测谎审计</span>
+							<h3 className="mt-1.5 text-base font-semibold">CreepJS 测谎与 CDP 检测</h3>
+							<p className="mt-1.5 text-xs leading-5 text-muted-foreground">10 项原型篡改校验、12 项 Brotector/CDP 护盾与 5 上下文矩阵。</p>
+						</Link>
+						<Link href="/zh-cn/tools/fingerprint-playground/" className="rounded-xl border border-primary/50 bg-primary/[0.08] p-5 transition-colors hover:border-primary">
+							<span className="font-mono text-[10px] font-semibold tracking-wider text-primary uppercase">精选 #3 · 在线演示</span>
+							<h3 className="mt-1.5 text-base font-semibold">Fingerprint Playground 演示</h3>
+							<p className="mt-1.5 text-xs leading-5 text-muted-foreground">免登录 2 秒跑完 Canvas、WebGL、Audio 与反自动化实时演示。</p>
+						</Link>
+					</div>
 					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{labCards.map(card => (
 							<Link key={card.href} href={card.href} className="bento-card group rounded-xl p-5 transition-colors hover:border-primary/60">

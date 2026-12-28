@@ -173,6 +173,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						question: "Which Chrome flag blocks non-proxied UDP leaks?",
 						answer: "Use --force-webrtc-ip-handling-policy=disable_non_proxied_udp --enforce-webrtc-ip-permission-check, restart the browser, and re-run the probe to confirm the public srflx candidate disappears."
+					},
+					{
+						question: "How do I check for DNS leaks alongside WebRTC?",
+						answer: "Use curl -sS --socks5-hostname HOST:PORT https://browserhub.co/fpapi/ip to verify remote proxy DNS resolution, then open our DNS Leak Test to compare IPv6 WebRTC candidates, timezone, and language parity."
 					}
 				],
 				relatedHeading: "Related Tools & Guides",
@@ -449,6 +453,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						question: "How can I check if an IP address is a proxy or datacenter host?",
 						answer: "Paste the IPv4 or IPv6 into this proxy IP checker to inspect ASN classification (residential, mobile, hosting, Tor), VPN/relay CIDR lists, Spamhaus/FireHOL blocklists, and reverse PTR records."
+					},
+					{
+						question: "What command runs a quick CLI iptest before binding a proxy?",
+						answer: "Run curl -sS --socks5-hostname 127.0.0.1:1080 https://browserhub.co/fpapi/ip to inspect exit IP, ipVersion, type, native RIR status, and the 0–100 IP purity score directly from your terminal."
 					}
 				],
 				relatedHeading: "Related Tools & Proxy Guides",
@@ -1247,6 +1255,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						"question": "Can I view multiple accounts at once?",
 						"answer": "Yes. Open the Batch Multi-Account tab and paste one account per line using Label|Secret to track up to 50 live codes side by side."
+					},
+					{
+						"question": "How can I verify my 2FA clock offset via CLI?",
+						"answer": "Run date -u on Linux/macOS (or w32tm /query /status on Windows) and confirm your system UTC time matches network time within 5 seconds so 30-second TOTP codes validate cleanly."
 					}
 				],
 				"relatedHeading": "Related Tools and Guides",
