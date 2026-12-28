@@ -50,7 +50,13 @@ export const guideSeries = [
 			"chromium-web-worker-service-worker-fingerprint-parity",
 			"puppeteer-extra-plugin-stealth-2026-internals",
 			"chromium-http2-http3-quic-fingerprint-analysis",
-			"chromium-app-bound-encryption-cookie-migration"
+			"chromium-app-bound-encryption-cookie-migration",
+			"build-chromium-windows-macos-cross-platform",
+			"chromium-audio-context-fingerprint-architecture",
+			"chromium-intl-icu-timezone-override-internals",
+			"cdp-page-addscripttoevaluateonnewdocument-pitfalls",
+			"chromium-webrtc-ice-sdp-proxy-leak-fix",
+			"chromium-indexeddb-localstorage-opfs-isolation"
 		]
 	}
 ];

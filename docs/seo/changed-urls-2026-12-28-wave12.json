@@ -1,0 +1,16 @@
+[
+  "https://browserhub.co/en/guides/",
+  "https://browserhub.co/zh-cn/guides/",
+  "https://browserhub.co/en/guides/build-chromium-windows-macos-cross-platform/",
+  "https://browserhub.co/zh-cn/guides/build-chromium-windows-macos-cross-platform/",
+  "https://browserhub.co/en/guides/chromium-audio-context-fingerprint-architecture/",
+  "https://browserhub.co/zh-cn/guides/chromium-audio-context-fingerprint-architecture/",
+  "https://browserhub.co/en/guides/chromium-intl-icu-timezone-override-internals/",
+  "https://browserhub.co/zh-cn/guides/chromium-intl-icu-timezone-override-internals/",
+  "https://browserhub.co/en/guides/cdp-page-addscripttoevaluateonnewdocument-pitfalls/",
+  "https://browserhub.co/zh-cn/guides/cdp-page-addscripttoevaluateonnewdocument-pitfalls/",
+  "https://browserhub.co/en/guides/chromium-webrtc-ice-sdp-proxy-leak-fix/",
+  "https://browserhub.co/zh-cn/guides/chromium-webrtc-ice-sdp-proxy-leak-fix/",
+  "https://browserhub.co/en/guides/chromium-indexeddb-localstorage-opfs-isolation/",
+  "https://browserhub.co/zh-cn/guides/chromium-indexeddb-localstorage-opfs-isolation/"
+]

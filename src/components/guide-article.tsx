@@ -37,11 +37,11 @@ export function GuideArticle({ guide, locale }: { guide: GuideResource; locale: 
 						: guide.slug === "ja3-ja4-tls-fingerprint-checker-guide"
 							? <Ja4TlsLab locale={labLocale} />
 							: null;
-	return <article className="mx-auto max-w-3xl" lang={en ? "en" : "zh-CN"}>
+	return <article className="mx-auto max-w-3xl [overflow-wrap:anywhere]" lang={en ? "en" : "zh-CN"}>
 		<header className="mb-8">
 			<Badge variant="secondary">{edition?.category ?? guideCategoryLabel(locale, guide.category)}</Badge>
-			<h1 className="mt-4 break-words text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{copy.title}</h1>
-			<p className="mt-5 text-lg leading-8 text-muted-foreground">{copy.description}</p>
+			<h1 className="mt-4 break-words [overflow-wrap:anywhere] text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{copy.title}</h1>
+			<p className="mt-5 [overflow-wrap:anywhere] text-lg leading-8 text-muted-foreground">{copy.description}</p>
 			<p className="mt-4 text-xs leading-6 text-muted-foreground">BrowserHub {en ? "editorial team · Updated" : "编辑团队 · 更新于"} <time dateTime={guide.date}>{guide.date}</time> · <Link href={localePath(en ? "en" : "zh-cn", "about")} className="underline underline-offset-4">{en ? "Sources & editorial policy" : "来源与编辑政策"}</Link></p>
 		</header>
 		<div className="mb-8"><SectionBody body={edition?.content ?? guide.content} /></div>
