@@ -581,7 +581,7 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 			const graph = [
 				{
 					"@context": "https://schema.org",
-					"@type": "SoftwareApplication",
+					"@type": "WebApplication",
 					name: copy.h1,
 					description: copy.description,
 					url,

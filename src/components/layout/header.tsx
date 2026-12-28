@@ -44,7 +44,9 @@ export function Header() {
 		{ label: locale === "zh-cn" ? "Fingerprint Playground 演示" : "Fingerprint Playground Demo", path: "tools/fingerprint-playground" },
 		{ label: locale === "zh-cn" ? "IP 纯净度 & IPQS 替代" : "IP Purity & Proxy Checker", path: "tools/ip-purity-check" },
 		{ label: locale === "zh-cn" ? "DNSLeakTest 替代 (IPv6)" : "DNS Leak Test (IPv6)", path: "tools/dns-leak-test" },
-		{ label: locale === "zh-cn" ? "WebRTC 泄漏检测" : "WebRTC Leak Test", path: "tools/webrtc-leak-test" }
+		{ label: locale === "zh-cn" ? "WebRTC 泄漏检测" : "WebRTC Leak Test", path: "tools/webrtc-leak-test" },
+		{ label: locale === "zh-cn" ? "Canvas 与 WebGL 指纹检测" : "Canvas & WebGL FP Test", path: "tools/canvas-fingerprint-test" },
+		{ label: locale === "zh-cn" ? "时区与语言一致性检测" : "Timezone & Language Check", path: "tools/timezone-language-checker" }
 	];
 	const hrefFor = (path: string) => isLocalized ? localePath(locale, path) : `/${path}/`;
 

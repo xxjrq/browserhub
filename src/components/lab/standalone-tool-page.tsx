@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Radar, ShieldAlert, Gauge, Terminal, MapPin } from "lucide-react";
+import { ArrowRight, Check, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
 import { SectionBody } from "@/components/section-body";
 import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
 import { IpPurityLab } from "@/components/lab/ip-purity-lab";
@@ -13,6 +13,8 @@ import { MyIpLookupLab } from "@/components/lab/my-ip-lookup-lab";
 import { UserAgentParserLab } from "@/components/lab/user-agent-parser-lab";
 import { BrowserscanAlternativeLab } from "@/components/lab/browserscan-alternative-lab";
 import { CreepjsAlternativeLab } from "@/components/lab/creepjs-alternative-lab";
+import { CanvasFingerprintTestLab } from "@/components/lab/canvas-fingerprint-test-lab";
+import { TimezoneLanguageCheckerLab } from "@/components/lab/timezone-language-checker-lab";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { standaloneTools, type StandaloneToolDef } from "@/data/standalone-tools";
 import { guides, technologies, tools } from "@/data/resources";
@@ -36,6 +38,8 @@ function ToolEyebrowIcon({ slug }: { slug: StandaloneToolDef["slug"] }) {
 		case "user-agent-parser": return <Terminal className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "browserscan-alternative": return <Radar className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "creepjs-alternative": return <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "canvas-fingerprint-test": return <Fingerprint className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "timezone-language-checker": return <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />;
 	}
 }
 
@@ -168,6 +172,14 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 		"2fa-authenticator": {
 			"zh-cn": { label: "速答 TL;DR", text: "免费在线 2FA 验证码生成器（纯本地 WebCrypto 零上传）：离线计算 RFC 6238 动态码，支持单条与最多 50 个多账号批量卡片一键复制。" },
 			en: { label: "Quick Answer", text: "Free 2FA authenticator online with zero upload: local browser WebCrypto HMAC-SHA1 computes instant 6-digit RFC 6238 TOTP codes for single keys, otpauth:// URIs, or up to 50 batch accounts offline." }
+		},
+		"canvas-fingerprint-test": {
+			"zh-cn": { label: "速答 TL;DR", text: "纯本地双次离屏渲染计算 Canvas 2D 与 WebGL SHA-256 哈希、实测图像熵值、检测随机噪声注入，并审计 toDataURL/getImageData/getParameter 原型完整性。" },
+			en: { label: "Quick Answer", text: "Free local Canvas 2D & WebGL fingerprint test: computes SHA-256 hashes, measures local RGB entropy, catches random noise extensions via dual-render comparison, and audits toDataURL prototype tampering." }
+		},
+		"timezone-language-checker": {
+			"zh-cn": { label: "速答 TL;DR", text: "实时比对 Intl 时区、UTC 偏移、navigator.languages 与出口 IP 归属及 HTTP Accept-Language，一键复制 Chrome --lang 与 TZ 启动参数。" },
+			en: { label: "Quick Answer", text: "Free timezone & language leak checker: compares Intl timeZone, UTC offset, and navigator.languages against exit GeoIP and Accept-Language headers with copyable Chrome --lang & TZ flags." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];
@@ -205,6 +217,8 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "user-agent-parser" && <UserAgentParserLab locale={locale} />}
 				{tool.slug === "browserscan-alternative" && <BrowserscanAlternativeLab locale={locale} />}
 				{tool.slug === "creepjs-alternative" && <CreepjsAlternativeLab locale={locale} />}
+				{tool.slug === "canvas-fingerprint-test" && <CanvasFingerprintTestLab locale={locale} />}
+				{tool.slug === "timezone-language-checker" && <TimezoneLanguageCheckerLab locale={locale} />}
 			</div>
 
 			<section className="mt-10">
