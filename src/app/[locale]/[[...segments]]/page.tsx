@@ -142,14 +142,14 @@ function PageHeader({ locale, eyebrow, title, description, count }: { locale: Lo
 function Home({ locale }: { locale: Locale }) {
 	const labels = t(locale);
 	const coreGuideSlugs = [
+		"playwright-stealth-guide-2026",
 		"connect-playwright-mcp-antidetect-profile",
 		"selenium-browser-fingerprint-detection-fix",
 		"best-antidetect-browsers-2026",
 		"free-antidetect-browser-quotas-2026",
 		"antidetect-browser-for-amazon-ecommerce",
 		"antidetect-browser-for-tiktok-facebook-ads",
-		"antidetect-browser-for-crypto-web3-airdrops",
-		"open-source-antidetect-browsers"
+		"antidetect-browser-for-crypto-web3-airdrops"
 	];
 	const homeGuides = coreGuideSlugs.map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 	const featured = browserDisplay(browsers.find(item => item.featured) ?? browsers[0], locale);

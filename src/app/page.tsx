@@ -22,14 +22,14 @@ const categories = [
 export function HomePage() {
 	const featured = browsers.find(browser => browser.featured) ?? browsers[0];
 	const featuredGuides = [
+		"playwright-stealth-guide-2026",
 		"connect-playwright-mcp-antidetect-profile",
 		"selenium-browser-fingerprint-detection-fix",
 		"best-antidetect-browsers-2026",
 		"free-antidetect-browser-quotas-2026",
 		"open-source-antidetect-browsers",
 		"browser-fingerprint-testing-checklist",
-		"webrtc-leak-check",
-		"configure-socks5-proxy"
+		"webrtc-leak-check"
 	].map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 	const hotCompareSlugs = [
 		"adspower-vs-gologin",

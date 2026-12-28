@@ -64,19 +64,19 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		slug: "webrtc-leak-test",
 		categorySlug: "privacy-testing",
-		updatedAt: "2026-12-25",
+		updatedAt: "2026-12-28",
 		relatedToolSlugs: ["browserleaks", "dnsleaktest", "browserscan"],
 		relatedGuideSlugs: ["webrtc-leak-check", "dns-leak-test-browser-proxy", "configure-socks5-proxy"],
 		relatedFingerprintSlugs: ["webrtc", "dns"],
-		keywords: ["webrtc leak test", "webrtc泄漏检测", "ice candidate checker", "sdp parser", "stun leak test"],
+		keywords: ["webrtc leak test", "webrtc test leak", "webrtc泄漏检测", "ice candidate checker", "sdp parser", "stun leak test"],
 		copy: {
 			"zh-cn": {
 				name: "WebRTC 泄漏检测器",
-				title: "WebRTC 泄漏检测与 ICE/SDP 在线解析",
+				title: "免费 WebRTC 泄漏检测在线工具（实时 STUN/SDP）",
 				eyebrow: "免费实时诊断 · 零上传",
-				h1: "WebRTC 泄漏检测与 ICE / SDP 在线解析工具",
-				shortDesc: "本机 STUN 探测 + Raw SDP 候选地址解析，快速排查真实公网 IP 是否绕过代理泄漏。",
-				description: "免费在线 WebRTC 泄漏检测工具：支持浏览器本机 STUN 探测与 Raw SDP 离线解析，区分 .local mDNS 与真实公网 srflx 候选 IP，并提供 Chrome WebRTC 防泄漏启动参数。",
+				h1: "免费 WebRTC 泄漏检测与 ICE / SDP 在线解析工具",
+				shortDesc: "免费在线本机 STUN 探测 + Raw SDP 候选地址解析，快速排查真实公网 IP 是否绕过代理泄漏。",
+				description: "免费在线 WebRTC 泄漏检测工具（零上传免登录）：支持实时 STUN 探测与 Raw SDP 离线解析，区分 .local mDNS 与真实公网 srflx 候选 IP，附 Chrome 加固参数。",
 				featuresHeading: "核心检测能力",
 				features: [
 					"一键发起本机 STUN 探测，实时捕获浏览器暴露的 ICE 候选地址",
@@ -131,11 +131,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			en: {
 				name: "WebRTC Leak Test",
-				title: "Free WebRTC Leak Test & ICE/SDP Checker",
+				title: "Free WebRTC Leak Test Online (Instant STUN/SDP)",
 				eyebrow: "Free Live Diagnostic · Zero Upload",
-				h1: "WebRTC Leak Test & ICE / SDP Candidate Analyzer",
-				shortDesc: "Run a live STUN probe or parse raw SDP candidates offline to catch direct IP leaks.",
-				description: "Free live WebRTC leak test to run browser STUN probes, parse raw SDP candidates offline, separate .local mDNS placeholders from public srflx IPs, and copy Chrome hardening flags.",
+				h1: "Free WebRTC Leak Test & ICE / SDP Candidate Analyzer",
+				shortDesc: "Run an instant live STUN probe or parse raw SDP candidates offline — free, zero upload.",
+				description: "Free online WebRTC leak test — instant STUN probe, raw SDP parser, IPv4/IPv6 leak check, and copy-ready Chrome flags. Zero upload, no login required.",
 				featuresHeading: "Key Diagnostic Capabilities",
 				features: [
 					"Live browser STUN probe capturing ICE candidates in real time",
@@ -177,6 +177,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						question: "How do I check for DNS leaks alongside WebRTC?",
 						answer: "Use curl -sS --socks5-hostname HOST:PORT https://browserhub.co/fpapi/ip to verify remote proxy DNS resolution, then open our DNS Leak Test to compare IPv6 WebRTC candidates, timezone, and language parity."
+					},
+					{
+						question: "How fast is this online WebRTC test leak check and what does it verify?",
+						answer: "The live STUN probe finishes in under 2 seconds with zero login or upload. It verifies host, srflx, and relay ICE candidates, flags mismatched public IPv4/IPv6 addresses against your proxy exit, and lets you audit raw SDP logs offline."
 					}
 				],
 				relatedHeading: "Related Tools & Guides",
@@ -1140,7 +1144,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		"slug": "2fa-authenticator",
 		"categorySlug": "privacy-testing",
-		"updatedAt": "2026-12-25",
+		"updatedAt": "2026-12-28",
 		"relatedToolSlugs": [
 			"browserscan",
 			"browserleaks",
@@ -1155,6 +1159,8 @@ export const standaloneTools: StandaloneToolDef[] = [
 			"storage"
 		],
 		"keywords": [
+			"2fa authenticator online",
+			"2fa authenticator online free",
 			"2fa authenticator",
 			"2fa live",
 			"totp generator online",
@@ -1164,11 +1170,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 		"copy": {
 			"zh-cn": {
 				"name": "2FA 离线批量验证码",
-				"title": "2FA 在线验证码与批量多账号 TOTP 生成器（零上传）",
+				"title": "免费 2FA 在线验证码生成器（本地零上传 · 批量）",
 				"eyebrow": "纯本地 WebCrypto · 零上传",
-				"h1": "2FA 在线验证码与批量多账号 TOTP 生成器",
+				"h1": "免费 2FA 在线验证码与批量多账号 TOTP 生成器",
 				"shortDesc": "纯浏览器本地计算 RFC 6238 动态码，支持单条与多账号批量导入密钥、30 秒倒计时与一键复制。",
-				"description": "免费 2FA Live 离线验证码工具：使用浏览器原生 WebCrypto 在本地内存生成 6 位 TOTP 动态验证码，支持 otpauth:// 链接与多账号批量导入（备注|密钥），零服务器上传。",
+				"description": "免费 2FA 在线验证码工具（零上传免登录）：使用浏览器原生 WebCrypto 在本地内存即时生成 6 位 TOTP 动态码，支持 otpauth:// 与 50 账号批量导入。",
 				"featuresHeading": "为什么比普通在线 2FA 工具更强",
 				"features": [
 					"100% 本地 WebCrypto HMAC-SHA1 计算，密钥绝不发送到任何服务器",
@@ -1218,11 +1224,11 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			"en": {
 				"name": "2FA Batch Authenticator",
-				"title": "Free 2FA Live & Batch TOTP Code Generator (Offline)",
+				"title": "Free 2FA Authenticator Online (Offline TOTP)",
 				"eyebrow": "Local WebCrypto · Zero Upload",
-				"h1": "Free 2FA Live & Batch TOTP Authenticator",
-				"shortDesc": "Generate 6-digit RFC 6238 codes locally with single or batch multi-account secret import.",
-				"description": "Free offline 2FA authenticator tool using browser WebCrypto HMAC-SHA1. Paste a Base32 key, otpauth:// URI, or batch multi-account list with zero server uploads.",
+				"h1": "Free 2FA Authenticator Online & Batch TOTP Generator",
+				"shortDesc": "Instant 6-digit RFC 6238 codes online via local WebCrypto — free, offline-safe, up to 50 accounts.",
+				"description": "Free 2FA authenticator online with zero upload — instant 6-digit RFC 6238 TOTP codes & batch import (up to 50 keys) via local browser WebCrypto.",
 				"featuresHeading": "Key Advantages Over Basic 2FA Tools",
 				"features": [
 					"100% local WebCrypto HMAC-SHA1 calculation; secrets never leave your browser",
@@ -1259,6 +1265,10 @@ export const standaloneTools: StandaloneToolDef[] = [
 					{
 						"question": "How can I verify my 2FA clock offset via CLI?",
 						"answer": "Run date -u on Linux/macOS (or w32tm /query /status on Windows) and confirm your system UTC time matches network time within 5 seconds so 30-second TOTP codes validate cleanly."
+					},
+					{
+						"question": "Is this 2FA authenticator online tool really free and offline-safe?",
+						answer: "Yes. This free online 2FA authenticator requires no signup, stores no keys, and continues generating 6-digit TOTP codes locally via browser WebCrypto even after you disconnect from the internet."
 					}
 				],
 				"relatedHeading": "Related Tools and Guides",

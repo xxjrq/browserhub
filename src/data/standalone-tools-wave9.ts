@@ -1124,19 +1124,19 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 	{
 		slug: "user-agent-parser",
 		categorySlug: "fingerprint-detection",
-		updatedAt: "2026-12-25",
+		updatedAt: "2026-12-28",
 		relatedToolSlugs: ["creepjs", "browserscan", "pixelscan"],
-		relatedGuideSlugs: ["user-agent-client-hints-check", "browser-fingerprint-changes-after-update", "browser-fingerprint-testing-checklist"],
+		relatedGuideSlugs: ["user-agent-client-hints-check", "selenium-browser-fingerprint-detection-fix", "browser-fingerprint-testing-checklist"],
 		relatedFingerprintSlugs: ["hardware", "workers", "tls"],
-		keywords: ["selenium browser fingerprint", "browser fingerprint api", "user agent parser", "client hints checker", "sec-ch-ua", "ua解析", "navigator.userAgentData"],
+		keywords: ["user agent parser", "parsed user agent", "user agent parse", "parser user agent", "user agent parser javascript", "parsing user agent", "client hints checker", "sec-ch-ua", "selenium browser fingerprint"],
 		copy: {
 			"zh-cn": {
-				name: "UA 与 Selenium 指纹检测",
-				title: "UA、Client Hints 与 Selenium 指纹对比",
-				eyebrow: "纯本地零上传 · 实时读取 UA-CH",
-				h1: "User-Agent、Client Hints 与 Selenium 浏览器指纹检测工具",
-				shortDesc: "实时读取当前 UA 与 navigator.userAgentData，对比任意 UA 并高亮 Selenium/Headless/版本冲突。",
-				description: "免费本地 UA 与浏览器指纹 API 检测工具：读取 navigator.userAgentData、Sec-CH-UA 与 HTTP 请求头 UA，快速识别 Selenium/Headless 自动化特征及系统版本冲突。",
+				name: "UA 解析器与 Client Hints",
+				title: "免费 User-Agent 解析器与 Client Hints 对比",
+				eyebrow: "纯本地零上传 · 含 JS/Python 解析代码",
+				h1: "免费 User-Agent 解析器（Parsed UA & Client Hints）",
+				shortDesc: "实时解析 parsed user agent 字段，附可复制 JS/Python 解析代码并高亮 Client Hints 与 Selenium 冲突。",
+				description: "免费在线 User-Agent 解析器：纯本地拆解 parsed user agent 浏览器/版本/系统/内核字段，对比 navigator.userAgentData 与 HTTP 请求头，附 JS/Python 解析示例。",
 				featuresHeading: "核心解析与风控对比能力",
 				features: [
 					"实时读取当前浏览器 User-Agent、navigator.platform 与 Client Hints 高熵字段",
@@ -1190,49 +1190,53 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 				}
 			},
 			en: {
-				name: "UA & Client Hints Lab",
-				title: "UA & Selenium Browser Fingerprint Inspector",
-				eyebrow: "100% Local · Live UA-CH Read",
-				h1: "User-Agent, Client Hints & Selenium Browser Fingerprint Inspector",
-				shortDesc: "Inspect live UA, browser fingerprint API hints (userAgentData), and Selenium/headless mismatches.",
-				description: "Free local User-Agent parser and browser fingerprint API inspector: check navigator.userAgentData, HTTP vs JS UA parity, and flag Selenium or HeadlessChrome mismatches.",
+				name: "User Agent Parser",
+				title: "Free User Agent Parser & Client Hints Lab",
+				eyebrow: "100% Local · Parsed UA & JS Code",
+				h1: "Free User Agent Parser, Parsed User Agent & Client Hints",
+				shortDesc: "Parse any UA string locally, inspect parsed user agent JSON, copy JS/Python parser code & check UA-CH.",
+				description: "Free online user agent parser — view parsed user agent fields, copy JavaScript/Python parsing code, compare Client Hints & Sec-CH-UA, zero upload.",
 				featuresHeading: "Parsing & Parity Capabilities",
 				features: [
+					"Instant parsed user agent breakdown: browser, version, engine, OS, and device class",
 					"Reads live navigator.userAgent, navigator.platform, and high-entropy Client Hints",
 					"Compares server-observed HTTP User-Agent and Sec-CH-UA against JS values",
-					"Parses any pasted UA into browser, version, engine, OS, and device class",
-					"Flags OS, engine, major version, mobile flag, and headless/bot mismatches",
-					"Includes desktop, mobile, and HeadlessChrome test samples plus JSON copy"
+					"Copy-ready zero-dependency JavaScript & Python user agent parser snippets",
+					"Flags OS, engine, major version, mobile flag, and headless/Selenium mismatches"
 				],
-				stepsHeading: "How to Audit UA Consistency",
+				stepsHeading: "How to Parse a User Agent & Audit Parity",
 				steps: [
-					"Open the page to inspect your current browser's live UA and Client Hints.",
-					"Paste any custom or scripted UA string (or click a sample) to compare side by side.",
-					"Resolve every highlighted risk alert so OS, engine, version, and HTTP headers agree."
+					"Open the page to inspect your current browser's live parsed user agent and Client Hints.",
+					"Paste any custom or scripted UA string (or click a sample) to parse and compare side by side.",
+					"Copy the JSON output or JS/Python parsing code, and resolve every highlighted risk alert."
 				],
 				sections: [
 					{
-						heading: "Why Spoofing User-Agent Strings Alone Triggers Detection",
-						body: "Modern Chromium exposes Client Hints via both Sec-CH-UA headers and navigator.userAgentData. Changing only navigator.userAgent while leaving platform or HTTP headers untouched creates an instant contradiction.\n\nComparing JS properties, Client Hints, and server headers side by side catches these mismatches immediately."
+						heading: "Why Parsing User Agent Strings Alone Misses Client Hints",
+						body: "Modern Chromium exposes Client Hints via both Sec-CH-UA headers and navigator.userAgentData. When parsing user agent strings in JavaScript or Python, frozen tokens like Windows NT 10.0 or Mac OS X 10_15_7 no longer reveal the full OS version.\n\nCombining your parsed user agent with high-entropy Client Hints and server HTTP headers catches spoofing contradictions immediately."
 					},
 					{
-						heading: "Why Firefox and Safari Omit userAgentData",
-						body: "navigator.userAgentData is currently exposed mainly by Chromium-based browsers. Its absence in Firefox or Safari is expected standard behavior."
+						heading: "JavaScript User Agent Parser vs navigator.userAgentData",
+						body: "For client-side JavaScript, prefer navigator.userAgentData.getHighEntropyValues(['architecture','platformVersion','uaFullVersion']) on Chromium browsers, and fall back to a lightweight regex parser on Firefox and Safari where userAgentData is intentionally omitted."
 					}
 				],
-				faqHeading: "User-Agent Parser FAQ",
+				faqHeading: "User Agent Parser FAQ",
 				faq: [
 					{
 						question: "Is my pasted User-Agent string uploaded?",
-						answer: "No. Parsing and mismatch checks execute strictly locally in browser memory. Only one read-only call to same-origin /fpapi/echo is made to compare your HTTP header."
+						answer: "No. Every user agent parse and mismatch check executes strictly locally in browser memory. Only one read-only call to same-origin /fpapi/echo is made to compare your HTTP header."
 					},
 					{
-						question: "What does a HeadlessChrome flag mean?",
-						answer: "It signals an unmasked automation build that most anti-bot systems immediately challenge or block."
+						question: "What fields does a parsed user agent return?",
+						answer: "This parser returns browser name, major and full version, rendering engine (Blink, Gecko, WebKit), OS family and version, device class (Desktop, Mobile, Tablet, Bot), and mismatch alerts."
 					},
 					{
-						question: "How do I keep UA and Client Hints consistent across accounts?",
-						answer: "Avoid JS-only spoofing extensions. Use isolated profiles whose UA, Client Hints, and actual browser engine version move together."
+						question: "How do I build a lightweight user agent parser in JavaScript?",
+						answer: "Copy the built-in zero-dependency JavaScript snippet right above to parse browser, version, and OS from any UA string, then enrich it with navigator.userAgentData high-entropy Client Hints when supported."
+					},
+					{
+						question: "How accurate is parsing user agent strings on Chrome in 2026?",
+						answer: "Due to User-Agent reduction, OS and minor Chrome versions are partially frozen in the legacy string. Pair your parsed user agent with Client Hints (Sec-CH-UA) for reliable detection."
 					},
 					{
 						question: "What causes a Selenium browser fingerprint mismatch?",
@@ -1258,11 +1262,11 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 			},
 			ja: {
 				name: "User-Agent 解析ツール",
-				title: "User-Agent 解析・Client Hints 整合性比較",
-				eyebrow: "完全ローカル · UA-CH 実測",
-				h1: "User-Agent 解析 & Client Hints（Sec-CH-UA）比較",
-				shortDesc: "現在の UA と navigator.userAgentData を取得し、任意の UA と比較して不一致リスクを表示。",
-				description: "無料のローカル User-Agent 解析・Client Hints 診断。HTTP/JS UA の差異や OS・エンジン・バージョンの矛盾を即座にハイライトします。",
+				title: "無料 User-Agent パーサー & Client Hints 比較",
+				eyebrow: "完全ローカル · JS/Python コード付",
+				h1: "無料 User-Agent パーサー & Client Hints（Sec-CH-UA）解析",
+				shortDesc: "現在の UA と navigator.userAgentData を解析し、JS/Python コードと不一致リスクを表示。",
+				description: "無料のローカル User-Agent パーサー：ブラウザ/OS/エンジン解析、JS/Python コードコピー、Client Hints・HTTP UA 照合をアップロード無しで実行。",
 				featuresHeading: "主な解析機能",
 				features: [
 					"現在の UA・platform・Client Hints 高エントロピー項目を取得",
@@ -1305,11 +1309,11 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 			},
 			ko: {
 				name: "User-Agent 분석기",
-				title: "User-Agent 분석 및 Client Hints 비교",
-				eyebrow: "100% 로컬 · UA-CH 조회",
-				h1: "User-Agent 분석기 & Client Hints 비교 도구",
-				shortDesc: "현재 UA와 navigator.userAgentData를 읽고 임의의 UA와 비교해 불일치 위험을 강조합니다.",
-				description: "무료 로컬 User-Agent 분석 및 Client Hints 검사 도구로 HTTP/JS UA 차이와 OS·엔진·버전 충돌을 확인하세요.",
+				title: "무료 User-Agent 파서 및 Client Hints 비교",
+				eyebrow: "100% 로컬 · JS/Python 코드 포함",
+				h1: "무료 User-Agent 파서 & Client Hints 비교 도구",
+				shortDesc: "현재 UA와 navigator.userAgentData를 파싱하고 JS/Python 코드와 불일치 위험을 확인합니다.",
+				description: "무료 로컬 User-Agent 파서 및 Client Hints 검사 도구: 브라우저·OS·엔진 분석, JS/Python 예제 복사, HTTP/JS UA 비교를 지원합니다.",
 				featuresHeading: "주요 기능",
 				features: [
 					"현재 브라우저 UA 및 Client Hints 고엔트로피 값 표시",
@@ -1352,11 +1356,11 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 			},
 			es: {
 				name: "Analizador de User-Agent",
-				title: "Analizador User-Agent y Client Hints",
-				eyebrow: "100% local · Lectura UA-CH",
-				h1: "Analizador de User-Agent y Client Hints (Sec-CH-UA)",
-				shortDesc: "Lee tu UA y navigator.userAgentData, analiza cualquier UA y detecta conflictos de SO o versión.",
-				description: "Analizador gratuito y local de User-Agent y Client Hints para comparar encabezados HTTP vs JS y resaltar inconsistencias antifraude.",
+				title: "Parser User-Agent gratis y Client Hints",
+				eyebrow: "100% local · Código JS/Python",
+				h1: "Parser User-Agent gratis y Client Hints (Sec-CH-UA)",
+				shortDesc: "Analiza cualquier UA, copia código JS/Python y detecta conflictos con navigator.userAgentData.",
+				description: "Parser gratuito y local de User-Agent y Client Hints con fragmentos JS/Python para comparar encabezados HTTP vs JS sin subir datos.",
 				featuresHeading: "Capacidades principales",
 				features: [
 					"Lee UA en vivo y campos de alta entropía de Client Hints",
@@ -1399,11 +1403,11 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 			},
 			pt: {
 				name: "Analisador de User-Agent",
-				title: "Analisador User-Agent e Client Hints",
-				eyebrow: "100% local · Leitura UA-CH",
-				h1: "Analisador de User-Agent e Client Hints (Sec-CH-UA)",
-				shortDesc: "Leia seu UA e navigator.userAgentData, analise qualquer UA e destaque inconsistências.",
-				description: "Analisador local gratuito de User-Agent e Client Hints: compare HTTP vs JS UA, parseie strings e detecte divergências de SO e versão.",
+				title: "Parser User-Agent grátis e Client Hints",
+				eyebrow: "100% local · Código JS/Python",
+				h1: "Parser User-Agent grátis e Client Hints (Sec-CH-UA)",
+				shortDesc: "Analise qualquer UA, copie código JS/Python e verifique divergências em Client Hints.",
+				description: "Parser local gratuito de User-Agent e Client Hints com código JS/Python para comparar HTTP vs JS UA sem enviar dados.",
 				featuresHeading: "Recursos de análise",
 				features: [
 					"Leitura em tempo real de UA e Client Hints",
@@ -1446,11 +1450,11 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 			},
 			ru: {
 				name: "Парсер User-Agent",
-				title: "Парсер User-Agent и проверка Client Hints",
-				eyebrow: "100% локально · Чтение UA-CH",
-				h1: "Парсер User-Agent и сравнение Client Hints",
-				shortDesc: "Читает текущий UA и navigator.userAgentData, разбирает любой UA и подсвечивает конфликты.",
-				description: "Бесплатный локальный парсер User-Agent и Client Hints: сравнение HTTP и JS UA, разбор строк и поиск несоответствий ОС, движка и версии.",
+				title: "Бесплатный парсер User-Agent и Client Hints",
+				eyebrow: "100% локально · Код JS/Python",
+				h1: "Бесплатный парсер User-Agent и сравнение Client Hints",
+				shortDesc: "Разбирает любой UA, даёт готовый код JS/Python и подсвечивает конфликты UA-CH.",
+				description: "Бесплатный локальный парсер User-Agent и Client Hints с примерами кода JS/Python для сравнения HTTP и JS UA без загрузки данных.",
 				featuresHeading: "Возможности анализа",
 				features: [
 					"Чтение живого UA и high-entropy Client Hints",

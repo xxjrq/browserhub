@@ -149,9 +149,9 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 			"zh-cn": { label: "速答 TL;DR", text: "实测当前浏览器代理出口到 4 个真实 HTTPS 端点的 RTT、P95、抖动、失败率与下载 Mbps，并回显实际接入 POP 位置，绝不虚构海外节点。" },
 			en: { label: "Quick Answer", text: "Run a real browser proxy speed test to measure RTT, P95 latency, jitter, packet loss, concurrent download Mbps, and observed edge POP location over your live egress path — zero fake regional nodes." }
 		},
-				"user-agent-parser": {
-			"zh-cn": { label: "速答 TL;DR", text: "实时读取 UA 与 navigator.userAgentData 高熵字段，并与服务端 HTTP 请求头对比，快速定位 Selenium/Headless 自动化特征及 OS/内核/版本不一致风控。" },
-			en: { label: "Quick Answer", text: "Detect Selenium browser fingerprint drift and browser fingerprint API mismatches by comparing live navigator.userAgentData, Sec-CH-UA, HTTP User-Agent headers, and pasted UA strings locally." }
+		"user-agent-parser": {
+			"zh-cn": { label: "速答 TL;DR", text: "免费本地 User-Agent 解析器：秒看 parsed user agent 浏览器/系统/内核字段，对比 navigator.userAgentData、Sec-CH-UA 与 HTTP 请求头，并附可复制 JS/Python 解析代码。" },
+			en: { label: "Quick Answer", text: "Free online user agent parser: inspect parsed user agent fields (browser, version, OS, engine), copy zero-dependency JavaScript/Python parsing code, and compare Client Hints (Sec-CH-UA) vs HTTP headers with zero upload." }
 		},
 		"browserscan-alternative": {
 			"zh-cn": { label: "速答 TL;DR", text: "免登录跑通 8 合 1 实时指纹总分、11 套公开离线 IP 库、WebRTC/DNS、Canvas/WebGL/Audio 与 TLS/JA4 诊断，并附与 BrowserScan 的诚实功能对比。" },
@@ -162,12 +162,12 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 			en: { label: "Quick Answer", text: "Free CreepJS alternative checking 10 prototype lie invariants (toDataURL, getParameter, webdriver), 12 Brotector/CDP probes, and Window/Worker/Iframe drift in browser memory." }
 		},
 		"webrtc-leak-test": {
-			"zh-cn": { label: "速答 TL;DR", text: "一键发起 STUN 探测并离线解析 Raw SDP，快速区分 .local mDNS 与真实公网 srflx 泄漏；附 Chrome 禁非代理 UDP 参数，并可联动 DNS 泄漏检测排查双栈风险。" },
-			en: { label: "Quick Answer", text: "Check WebRTC leaks and check for DNS leaks alongside proxy exits: separate harmless .local mDNS placeholders from real public IPv4/IPv6 srflx candidates, and copy Chrome disable_non_proxied_udp flags." }
+			"zh-cn": { label: "速答 TL;DR", text: "免费在线实时 WebRTC 泄漏检测（零上传）：秒发起 STUN 探测并离线解析 Raw SDP，区分 .local mDNS 与真实公网 srflx，附 Chrome 加固参数。" },
+			en: { label: "Quick Answer", text: "Free online WebRTC leak test with zero upload: run an instant STUN probe, parse raw SDP candidates offline, separate harmless .local mDNS placeholders from public IPv4/IPv6 leaks, and copy Chrome disable_non_proxied_udp flags." }
 		},
 		"2fa-authenticator": {
-			"zh-cn": { label: "速答 TL;DR", text: "纯本地 WebCrypto 离线计算 RFC 6238 动态验证码，支持单条与最多 50 个多账号批量卡片一键复制，私钥永不离机上传。" },
-			en: { label: "Quick Answer", text: "Free offline 2FA live authenticator using browser WebCrypto HMAC-SHA1: paste Base32 keys or otpauth:// URIs to track up to 50 batch TOTP codes locally with zero server upload." }
+			"zh-cn": { label: "速答 TL;DR", text: "免费在线 2FA 验证码生成器（纯本地 WebCrypto 零上传）：离线计算 RFC 6238 动态码，支持单条与最多 50 个多账号批量卡片一键复制。" },
+			en: { label: "Quick Answer", text: "Free 2FA authenticator online with zero upload: local browser WebCrypto HMAC-SHA1 computes instant 6-digit RFC 6238 TOTP codes for single keys, otpauth:// URIs, or up to 50 batch accounts offline." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];

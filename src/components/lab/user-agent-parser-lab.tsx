@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Check, Copy, Cpu, ShieldCheck, Smartphone, Terminal } from "lucide-react";
+import Link from "next/link";
+import { AlertTriangle, Check, Code2, Copy, Cpu, ExternalLink, ShieldCheck, Smartphone, Terminal } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/lib/locale-ui";
+import { localePath, type Locale } from "@/lib/locale-ui";
 import { ToolResultCta } from "./tool-result-cta";
 import { trackCopyToolOutput, trackToolRun } from "@/lib/analytics";
 
@@ -271,6 +272,8 @@ export function UserAgentParserLab({ locale = "en" }: { locale?: Locale }) {
 		uaFullVersion: ""
 	});
 	const [copied, setCopied] = useState(false);
+	const [snippetLang, setSnippetLang] = useState<"js" | "python">("js");
+	const [snippetCopied, setSnippetCopied] = useState(false);
 
 	useEffect(() => {
 		const id = window.setTimeout(() => {
@@ -372,6 +375,49 @@ export function UserAgentParserLab({ locale = "en" }: { locale?: Locale }) {
 			trackCopyToolOutput("user-agent-parser", "json", locale);
 			setCopied(true);
 			window.setTimeout(() => setCopied(false), 1600);
+		} catch {
+			// clipboard restricted
+		}
+	};
+
+	const safeUaLiteral = JSON.stringify(inputUa.trim() || currentUa || "Mozilla/5.0");
+	const parserSnippet = snippetLang === "js"
+		? `// Zero-dependency JavaScript User-Agent parser + Client Hints
+const ua = ${safeUaLiteral};
+function parseUserAgent(raw) {
+  const browser = raw.match(/(HeadlessChrome|Edg|OPR|Firefox|Chrome)\\/([\\d.]+)/i);
+  const os = /Windows NT 10\\.0/i.test(raw) ? "Windows 10/11"
+    : /Android ([\\d.]+)/i.test(raw) ? "Android " + raw.match(/Android ([\\d.]+)/i)[1]
+    : /Mac OS X ([\\d_]+)/i.test(raw) ? "macOS " + raw.match(/Mac OS X ([\\d_]+)/i)[1].replace(/_/g, ".")
+    : /Linux/i.test(raw) ? "Linux" : "Unknown";
+  return { browser: browser?.[1] ?? "Unknown", version: browser?.[2] ?? "", os };
+}
+console.log("Parsed:", parseUserAgent(ua));
+if (navigator.userAgentData?.getHighEntropyValues) {
+  navigator.userAgentData.getHighEntropyValues(["architecture", "platformVersion", "uaFullVersion"]).then(console.log);
+}`
+		: `# Zero-dependency Python User-Agent parser
+import re
+
+ua = ${safeUaLiteral}
+def parse_user_agent(raw: str) -> dict:
+    m = re.search(r"(HeadlessChrome|Edg|OPR|Firefox|Chrome)/([\\d.]+)", raw, re.I)
+    os_name = (
+        "Windows 10/11" if re.search(r"Windows NT 10\\.0", raw, re.I)
+        else "Android" if "Android" in raw
+        else "macOS" if "Mac OS X" in raw
+        else "Linux" if "Linux" in raw else "Unknown"
+    )
+    return {"browser": m.group(1) if m else "Unknown", "version": m.group(2) if m else "", "os": os_name}
+
+print(parse_user_agent(ua))`;
+
+	const copySnippet = async () => {
+		try {
+			await navigator.clipboard.writeText(parserSnippet);
+			trackCopyToolOutput("user-agent-parser", snippetLang === "js" ? "js_snippet" : "py_snippet", locale);
+			setSnippetCopied(true);
+			window.setTimeout(() => setSnippetCopied(false), 1600);
 		} catch {
 			// clipboard restricted
 		}
@@ -486,6 +532,36 @@ export function UserAgentParserLab({ locale = "en" }: { locale?: Locale }) {
 				</div>
 
 				<p className="mt-4 text-[11px] leading-5 text-muted-foreground/85">{t.localNote}</p>
+			</section>
+
+			{/* Copyable JS / Python parser snippet + cross-links */}
+			<section className="bento-card rounded-2xl p-5 sm:p-6">
+				<div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
+					<h3 className="flex items-center gap-2 text-sm font-semibold">
+						<Code2 className="h-4 w-4 text-primary" aria-hidden="true" />
+						{locale === "zh-cn" ? "可复制 User-Agent 解析代码（JS / Python）" : "User-Agent Parser Code Snippet (JS / Python)"}
+					</h3>
+					<div className="flex items-center gap-1.5">
+						<button type="button" onClick={() => setSnippetLang("js")} className={cn(buttonVariants({ variant: snippetLang === "js" ? "default" : "outline", size: "sm" }), "h-7 px-2.5 text-[11px]")}>JavaScript</button>
+						<button type="button" onClick={() => setSnippetLang("python")} className={cn(buttonVariants({ variant: snippetLang === "python" ? "default" : "outline", size: "sm" }), "h-7 px-2.5 text-[11px]")}>Python</button>
+						<button type="button" onClick={() => void copySnippet()} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-7 px-2.5 text-[11px]")}>
+							{snippetCopied ? <Check className="mr-1 h-3 w-3 text-emerald-400" aria-hidden="true" /> : <Copy className="mr-1 h-3 w-3" aria-hidden="true" />}
+							{snippetCopied ? t.copied : (locale === "zh-cn" ? "复制代码" : "Copy code")}
+						</button>
+					</div>
+				</div>
+				<pre className="mt-3 overflow-x-auto rounded-xl border border-border/70 bg-background/80 p-3.5 font-mono text-[11px] leading-5 text-foreground/90"><code>{parserSnippet}</code></pre>
+				<div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+					<span className="text-muted-foreground">{locale === "zh-cn" ? "继续深度检测：" : "Cross-check next:"}</span>
+					<Link href={localePath(locale, "tools/browserscan-alternative")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-7 gap-1 px-2.5 text-[11px]")}>
+						{locale === "zh-cn" ? "BrowserScan 8 合 1 替代" : "BrowserScan 8-in-1 Alternative"}
+						<ExternalLink className="h-3 w-3" aria-hidden="true" />
+					</Link>
+					<Link href={localePath(locale, "tools/creepjs-alternative")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-7 gap-1 px-2.5 text-[11px]")}>
+						{locale === "zh-cn" ? "CreepJS 测谎与 CDP 检测" : "CreepJS Lie & CDP Detector"}
+						<ExternalLink className="h-3 w-3" aria-hidden="true" />
+					</Link>
+				</div>
 			</section>
 
 			<ToolResultCta slug="user-agent-parser" locale={locale} riskDetected={mismatches.length > 0} />
