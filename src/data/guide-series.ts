@@ -56,7 +56,13 @@ export const guideSeries = [
 			"chromium-intl-icu-timezone-override-internals",
 			"cdp-page-addscripttoevaluateonnewdocument-pitfalls",
 			"chromium-webrtc-ice-sdp-proxy-leak-fix",
-			"chromium-indexeddb-localstorage-opfs-isolation"
+			"chromium-indexeddb-localstorage-opfs-isolation",
+			"fingerprint-chromium-vs-ungoogled-chromium-architecture",
+			"camoufox-firefox-antidetect-engine-architecture",
+			"mullvad-browser-vs-librewolf-privacy-architecture",
+			"patchright-vs-rebrowser-patches-cdp-internals",
+			"cef-electron-vs-chromium-fingerprinting-differences",
+			"open-source-antidetect-browsers-mcp-landscape-2026"
 		]
 	}
 ];
