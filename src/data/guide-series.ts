@@ -62,7 +62,13 @@ export const guideSeries = [
 			"mullvad-browser-vs-librewolf-privacy-architecture",
 			"patchright-vs-rebrowser-patches-cdp-internals",
 			"cef-electron-vs-chromium-fingerprinting-differences",
-			"open-source-antidetect-browsers-mcp-landscape-2026"
+			"open-source-antidetect-browsers-mcp-landscape-2026",
+			"maintain-dual-chromium-kernels-patches",
+			"chromium-font-enumeration-os-leak-architecture",
+			"chromium-ua-ch-grease-brand-ordering-guide",
+			"cdp-network-cookies-extra-headers-best-practices",
+			"chromium-doh-dns-prefetch-proxy-leak-architecture",
+			"chromium-extension-mv3-profile-loading-architecture"
 		]
 	}
 ];
