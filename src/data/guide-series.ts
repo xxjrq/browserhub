@@ -68,7 +68,13 @@ export const guideSeries = [
 			"chromium-ua-ch-grease-brand-ordering-guide",
 			"cdp-network-cookies-extra-headers-best-practices",
 			"chromium-doh-dns-prefetch-proxy-leak-architecture",
-			"chromium-extension-mv3-profile-loading-architecture"
+			"chromium-extension-mv3-profile-loading-architecture",
+			"chromium-custom-command-line-flags-guide",
+			"chromium-screen-dpr-hardware-concurrency-consistency",
+			"chromium-geolocation-media-devices-permission-isolation",
+			"undetected-chromedriver-vs-patchright-vs-nodriver-internals",
+			"chromium-socks5-http-proxy-auth-tunnel-design",
+			"fingerprint-browser-qa-regression-pipeline"
 		]
 	}
 ];

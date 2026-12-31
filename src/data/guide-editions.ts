@@ -7,6 +7,7 @@ import { chromiumEngineeringBatch2Translations202612 } from "./chromium-engineer
 import { chromiumEngineeringBatch3Translations202612 } from "./chromium-engineering-batch3-2026-12";
 import { chromiumEngineeringOssBatchTranslations202612 } from "./chromium-engineering-oss-batch-2026-12";
 import { chromiumEngineeringBatch4Translations202612 } from "./chromium-engineering-batch4-2026-12";
+import { chromiumEngineeringBatch5Translations202612 } from "./chromium-engineering-batch5-2026-12";
 import { aiTasksTranslations27 } from "./ai-tasks-2026-10-27";
 import { aiApplicationsTranslations28 } from "./ai-applications-2026-10-28";
 import { aiCycleTranslations29 } from "./ai-cycle-2026-10-29";
@@ -54,6 +55,7 @@ import { dailyGuideTranslations } from "./daily-guides-2026-10-20";
 
 /** Complete editions only; untranslated legacy URLs retain labelled English. */
 export const guideEditions = {
+  ...chromiumEngineeringBatch5Translations202612,
   ...chromiumEngineeringBatch4Translations202612,
   ...chromiumEngineeringOssBatchTranslations202612,
   ...chromiumEngineeringBatch3Translations202612,

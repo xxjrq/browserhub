@@ -139,6 +139,42 @@ function PageHeader({ locale, eyebrow, title, description, count }: { locale: Lo
 	return <div className="mb-10 flex flex-wrap items-end justify-between gap-6"><div className="max-w-3xl"><p className="eyebrow text-primary">{eyebrow}</p><h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1><p className="mt-4 leading-7 text-muted-foreground">{description}</p></div>{typeof count === "number" && <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">{count} {t(locale).entries}</p>}</div>;
 }
 
+const HOME_REGIONAL_FAQ: Partial<Record<Locale, Array<{ q: string; a: string }>>> = {
+	pt: [
+		{ q: "O que é o BrowserHub e para que serve?", a: "O BrowserHub é uma plataforma gratuita que reúne laboratórios em tempo real de fingerprint, WebRTC, DNS, Canvas/WebGL e pureza de IP (11 bases offline), além de comparar mais de 36 navegadores antidetect e opções de multilogin gratuito por recursos, preços, API e suporte a proxy." },
+		{ q: "Multilogin gratuito: qual a diferença entre a marca e a categoria?", a: "No Brasil, muitas pessoas pesquisam multilogin como sinônimo geral de navegador antidetect para múltiplos perfis isolados, enquanto Multilogin também é o nome de uma empresa específica do setor. No BrowserHub comparamos dezenas de alternativas com transparência sobre cotas gratuitas e recursos oficiais." },
+		{ q: "Como usar proxy e multilogin com segurança em um navegador antidetect?", a: "Vincule um proxy dedicado por perfil isolado e teste antes de operar usando os laboratórios gratuitos de WebRTC, DNS, fuso horário/idioma e o teste 8-em-1 do BrowserHub para evitar vazamentos." }
+	],
+	es: [
+		{ q: "¿Qué es BrowserHub y para qué sirve?", a: "BrowserHub es un centro gratuito de recursos y diagnóstico web para probar huellas digitales del navegador (Canvas, WebGL, Audio, TLS/JA4), fugas WebRTC/DNS y pureza de IP, además de comparar más de 36 navegadores antidetect por planes gratuitos, precios, API y soporte de proxy." },
+		{ q: "¿Cómo saber si un navegador antidetect filtra mi IP o WebRTC?", a: "Abre los laboratorios gratuitos de BrowserHub dentro de cada perfil configurado y verifica la coincidencia entre IP de salida, DNS, WebRTC, zona horaria, idioma y Client Hints sin necesidad de registro." }
+	]
+};
+
+const COMPARE_FAQ: Partial<Record<Locale, Array<{ q: string; a: string }>>> = {
+	"zh-cn": [
+		{ q: "什么是多账号指纹浏览器（Multi-Account Browser）？", a: "多账号指纹浏览器为每个账号提供独立的 Cookie、存储、代理出口及可控浏览器指纹环境，常用于跨境电商、广告投放、社媒运营与隔离 QA 测试。" },
+		{ q: "免费指纹浏览器一般提供多少个永久免费环境？", a: "常见产品（如 AdsPower、GoLogin、Dolphin Anty、EasyBR 等）的免费额度通常在 2–10 个隔离环境不等，具体是否支持本地 API、团队协作和批量导入以各产品官网实时套餐为准。" },
+		{ q: "Linux 或 Android 团队该如何选型指纹浏览器？", a: "若需要 Linux 桌面端或自动化部署，可重点对比 Camoufox、GoLogin、Multilogin 与 Dolphin Anty；移动或安卓环境需核对厂商是否原生支持对应平台与独立内核更新节奏。" },
+		{ q: "选好指纹浏览器后怎么验证代理与环境有没有泄漏？", a: "建议依次用 BrowserHub 的 DNS 泄漏检测、WebRTC 泄漏检测、IP 纯净度查询与 Iphey 替代跨线程测试复核出口 IP、时区/语言一致性与 Worker 参数。" }
+	],
+	en: [
+		{ q: "What is a multi account browser and how do I choose one?", a: "A multi account browser isolates cookies, storage, proxies, and browser fingerprint parameters per profile so authorized business or QA accounts do not overlap. Compare free profile quotas, local API access, engine updates, and proxy auth handling across the 36+ tools below." },
+		{ q: "Which free antidetect browsers offer permanent free profiles?", a: "Free profile quotas typically range from 2 to 10 isolated environments across tools like AdsPower, GoLogin, Dolphin Anty, and EasyBR. Always verify current API, automation, and proxy limits on each vendor's pricing page." },
+		{ q: "What should Linux or Android teams compare?", a: "Linux desktop and headless teams should inspect engine updates, Playwright/Puppeteer API access, and local vs cloud storage (for example Camoufox, GoLogin, or Multilogin). Android workflows require checking native mobile support rather than UA-only emulation." },
+		{ q: "How do I test whether an antidetect browser leaks my proxy?", a: "After configuring a profile, run live checks with the DNS Leak Test, WebRTC Leak Test, IP Purity Check, and Iphey Alternative Lab to confirm exit IP, timezone/language parity, IPv4/IPv6 candidates, and Worker consistency." }
+	],
+	pt: [
+		{ q: "O que é o BrowserHub e para que serve?", a: "O BrowserHub é um hub gratuito para testar fingerprint, WebRTC, DNS e pureza de IP e comparar mais de 36 navegadores antidetect (incluindo opções de multilogin gratuito) com campos padronizados." },
+		{ q: "Multilogin gratuito: diferença entre categoria e marca?", a: "No Brasil, o termo multilogin é usado tanto para a marca Multilogin quanto para qualquer navegador antidetect de múltiplos perfis isolados. Aqui você compara AdsPower, GoLogin, Dolphin, Multilogin, Camoufox, EasyBR e outras opções lado a lado." },
+		{ q: "Como configurar proxy e multilogin sem vazamentos?", a: "Separe um proxy por perfil e confira IP de saída, fuso horário, idioma, WebRTC e DNS nos laboratórios gratuitos do BrowserHub antes de usar em produção." }
+	],
+	es: [
+		{ q: "¿Qué es BrowserHub y para qué sirve?", a: "BrowserHub es un directorio y laboratorio gratuito que permite auditar huellas digitales, fugas WebRTC/DNS y pureza de IP, además de comparar más de 36 navegadores antidetect por planes gratuitos, precios, API y soporte proxy." },
+		{ q: "¿Cómo elegir un navegador antidetect para múltiples cuentas?", a: "Compara cuotas gratuitas, soporte de proxy, motor Chromium/Firefox, almacenamiento local o en la nube y acceso API, y valida siempre el perfil con nuestros laboratorios en vivo." }
+	]
+};
+
 function Home({ locale }: { locale: Locale }) {
 	const labels = t(locale);
 	const coreGuideSlugs = [
@@ -262,6 +298,20 @@ function Home({ locale }: { locale: Locale }) {
 				<div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold">{labels.guides}</h2><Link href={localePath(locale, "guides")} className="text-sm text-muted-foreground hover:text-primary">{labels.browse} →</Link></div>
 				<div className="grid gap-4 sm:grid-cols-2">{homeGuides.map(guide => <Link key={guide.slug} href={contentPath(locale, `guides/${guide.slug}`)} className="rounded-xl border bg-card p-5 transition-colors hover:border-primary/40"><h3 className="font-semibold">{localizedGuideCopy(locale, guide.slug, guide).title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{localizedGuideCopy(locale, guide.slug, guide).description}</p></Link>)}</div>
 			</section>
+
+			{HOME_REGIONAL_FAQ[locale] && (
+				<section className="border-t pt-10" id="faq">
+					<h2 className="text-xl font-semibold">{labels.faq}</h2>
+					<dl className="mt-4 divide-y">
+						{HOME_REGIONAL_FAQ[locale]!.map(row => (
+							<div key={row.q} className="py-4">
+								<dt className="font-semibold">{row.q}</dt>
+								<dd className="mt-2 text-sm leading-7 text-muted-foreground">{row.a}</dd>
+							</div>
+						))}
+					</dl>
+				</section>
+			)}
 		</div>
 	</div>;
 }
@@ -321,21 +371,7 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 		</section>
 	) : null;
 	const compareLabSlugs = ["dns-leak-test", "webrtc-leak-test", "ip-purity-check", "whoer-alternative", "iphey-alternative"];
-	const compareFaqItems = kind === "compare" && (locale === "zh-cn" || locale === "en")
-		? (locale === "zh-cn"
-			? [
-				{ q: "什么是多账号指纹浏览器（Multi-Account Browser）？", a: "多账号指纹浏览器为每个账号提供独立的 Cookie、存储、代理出口及可控浏览器指纹环境，常用于跨境电商、广告投放、社媒运营与隔离 QA 测试。" },
-				{ q: "免费指纹浏览器一般提供多少个永久免费环境？", a: "常见产品（如 AdsPower、GoLogin、Dolphin Anty、EasyBR 等）的免费额度通常在 2–10 个隔离环境不等，具体是否支持本地 API、团队协作和批量导入以各产品官网实时套餐为准。" },
-				{ q: "Linux 或 Android 团队该如何选型指纹浏览器？", a: "若需要 Linux 桌面端或自动化部署，可重点对比 Camoufox、GoLogin、Multilogin 与 Dolphin Anty；移动或安卓环境需核对厂商是否原生支持对应平台与独立内核更新节奏。" },
-				{ q: "选好指纹浏览器后怎么验证代理与环境有没有泄漏？", a: "建议依次用 BrowserHub 的 DNS 泄漏检测、WebRTC 泄漏检测、IP 纯净度查询与 Iphey 替代跨线程测试复核出口 IP、时区/语言一致性与 Worker 参数。" }
-			]
-			: [
-				{ q: "What is a multi account browser and how do I choose one?", a: "A multi account browser isolates cookies, storage, proxies, and browser fingerprint parameters per profile so authorized business or QA accounts do not overlap. Compare free profile quotas, local API access, engine updates, and proxy auth handling across the 36+ tools below." },
-				{ q: "Which free antidetect browsers offer permanent free profiles?", a: "Free profile quotas typically range from 2 to 10 isolated environments across tools like AdsPower, GoLogin, Dolphin Anty, and EasyBR. Always verify current API, automation, and proxy limits on each vendor's pricing page." },
-				{ q: "What should Linux or Android teams compare?", a: "Linux desktop and headless teams should inspect engine updates, Playwright/Puppeteer API access, and local vs cloud storage (for example Camoufox, GoLogin, or Multilogin). Android workflows require checking native mobile support rather than UA-only emulation." },
-				{ q: "How do I test whether an antidetect browser leaks my proxy?", a: "After configuring a profile, run live checks with the DNS Leak Test, WebRTC Leak Test, IP Purity Check, and Iphey Alternative Lab to confirm exit IP, timezone/language parity, IPv4/IPv6 candidates, and Worker consistency." }
-			])
-		: [];
+	const compareFaqItems = kind === "compare" ? (COMPARE_FAQ[locale] ?? []) : [];
 	const compareExtras = kind === "compare" ? (
 		<>
 			<section className="mt-10 rounded-xl border border-primary/25 bg-card p-5">
@@ -529,7 +565,14 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 	const locale = rawLocale;
 	const path = segments.join("/");
 	const [kindRaw, slug] = segments;
-	if (!path) return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale, path, t(locale).homeTitle, t(locale).homeDescription, "WebSite")) }} />{locale === "zh-cn" ? <HomePage /> : <Home locale={locale} />}</>;
+	if (!path) {
+		const homeGraph = jsonLd(locale, path, t(locale).homeTitle, t(locale).homeDescription, "WebSite");
+		const regionalFaq = HOME_REGIONAL_FAQ[locale];
+		if (regionalFaq) {
+			homeGraph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: regionalFaq.map(row => ({ "@type": "Question", name: row.q, acceptedAnswer: { "@type": "Answer", text: row.a } })) });
+		}
+		return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeGraph) }} />{locale === "zh-cn" ? <HomePage /> : <Home locale={locale} />}</>;
+	}
 	if (["about", "contact", "privacy"].includes(kindRaw) && !slug) {
 		const infoKind = kindRaw as "about" | "contact" | "privacy";
 		const meta = pageMeta(locale, path);
@@ -555,20 +598,8 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 	if (!["browsers", "tools", "fingerprint", "guides", "compare"].includes(kind)) notFound();
 	if (!slug) {
 		const graph = jsonLd(locale, path, pageMeta(locale, path).title, pageMeta(locale, path).description, "CollectionPage");
-		if (kind === "compare" && (locale === "zh-cn" || locale === "en")) {
-			const compareFaqSchema = locale === "zh-cn"
-				? [
-					{ q: "什么是多账号指纹浏览器（Multi-Account Browser）？", a: "多账号指纹浏览器为每个账号提供独立的 Cookie、存储、代理出口及可控浏览器指纹环境，常用于跨境电商、广告投放、社媒运营与隔离 QA 测试。" },
-					{ q: "免费指纹浏览器一般提供多少个永久免费环境？", a: "常见产品（如 AdsPower、GoLogin、Dolphin Anty、EasyBR 等）的免费额度通常在 2–10 个隔离环境不等，具体是否支持本地 API、团队协作和批量导入以各产品官网实时套餐为准。" },
-					{ q: "Linux 或 Android 团队该如何选型指纹浏览器？", a: "若需要 Linux 桌面端或自动化部署，可重点对比 Camoufox、GoLogin、Multilogin 与 Dolphin Anty；移动或安卓环境需核对厂商是否原生支持对应平台与独立内核更新节奏。" },
-					{ q: "选好指纹浏览器后怎么验证代理与环境有没有泄漏？", a: "建议依次用 BrowserHub 的 DNS 泄漏检测、WebRTC 泄漏检测、IP 纯净度查询与 Iphey 替代跨线程测试复核出口 IP、时区/语言一致性与 Worker 参数。" }
-				]
-				: [
-					{ q: "What is a multi account browser and how do I choose one?", a: "A multi account browser isolates cookies, storage, proxies, and browser fingerprint parameters per profile so authorized business or QA accounts do not overlap. Compare free profile quotas, local API access, engine updates, and proxy auth handling across the 36+ tools below." },
-					{ q: "Which free antidetect browsers offer permanent free profiles?", a: "Free profile quotas typically range from 2 to 10 isolated environments across tools like AdsPower, GoLogin, Dolphin Anty, and EasyBR. Always verify current API, automation, and proxy limits on each vendor's pricing page." },
-					{ q: "What should Linux or Android teams compare?", a: "Linux desktop and headless teams should inspect engine updates, Playwright/Puppeteer API access, and local vs cloud storage (for example Camoufox, GoLogin, or Multilogin). Android workflows require checking native mobile support rather than UA-only emulation." },
-					{ q: "How do I test whether an antidetect browser leaks my proxy?", a: "After configuring a profile, run live checks with the DNS Leak Test, WebRTC Leak Test, IP Purity Check, and Iphey Alternative Lab to confirm exit IP, timezone/language parity, IPv4/IPv6 candidates, and Worker consistency." }
-				];
+		const compareFaqSchema = kind === "compare" ? COMPARE_FAQ[locale] : undefined;
+		if (compareFaqSchema?.length) {
 			graph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: compareFaqSchema.map(row => ({ "@type": "Question", name: row.q, acceptedAnswer: { "@type": "Answer", text: row.a } })) });
 		}
 		return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} /><Collection locale={locale} kind={kind} /></>;

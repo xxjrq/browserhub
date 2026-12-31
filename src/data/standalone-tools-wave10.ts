@@ -262,7 +262,7 @@ export const standaloneToolsWave10: StandaloneToolDef[] = [
 				eyebrow: "Grátis · Sem login",
 				h1: "Alternativa gratuita ao BrowserScan: laboratório 8-em-1",
 				shortDesc: "Suíte ao vivo 8-em-1 de fingerprint, WebRTC, Canvas/WebGL, TLS/JA4 e comparativo honesto.",
-				description: "Alternativa grátis ao BrowserScan sem cadastro: score 8-em-1 ao vivo, 11 bases IP offline, WebRTC, Canvas/WebGL/Audio e TLS/JA4.",
+				description: "Alternativa grátis ao BrowserScan para testar navegador antidetect e proxy e multilogin: score 8-em-1 ao vivo, 11 bases IP offline, WebRTC, Canvas/WebGL e TLS/JA4.",
 				featuresHeading: "Principais vantagens",
 				features: [
 					"Suíte 8-em-1 cobrindo IP, WebRTC, Canvas/WebGL/Audio e TLS/JA4",
@@ -280,6 +280,10 @@ export const standaloneToolsWave10: StandaloneToolDef[] = [
 					{
 						heading: "Quando usar junto ao BrowserScan",
 						body: "Perfis importantes devem ser verificados em mais de uma ferramenta antes da operação."
+					},
+					{
+						heading: "Como testar proxy e multilogin em um navegador antidetect",
+						body: "No Brasil, o termo multilogin é usado tanto para a marca Multilogin quanto para a categoria geral de navegadores antidetect com múltiplos perfis isolados. Antes de operar contas sensíveis com proxy e multilogin (ou em planos de multilogin gratuito), valide IP, fuso horário, DNS, WebRTC e Canvas neste laboratório 8-em-1."
 					}
 				],
 				faqHeading: "Dúvidas sobre a alternativa BrowserScan",
@@ -287,6 +291,14 @@ export const standaloneToolsWave10: StandaloneToolDef[] = [
 					{
 						question: "É grátis e sem cadastro?",
 						answer: "Sim, todos os testes e exportações funcionam sem login."
+					},
+					{
+						question: "O que é o BrowserHub e para que serve?",
+						answer: "O BrowserHub é um hub gratuito de testes de fingerprint, WebRTC, DNS e pureza de IP, além de comparar mais de 36 opções de navegador antidetect e multilogin gratuito por recursos, API e suporte a proxy."
+					},
+					{
+						question: "Como testar proxy e multilogin antes de usar em produção?",
+						answer: "Abra este teste 8-em-1 dentro do perfil configurado com seu proxy e confirme se o IP de saída, fuso horário, idioma, WebRTC, DNS e Canvas estão coerentes entre si."
 					}
 				],
 				relatedHeading: "Ferramentas e guias relacionados",
