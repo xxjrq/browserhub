@@ -22,7 +22,7 @@ export const guideSeries = [
 			en: { title: "Profiles, proxies and team workflows", description: "Configure the network route, preserve the right state, and make handovers and recovery testable." },
 			"zh-cn": { title: "环境、代理与团队实践系列", description: "配置网络路径，明确资料边界，用交接、权限和恢复流程验证日常工作。" }
 		},
-		slugs: ["proxy-format-converter-cidr-checker", "cookie-json-netscape-converter-guide", "err-proxy-connection-failed-chrome-fix", "proxy-vs-vpn-vs-antidetect-browser", "residential-vs-datacenter-proxies", "configure-http-proxy", "configure-socks5-proxy", "setting-up-proxies-easybr", "local-vs-cloud-browser-storage", "browser-automation-profile-persistence", "multi-account-best-practices", "browser-profile-permissions", "team-browser-evaluation-checklist"]
+		slugs: ["proxy-leak-debugging-2027", "proxy-format-converter-cidr-checker", "cookie-json-netscape-converter-guide", "err-proxy-connection-failed-chrome-fix", "proxy-vs-vpn-vs-antidetect-browser", "residential-vs-datacenter-proxies", "configure-http-proxy", "configure-socks5-proxy", "setting-up-proxies-easybr", "local-vs-cloud-browser-storage", "browser-automation-profile-persistence", "multi-account-best-practices", "browser-profile-permissions", "team-browser-evaluation-checklist"]
 	},
 	{
 		id: "ai-browser-development",

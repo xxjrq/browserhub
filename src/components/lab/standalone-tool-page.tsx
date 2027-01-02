@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Activity, Check, Coins, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
+import { ArrowRight, Activity, Check, Coins, FileCode2, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
 import { SectionBody } from "@/components/section-body";
 import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
 import { IpPurityLab } from "@/components/lab/ip-purity-lab";
@@ -18,6 +18,7 @@ import { TimezoneLanguageCheckerLab } from "@/components/lab/timezone-language-c
 import { CurrencyConverterLab } from "@/components/lab/currency-converter-lab";
 import { SpeedTestLab } from "@/components/lab/speed-test-lab";
 import { IpcheckLab } from "@/components/lab/ipcheck-lab";
+import { HttpHeaderAnalyzerLab } from "@/components/lab/http-header-analyzer-lab";
 import { FlagshipGuideBlock } from "@/components/lab/flagship-guide-block";
 import { CiteToolBox } from "@/components/lab/cite-tool-box";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
@@ -48,6 +49,7 @@ function ToolEyebrowIcon({ slug }: { slug: StandaloneToolDef["slug"] }) {
 		case "currency-converter": return <Coins className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "speed-test": return <Activity className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "ipcheck": return <MapPin className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "http-header-analyzer": return <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />;
 	}
 }
 
@@ -200,6 +202,15 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 		"ipcheck": {
 			"zh-cn": { label: "速答 TL;DR", text: "聚合 /fpapi/ip 与 /fpapi/echo 真实回显及浏览器 WebRTC、Intl 时区、语言、UA 一致性核查工作台，零虚假风控分。" },
 			en: { label: "Quick Answer", text: "All-in-one factual IPCheck workbench combining real exit IP, ASN, location, HTTP/TLS echo, Intl timezone, language, UA, and WebRTC parity — zero fabricated risk scores." }
+		},
+		"http-header-analyzer": {
+			"zh-cn": { label: "速答 TL;DR", text: "100% 浏览器本地解析 DevTools、curl -i 与 JSON 原始头部，核查 UA 与 Sec-CH-UA 一致性、9 项响应安全头与 Set-Cookie 属性，默认凭证脱敏导出。" },
+			en: { label: "Quick Answer", text: "100% local HTTP header analyzer parsing DevTools, curl -i, or JSON dumps to verify UA vs Sec-CH-UA parity, 9 response security headers, and Set-Cookie flags with default credential redaction." },
+			ja: { label: "要点", text: "DevTools・curl -i・JSON の生ヘッダーをローカル解析し、UA/Sec-CH-UA 整合性と9種のセキュリティヘッダーを自動マスク付きで確認します。" },
+			ko: { label: "요약", text: "DevTools·curl -i·JSON 원본 헤더를 로컬에서 분석해 UA/Sec-CH-UA 일치 여부와 보안 헤더 9종을 자동 마스킹과 함께 점검합니다." },
+			es: { label: "Resumen", text: "Analiza cabeceras de DevTools, curl -i o JSON localmente: paridad UA vs Sec-CH-UA, 9 cabeceras de seguridad y ocultación automática." },
+			pt: { label: "Resumo", text: "Analise cabeçalhos do DevTools, curl -i ou JSON localmente: paridade UA vs Sec-CH-UA, 9 cabeçalhos de segurança e mascaramento padrão." },
+			ru: { label: "Кратко", text: "Локальный разбор заголовков из DevTools, curl -i и JSON: сверка UA и Sec-CH-UA, 9 заголовков безопасности и автомаскировка секретов." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];
@@ -346,6 +357,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "currency-converter" && <CurrencyConverterLab locale={locale} />}
 				{tool.slug === "speed-test" && <SpeedTestLab locale={locale} />}
 				{tool.slug === "ipcheck" && <IpcheckLab locale={locale} />}
+				{tool.slug === "http-header-analyzer" && <HttpHeaderAnalyzerLab locale={locale} />}
 			</div>
 
 			<section className="mt-10">
@@ -425,7 +437,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				<FlagshipGuideBlock slug={tool.slug} locale={locale} />
 			)}
 
-			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter" || tool.slug === "speed-test" || tool.slug === "ipcheck") && (
+			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter" || tool.slug === "speed-test" || tool.slug === "ipcheck" || tool.slug === "http-header-analyzer") && (
 				<CiteToolBox slug={tool.slug} toolName={copy.name} locale={locale} />
 			)}
 
