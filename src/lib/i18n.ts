@@ -46,6 +46,27 @@ export function resourceFor(kind: LocalizedKind, slug?: string): BrowserResource
 	return undefined;
 }
 
+function compactEnGuideTitle(raw: string): string {
+	const cleaned = raw.trim();
+	if (cleaned.length <= 55) return cleaned;
+	const has2027 = /\b2027\b/.test(cleaned);
+	const suffix = has2027 ? " (2027)" : "";
+	const limit = 55 - suffix.length;
+	const colonIdx = cleaned.indexOf(": ");
+	if (colonIdx >= 18 && colonIdx <= limit) {
+		const head = cleaned.slice(0, colonIdx).replace(/[,\s—–-]+$/, "");
+		return has2027 && !/\b2027\b/.test(head) ? `${head}${suffix}` : head;
+	}
+	const base = cleaned.replace(/\s*\(2027\)\s*$/, "").trim();
+	let slice = base.slice(0, limit);
+	if (base.length > limit) {
+		const lastSpace = slice.lastIndexOf(" ");
+		if (lastSpace >= 18) slice = slice.slice(0, lastSpace);
+	}
+	slice = slice.replace(/[\s,:;—–-]+$/, "").replace(/\s+\b(and|or|of|for|with|to|in|the|a|an|vs|on|by|from|without|before|after)$/i, "").replace(/[\s,:;—–-]+$/, "");
+	return has2027 && !/\b2027\b/.test(slice) ? `${slice}${suffix}` : slice;
+}
+
 export function pageMeta(locale: Locale, path: string) {
 	const parts = path.split("/").filter(Boolean);
 	const kind = (parts[0] ?? "home") as LocalizedKind;
@@ -108,7 +129,8 @@ export function pageMeta(locale: Locale, path: string) {
 	if (kind === "guides" && resource && "content" in resource) {
 		const guide = resource as GuideResource;
 		const copy = localizedGuideCopy(locale, guide.slug, { title: guide.title, description: guide.description });
-		return { title: copy.title, description: copy.description };
+		const title = locale === "en" ? compactEnGuideTitle(copy.title) : copy.title;
+		return { title, description: copy.description };
 	}
 	if (kind === "fingerprint") {
 		const title = locale === "en" ? `${name}: Fingerprint Guide` : locale === "zh-cn" ? `${name} 指纹原理与检测` : `${name} | ${section}`;
@@ -209,7 +231,9 @@ export function pageMeta(locale: Locale, path: string) {
 		if (ipTools.has(slug)) {
 			title = locale === "en" ? `${name} Alternative: Free IP Purity Test` : locale === "zh-cn" ? `${name} 替代与免费 IP 纯净度检测` : title;
 		} else if (antiBotTools.has(slug)) {
-			title = locale === "en" ? `${name}: Free Live Anti-Bot & CDP Test` : locale === "zh-cn" ? `${name} 反自动化与 CDP 在线检测` : title;
+			title = locale === "en"
+				? (name.length > 22 ? `${name}: Live Bot Test` : `${name}: Free Live Anti-Bot & CDP Test`)
+				: locale === "zh-cn" ? `${name} 反自动化与 CDP 在线检测` : title;
 		} else if (fpTools.has(slug)) {
 			title = locale === "en" ? `${name}: Free Live Fingerprint Test` : locale === "zh-cn" ? `${name} 与免费在线浏览器指纹检测` : title;
 		} else if (tlsTools.has(slug)) {
