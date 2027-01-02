@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Coins, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
+import { ArrowRight, Activity, Check, Coins, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
 import { SectionBody } from "@/components/section-body";
 import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
 import { IpPurityLab } from "@/components/lab/ip-purity-lab";
@@ -16,6 +16,7 @@ import { CreepjsAlternativeLab } from "@/components/lab/creepjs-alternative-lab"
 import { CanvasFingerprintTestLab } from "@/components/lab/canvas-fingerprint-test-lab";
 import { TimezoneLanguageCheckerLab } from "@/components/lab/timezone-language-checker-lab";
 import { CurrencyConverterLab } from "@/components/lab/currency-converter-lab";
+import { SpeedTestLab } from "@/components/lab/speed-test-lab";
 import { CiteToolBox } from "@/components/lab/cite-tool-box";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { standaloneTools, type StandaloneToolDef } from "@/data/standalone-tools";
@@ -43,6 +44,7 @@ function ToolEyebrowIcon({ slug }: { slug: StandaloneToolDef["slug"] }) {
 		case "canvas-fingerprint-test": return <Fingerprint className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "timezone-language-checker": return <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "currency-converter": return <Coins className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "speed-test": return <Activity className="h-3.5 w-3.5" aria-hidden="true" />;
 	}
 }
 
@@ -187,6 +189,10 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 		"currency-converter": {
 			"zh-cn": { label: "速答 TL;DR", text: "纯本地 10 币种（USD/EUR/BRL/CNY/GBP/JPY/RUB/IDR/HKD/SGD）汇率与出海汇损计算器，支持自定义参考汇率与手续费 %，请以银行实时牌价为准。" },
 			en: { label: "Quick Answer", text: "Free local 10-currency converter & FX fee calculator with editable reference rates, card fee % impact, and copyable summary. Always verify live bank quotes before transacting." }
+		},
+		"speed-test": {
+			"zh-cn": { label: "速答 TL;DR", text: "同源轻量 HTTP RTT、P95、抖动（Jitter）与失败率实测工具，直读浏览器 navigator.connection，零第三方追踪脚本，不虚构千兆带宽。" },
+			en: { label: "Quick Answer", text: "Free same-origin browser speed test measuring real HTTP RTT, average, P95, jitter, failure rate, and navigator.connection — zero trackers and no fake 1000 Mbps numbers." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];
@@ -259,6 +265,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "canvas-fingerprint-test" && <CanvasFingerprintTestLab locale={locale} />}
 				{tool.slug === "timezone-language-checker" && <TimezoneLanguageCheckerLab locale={locale} />}
 				{tool.slug === "currency-converter" && <CurrencyConverterLab locale={locale} />}
+				{tool.slug === "speed-test" && <SpeedTestLab locale={locale} />}
 			</div>
 
 			<section className="mt-10">
@@ -334,7 +341,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				</div>
 			</section>
 
-			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter") && (
+			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter" || tool.slug === "speed-test") && (
 				<CiteToolBox slug={tool.slug} toolName={copy.name} locale={locale} />
 			)}
 
