@@ -271,15 +271,15 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "puppeteer-extra-plugin-stealth-2026-internals",
-		date: "2026-12-28",
+		date: "2027-01-02",
 		relatedBrowsers: ["camoufox", "easybr", "gologin", "adspower"],
 		relatedTools: ["creepjs", "browserscan", "playwright"],
 		sources: [src.puppeteerStealth, src.patchright, src.chromiumCs, src.easybr],
 		relatedGuides: ["playwright-stealth-guide-2026", "chrome-devtools-protocol-runtime-enable-detection-architecture", "connect-playwright-mcp-antidetect-profile"],
 		copy: {
 			en: {
-				title: "puppeteer-extra-plugin-stealth 2026 Guide",
-				description: "Objective 2026 internals review of puppeteer-extra-plugin-stealth evasions, legacy headless pitfalls, and clean migration paths to Patchright or isolated profiles.",
+				title: "puppeteer-extra-plugin-stealth 2027 Guide",
+				description: "Objective 2027 internals review of puppeteer-extra-plugin-stealth evasions, legacy headless pitfalls, and clean migration paths to Patchright or isolated profiles.",
 				category: "Chromium engineering",
 				content: "TL;DR: `puppeteer-extra-plugin-stealth` remains a useful reference for understanding classic browser automation tells, but its JS evasion scripts cannot eliminate CDP `Runtime.enable`, prototype descriptor forensics, or Worker drift in 2026. Test live sessions in [CreepJS Alternative](/en/tools/creepjs-alternative/) and compare modern alternatives in our [playwright-stealth 2026 guide](/en/guides/playwright-stealth-guide-2026/).",
 				sections: [
@@ -312,7 +312,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "puppeteer-extra-plugin-stealth 2026 原理与演进",
+				title: "puppeteer-extra-plugin-stealth 2027 原理与演进",
 				description: "客观拆解 puppeteer-extra-plugin-stealth evasion 机制、旧版 headless 与原型链补丁失效原因，及向 Patchright 与隔离环境迁移的规范路径。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：`puppeteer-extra-plugin-stealth` 仍具学习参考价值，但它在 2026 年的纯 JS 注入方案无法消除 CDP `Runtime.enable`、原型描述符校验与 Worker 漂移。建议直接在[CreepJS 测谎替代](/zh-cn/tools/creepjs-alternative/)实测，并搭配[playwright-stealth 2026 评测](/zh-cn/guides/playwright-stealth-guide-2026/)对比演进路线。",

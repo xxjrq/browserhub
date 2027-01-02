@@ -4,7 +4,7 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 	{
 		slug: "canvas-fingerprint-test",
 		categorySlug: "fingerprint-detection",
-		updatedAt: "2026-12-28",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["creepjs", "browserscan", "browserleaks"],
 		relatedGuideSlugs: ["canvas-fingerprint-test", "webgl-fingerprint-test", "browser-fingerprint-testing-checklist"],
 		relatedFingerprintSlugs: ["canvas", "webgl"],
@@ -347,7 +347,7 @@ export const standaloneToolsWave11: StandaloneToolDef[] = [
 	{
 		slug: "timezone-language-checker",
 		categorySlug: "privacy-testing",
-		updatedAt: "2026-12-28",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["whoer", "browserleaks", "browserscan"],
 		relatedGuideSlugs: ["browser-timezone-language-check", "dns-leak-test-browser-proxy", "webrtc-leak-check"],
 		relatedFingerprintSlugs: ["dns", "webrtc"],

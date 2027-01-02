@@ -52,7 +52,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
 	] as Array<[string, string | boolean, string | boolean]>;
 	const related = comparisons.filter(item => item.slug !== comparison.slug && item.browsers.some(itemSlug => comparison.browsers.includes(itemSlug))).slice(0, 4);
 	const jsonLd = [
-		{ "@context": "https://schema.org", "@type": "Article", headline: comparison.title, description: comparison.description, dateModified: "2026-10-15", author: { "@type": "Person", name: "xxjrq" }, mainEntityOfPage: `https://browserhub.co/zh-cn/compare/${comparison.slug}/` },
+		{ "@context": "https://schema.org", "@type": "Article", headline: comparison.title, description: comparison.description, dateModified: "2027-01-02", author: { "@type": "Person", name: "xxjrq" }, mainEntityOfPage: `https://browserhub.co/zh-cn/compare/${comparison.slug}/` },
 		{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "首页", item: "https://browserhub.co/" }, { "@type": "ListItem", position: 2, name: "浏览器对比", item: "https://browserhub.co/zh-cn/compare/" }, { "@type": "ListItem", position: 3, name: comparison.title, item: `https://browserhub.co/zh-cn/compare/${comparison.slug}/` }] }
 	];
 

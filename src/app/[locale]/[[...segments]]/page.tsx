@@ -12,6 +12,7 @@ import { InfoPage } from "@/components/info-page";
 import { infoFaq } from "@/data/info-sections";
 import { ResourceHubPage } from "@/components/resource-hub-page";
 import { resourceHubCopy } from "@/data/resource-hub";
+import { easybrPtFreeUrl, ptCompareDeep2027, ptCompareDeepSlugs } from "@/data/pt-compare-deep-2027";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -74,15 +75,19 @@ function jsonLd(locale: Locale, path: string, title: string, description: string
 		const b = browserDisplay(browsers.find(browser => browser.slug === item.browsers[1]) ?? browsers[1], locale);
 		const copy = comparisonCopy(locale, a, b);
 		const questions = comparisonFaq(locale, a, b, copy);
-		// Comparison pages inherit freshness from the browsers they cover.
-		if (!graph[0].dateModified) {
-						graph[0].dateModified = a.updatedAt;
+		// Comparison pages inherit freshness from the browsers they cover, bumped on 2027 editorial refresh.
+		if (locale === "pt" && ptCompareDeep2027[item.slug]) {
+			graph[0].dateModified = ptCompareDeep2027[item.slug].updatedAt;
+		} else if (!graph[0].dateModified || graph[0].dateModified < "2027-01-02") {
+			graph[0].dateModified = "2027-01-02";
 		}
 		graph.push({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: [a, b].map((browser, index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "SoftwareApplication", name: browser.name, operatingSystem: browser.platforms.join(", "), applicationCategory: "WebApplication", url: browser.website } })) });
+		const ptDeepFaq = locale === "pt" ? (ptCompareDeep2027[item.slug]?.faq ?? []) : [];
 		graph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
 			{ "@type": "Question", name: questions[0], acceptedAnswer: { "@type": "Answer", text: copy.verdict } },
 			{ "@type": "Question", name: questions[1], acceptedAnswer: { "@type": "Answer", text: copy.source } },
-			{ "@type": "Question", name: questions[2], acceptedAnswer: { "@type": "Answer", text: comparisonApiAnswer(locale, a, b) } }
+			{ "@type": "Question", name: questions[2], acceptedAnswer: { "@type": "Answer", text: comparisonApiAnswer(locale, a, b) } },
+			...ptDeepFaq.map(row => ({ "@type": "Question", name: row.question, acceptedAnswer: { "@type": "Answer", text: row.answer } }))
 		] });
 	}
 	if (item && "content" in item) {
@@ -190,7 +195,9 @@ function Home({ locale }: { locale: Locale }) {
 	const homeGuides = coreGuideSlugs.map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 	const featured = browserDisplay(browsers.find(item => item.featured) ?? browsers[0], locale);
 	const featuredRest = browsers.filter(b => b.slug !== featured.slug && ["gologin", "adspower", "multilogin"].includes(b.slug)).slice(0, 3).map(b => browserDisplay(b, locale));
-	const hotCompareSlugs = ["adspower-vs-gologin", "gologin-vs-multilogin", "adspower-vs-multilogin", "dolphin-anty-vs-octo-browser", "camoufox-vs-gologin", "easybr-vs-adspower"];
+	const hotCompareSlugs = locale === "pt"
+		? ["adspower-vs-multilogin", "gologin-vs-dolphin-anty", "incogniton-vs-gologin", "adspower-vs-gologin", "gologin-vs-multilogin", "easybr-vs-adspower"]
+		: ["adspower-vs-gologin", "gologin-vs-multilogin", "adspower-vs-multilogin", "dolphin-anty-vs-octo-browser", "camoufox-vs-gologin", "easybr-vs-adspower"];
 	const hotComparisons = hotCompareSlugs.map(slug => comparisons.find(c => c.slug === slug)).filter((c): c is (typeof comparisons)[number] => Boolean(c));
 	const stats = [
 		{ value: `${browsers.length}+`, label: labels.browsers },
@@ -285,6 +292,15 @@ function Home({ locale }: { locale: Locale }) {
 						</Link>;
 					})}
 				</div>
+				{locale === "pt" && (
+					<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/[0.04] p-4 text-xs [overflow-wrap:anywhere]">
+						<p className="min-w-0 flex-1 leading-6 text-muted-foreground">Quer testar proxy e multilogin antes de escolher? Valide seu perfil no laboratório 8-em-1 grátis ou conheça uma alternativa de navegador antidetect gratuito (produto relacionado: EasyBR).</p>
+						<div className="flex flex-wrap gap-2">
+							<Link href={localePath("pt", "tools/browserscan-alternative")} className="inline-flex items-center gap-1 rounded-lg border border-primary/40 bg-card px-3 py-1.5 font-semibold text-primary hover:bg-primary/10">BrowserScan Alternative<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+							<a href={easybrPtFreeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 font-semibold hover:border-primary/40">Navegador antidetect grátis<ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+						</div>
+					</div>
+				)}
 			</section>
 
 			<section>
@@ -405,7 +421,34 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 			)}
 		</>
 	) : null;
-	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div>{compareExtras}</Shell>;
+	const ptCompareFeatured = kind === "compare" && locale === "pt" ? (
+		<section className="mb-8 rounded-xl border border-primary/30 bg-primary/[0.04] p-5 [overflow-wrap:anywhere]">
+			<div className="flex flex-wrap items-center justify-between gap-3">
+				<div>
+					<p className="eyebrow text-primary">Brasil · 2027</p>
+					<h2 className="mt-1 text-lg font-semibold">Principais comparações de multilogin e navegador antidetect</h2>
+				</div>
+				<a href={easybrPtFreeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/40 bg-card px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10">
+					Multilogin gratuito (EasyBR)
+					<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+				</a>
+			</div>
+			<div className="mt-4 grid gap-3 md:grid-cols-3">
+				{ptCompareDeepSlugs.map(deepSlug => {
+					const entry = ptCompareDeep2027[deepSlug];
+					return (
+						<Link key={deepSlug} href={localePath("pt", `compare/${deepSlug}`)} className="group flex min-w-0 flex-col rounded-lg border bg-card p-4 transition-colors hover:border-primary/50">
+							<h3 className="text-sm font-semibold group-hover:text-primary">{entry.title}</h3>
+							<p className="mt-1.5 flex-1 text-xs leading-5 text-muted-foreground">{entry.description}</p>
+							<span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">Ver guia BR<ArrowRight className="h-3 w-3" aria-hidden="true" /></span>
+						</Link>
+					);
+				})}
+			</div>
+			<p className="mt-3 text-xs leading-5 text-muted-foreground">Preços variam conforme perfis e assentos — consulte os planos oficiais de cada marca. Valide sempre seu proxy em <Link href={localePath("pt", "tools/browserscan-alternative")} className="font-medium text-primary underline underline-offset-4">BrowserScan Alternative</Link>. EasyBR é produto relacionado ao BrowserHub.</p>
+		</section>
+	) : null;
+	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{ptCompareFeatured}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div>{compareExtras}</Shell>;
 }
 
 function InfoRoute({ locale, kind }: { locale: Locale; kind: "about" | "contact" | "privacy" }) {
@@ -529,10 +572,65 @@ function Detail({ locale, kind, item: rawItem }: { locale: Locale; kind: Localiz
 			{ q: questions[3], a: comparisonProxyAnswer(locale) },
 			{ q: questions[4], a: comparisonIsolationAnswer(locale) }
 		];
+		const ptDeep = locale === "pt" ? ptCompareDeep2027[item.slug] : undefined;
 		const pitfallsHeading = { "zh-cn": "常见误区", en: "Common pitfalls", ja: "よくある誤り", ko: "흔한 실수", es: "Errores comunes", pt: "Erros comuns", ru: "Частые ошибки" }[locale];
-		return <Shell locale={locale} path={path} related={relatedSlot}><article className="mx-auto max-w-6xl">
-			<header className="mb-10"><div className="flex flex-wrap items-center gap-4"><ResourceIcon name={a.name} src={a.icon} website={a.website} size={52} /><span className="text-2xl font-semibold">{a.name}</span><span className="rounded-full border px-3 py-1 font-mono text-sm text-muted-foreground">vs</span><ResourceIcon name={b.name} src={b.icon} website={b.website} size={52} /><span className="text-2xl font-semibold">{b.name}</span></div><h1 className="mt-7 text-3xl font-semibold tracking-tight sm:text-4xl">{a.name} vs {b.name}</h1><p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground">{copy.overview}</p></header>
-			<section className="mb-8 rounded-xl border border-primary/30 bg-primary/[0.04] p-6"><p className="eyebrow text-primary">Verdict</p><p className="mt-3 leading-8 text-muted-foreground">{copy.verdict}</p></section>
+		return <Shell locale={locale} path={path} related={relatedSlot}><article className="mx-auto max-w-6xl [overflow-wrap:anywhere]">
+			<header className="mb-10"><div className="flex flex-wrap items-center gap-4"><ResourceIcon name={a.name} src={a.icon} website={a.website} size={52} /><span className="text-2xl font-semibold">{a.name}</span><span className="rounded-full border px-3 py-1 font-mono text-sm text-muted-foreground">vs</span><ResourceIcon name={b.name} src={b.icon} website={b.website} size={52} /><span className="text-2xl font-semibold">{b.name}</span></div><h1 className="mt-7 text-3xl font-semibold tracking-tight sm:text-4xl">{a.name} vs {b.name}</h1><p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground">{ptDeep ? ptDeep.description : copy.overview}</p></header>
+			<section className="mb-8 rounded-xl border border-primary/30 bg-primary/[0.04] p-6"><p className="eyebrow text-primary">Verdict</p><p className="mt-3 leading-8 text-muted-foreground">{ptDeep ? ptDeep.tldr : copy.verdict}</p></section>
+			{ptDeep && (
+				<section className="mb-10 space-y-6 rounded-xl border border-primary/30 bg-card p-6 [overflow-wrap:anywhere]" data-pt-compare-deep={ptDeep.slug}>
+					<div>
+						<p className="eyebrow text-primary">{ptDeep.eyebrow}</p>
+						<h2 className="mt-1.5 text-xl font-semibold">{ptDeep.heading}</h2>
+					</div>
+					<div className="overflow-x-auto rounded-lg border">
+						<table className="w-full min-w-[540px] text-sm">
+							<thead>
+								<tr className="border-b bg-muted/50 text-left">
+									<th className="p-3.5">Critério</th>
+									<th className="p-3.5">{ptDeep.leftLabel}</th>
+									<th className="p-3.5">{ptDeep.rightLabel}</th>
+								</tr>
+							</thead>
+							<tbody>
+								{ptDeep.rows.map(row => (
+									<tr key={row.criterion} className="border-b last:border-0">
+										<td className="p-3.5 font-medium text-muted-foreground">{row.criterion}</td>
+										<td className="p-3.5">{row.left}</td>
+										<td className="p-3.5">{row.right}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+					<div className="space-y-5">
+						{ptDeep.sections.map(sec => (
+							<div key={sec.heading}>
+								<h3 className="text-base font-semibold">{sec.heading}</h3>
+								<p className="mt-2 text-sm leading-7 text-muted-foreground">{sec.body}</p>
+							</div>
+						))}
+					</div>
+					<div className="flex flex-wrap gap-2 border-t pt-4">
+						<Link href={localePath("pt", "tools/browserscan-alternative")} className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/[0.06] px-3.5 py-2 text-xs font-semibold text-primary hover:bg-primary/10">Testar no BrowserScan Alternative<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+						<Link href={localePath("pt", "tools/dns-leak-test")} className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3.5 py-2 text-xs font-medium hover:border-primary/40">Teste de vazamento DNS</Link>
+						<Link href={localePath("pt", "tools/webrtc-leak-test")} className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3.5 py-2 text-xs font-medium hover:border-primary/40">Teste de vazamento WebRTC</Link>
+						<a href={easybrPtFreeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-background px-3.5 py-2 text-xs font-semibold hover:border-primary">EasyBR: navegador antidetect grátis<ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+					</div>
+					<p className="text-xs leading-5 text-muted-foreground">Divulgação: o EasyBR é um produto relacionado ao BrowserHub. Todos os preços de concorrentes exigem verificação direta — consulte os planos oficiais.</p>
+					<div className="space-y-3 border-t pt-4">
+						<h3 className="text-base font-semibold">Perguntas frequentes no Brasil (2027)</h3>
+						<dl className="divide-y">
+							{ptDeep.faq.map(row => (
+								<div key={row.question} className="py-3">
+									<dt className="text-sm font-semibold">{row.question}</dt>
+									<dd className="mt-1.5 text-sm leading-6 text-muted-foreground">{row.answer}</dd>
+								</div>
+							))}
+						</dl>
+					</div>
+				</section>
+			)}
 			<Card><CardHeader><CardTitle>{labels.comparisonTable}</CardTitle></CardHeader><CardContent className="overflow-x-auto p-0"><table className="w-full min-w-[680px] text-sm"><thead><tr className="border-y bg-muted/50 text-left"><th className="p-4">{copy.fields.price}</th><th className="p-4">{a.name}</th><th className="p-4">{b.name}</th></tr></thead><tbody>{rows.map(([field, va, vb]) => <tr key={field} className="border-b last:border-0"><td className="p-4 font-medium text-muted-foreground">{field}</td><td className="p-4">{valueCell(va)}</td><td className="p-4">{valueCell(vb)}</td></tr>)}</tbody></table></CardContent></Card>
 			<div className="grid gap-5 md:grid-cols-2">{[a, b].map(browser => <div key={browser.slug}><p className="mt-6 font-semibold">{browser.name}</p><ProductEvidence slug={browser.slug} locale={locale} compact name={browser.name} /></div>)}</div><section className="mt-8 grid gap-5 md:grid-cols-2"><Card><CardHeader><CardTitle>{copy.strengths}</CardTitle></CardHeader><CardContent><ul className="space-y-3 text-sm leading-7">{(a.pros.length ? a.pros : a.features).slice(0, 4).map(value => <li key={value}><Check className="mr-2 inline h-4 w-4 text-success" />{value}</li>)}</ul><p className="mt-5 border-t pt-4 text-sm text-muted-foreground">{a.bestFor.slice(0, 3).join(" · ")}</p></CardContent></Card><Card><CardHeader><CardTitle>{copy.limitations}</CardTitle></CardHeader><CardContent><ul className="space-y-3 text-sm leading-7">{(b.pros.length ? b.pros : b.features).slice(0, 4).map(value => <li key={value}><Check className="mr-2 inline h-4 w-4 text-success" />{value}</li>)}</ul><p className="mt-5 border-t pt-4 text-sm text-muted-foreground">{b.bestFor.slice(0, 3).join(" · ")}</p></CardContent></Card></section>
 			<section className="mt-8"><h2 className="text-xl font-semibold">{copy.scenarios}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[a, b].flatMap(browser => browser.bestFor.slice(0, 2).map(scenario => <div key={`${browser.slug}-${scenario}`} className="rounded-lg border bg-card p-4 text-sm"><p className="font-medium">{browser.name}</p><p className="mt-2 text-muted-foreground">{scenario}</p></div>))}</div></section>
@@ -553,7 +651,7 @@ function Detail({ locale, kind, item: rawItem }: { locale: Locale; kind: Localiz
 				<ul className="mt-4 space-y-3">{comparisonPitfalls(locale).map(pitfall => <li key={pitfall} className="flex items-start gap-2.5 text-sm leading-7 text-muted-foreground"><Minus className="mt-1 h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden="true" /><span>{pitfall}</span></li>)}</ul>
 			</section>
 			<section className="mt-10"><h2 className="text-xl font-semibold">{copy.faq}</h2><div className="mt-4 space-y-3">{faq.map(entry => <Card key={entry.q}><CardHeader><CardTitle className="text-base">{entry.q}</CardTitle></CardHeader><CardContent><p className="text-sm leading-7 text-muted-foreground">{entry.a}</p></CardContent></Card>)}</div></section>
-			<p className="mt-10 border-t pt-5 text-xs leading-6 text-muted-foreground">{copy.source} · {labels.updated} {a.updatedAt}</p>
+			<p className="mt-10 border-t pt-5 text-xs leading-6 text-muted-foreground">{copy.source} · {labels.updated} {ptDeep ? ptDeep.updatedAt : "2027-01-02"}</p>
 		</article></Shell>;
 	}
 	notFound();
@@ -567,6 +665,7 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 	const [kindRaw, slug] = segments;
 	if (!path) {
 		const homeGraph = jsonLd(locale, path, t(locale).homeTitle, t(locale).homeDescription, "WebSite");
+		homeGraph[0].dateModified = "2027-01-02";
 		const regionalFaq = HOME_REGIONAL_FAQ[locale];
 		if (regionalFaq) {
 			homeGraph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: regionalFaq.map(row => ({ "@type": "Question", name: row.q, acceptedAnswer: { "@type": "Answer", text: row.a } })) });
@@ -598,6 +697,7 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 	if (!["browsers", "tools", "fingerprint", "guides", "compare"].includes(kind)) notFound();
 	if (!slug) {
 		const graph = jsonLd(locale, path, pageMeta(locale, path).title, pageMeta(locale, path).description, "CollectionPage");
+		graph[0].dateModified = "2027-01-02";
 		const compareFaqSchema = kind === "compare" ? COMPARE_FAQ[locale] : undefined;
 		if (compareFaqSchema?.length) {
 			graph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: compareFaqSchema.map(row => ({ "@type": "Question", name: row.q, acceptedAnswer: { "@type": "Answer", text: row.a } })) });

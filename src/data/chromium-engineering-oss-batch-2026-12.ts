@@ -428,15 +428,15 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "open-source-antidetect-browsers-mcp-landscape-2026",
-		date: "2026-12-28",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "camoufox", "adspower", "gologin"],
 		relatedTools: ["playwright", "cdp", "creepjs", "browserscan"],
 		sources: [src.shardBrowser, src.aliasMode, src.aliasModeFf, src.ovoBrowser, src.easybr],
 		relatedGuides: ["connect-playwright-mcp-antidetect-profile", "open-source-antidetect-browsers", "camoufox-firefox-antidetect-engine-architecture"],
 		copy: {
 			en: {
-				title: "Open-Source Antidetect & MCP Guide (2026)",
-				description: "Neutral 2026 architecture overview of open-source antidetect browsers with MCP support: ShardBrowser, AliasMode, Ovobrowser, and selection criteria.",
+				title: "Open-Source Antidetect & MCP Guide (2027)",
+				description: "Neutral 2027 architecture overview of open-source antidetect browsers with MCP support: ShardBrowser, AliasMode, Ovobrowser, and selection criteria.",
 				category: "Chromium engineering",
 				content: "TL;DR: A new wave of open-source antidetect browsers pairs source-level Chromium or Firefox C++ modifications with native **Model Context Protocol (MCP)** servers so AI agents can orchestrate isolated profiles safely. Compare **ShardBrowser**, **AliasMode**, and **Ovobrowser** neutrally below, and follow our [Connect Playwright MCP to Antidetect Profile guide](/en/guides/connect-playwright-mcp-antidetect-profile/).",
 				sections: [
@@ -469,8 +469,8 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "2026 开源指纹浏览器与原生 MCP 生态全景",
-				description: "客观中立对比 ShardBrowser、AliasMode、Ovobrowser 等 2026 开源指纹浏览器与原生 MCP 架构，附安全边界与选型建议。",
+				title: "2027 开源指纹浏览器与原生 MCP 生态全景",
+				description: "客观中立对比 ShardBrowser、AliasMode、Ovobrowser 等 2027 开源指纹浏览器与原生 MCP 架构，附安全边界与选型建议。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：2026 年新一代开源指纹浏览器开始将 C++ 源码级内核修改与原生 **MCP（Model Context Protocol）** 服务结合，让 AI 客户端可以安全调度最小权限的独立环境。下文基于公开仓库文档中立对比 **ShardBrowser**、**AliasMode** 与 **Ovobrowser**，实战接入可参考[Playwright MCP 连接隔离环境实战](/zh-cn/guides/connect-playwright-mcp-antidetect-profile/)。",
 				sections: [

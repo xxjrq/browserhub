@@ -4,7 +4,7 @@ export const standaloneToolsWave10: StandaloneToolDef[] = [
 	{
 		slug: "browserscan-alternative",
 		categorySlug: "fingerprint-detection",
-		updatedAt: "2026-12-26",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["browserscan", "pixelscan", "browserleaks"],
 		relatedGuideSlugs: ["browser-fingerprint-testing-checklist", "browser-fingerprinting-explained", "dns-leak-test-browser-proxy"],
 		relatedFingerprintSlugs: ["canvas", "webgl", "webrtc"],
@@ -365,7 +365,7 @@ export const standaloneToolsWave10: StandaloneToolDef[] = [
 	{
 		slug: "creepjs-alternative",
 		categorySlug: "bot-detection",
-		updatedAt: "2026-12-26",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["creepjs", "brotector", "sannysoft"],
 		relatedGuideSlugs: ["read-creepjs-results", "patchright-vs-nodriver-vs-camoufox-antidetect", "browser-fingerprint-testing-checklist"],
 		relatedFingerprintSlugs: ["workers", "canvas", "webgl"],

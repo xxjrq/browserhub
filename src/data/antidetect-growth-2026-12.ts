@@ -43,15 +43,15 @@ const src = {
 const specs: BilingualSpec[] = [
 	{
 		slug: "free-antidetect-browser-quotas-2026",
-		date: "2026-12-20",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "adspower", "gologin", "multilogin", "dolphin-anty", "ixbrowser"],
 		relatedTools: ["browserleaks", "creepjs", "pixelscan"],
 		sources: [src.easybr, src.adspower, src.gologin, src.multilogin, src.dolphin, src.ixbrowser],
 		relatedGuides: ["free-antidetect-browser", "best-antidetect-browsers-2026", "open-source-antidetect-browsers", "team-browser-evaluation-checklist"],
 		copy: {
 			en: {
-				title: "Free Antidetect Browser Quotas 2026: Limits",
-				description: "Compare real 2026 free antidetect browser profile quotas, daily creation caps, API restrictions and team limits before choosing a plan.",
+				title: "Free Antidetect Browser Quotas 2027: Limits",
+				description: "Compare real 2027 free antidetect browser profile quotas, daily creation caps, API restrictions and team limits before choosing a plan.",
 				category: "Buying guides",
 				content: "Headline promises of a free antidetect browser rarely tell the whole operational story. Some products cap permanent profile counts, others enforce daily profile-open quotas, and several lock API access or team sharing behind paid plans. This 2026 guide lays out a structured way to audit free quotas across common browsers before migrating live accounts.",
 				sections: [
@@ -69,8 +69,8 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "2026 免费指纹浏览器额度与限制横向盘点",
-				description: "对比 2026 主流免费指纹浏览器的环境数量、每日打开上限、API 权限、存储位置与团队限制，避开隐藏收费陷阱。",
+				title: "2027 免费指纹浏览器额度与限制横向盘点",
+				description: "对比 2027 主流免费指纹浏览器的环境数量、每日打开上限、API 权限、存储位置与团队限制，避开隐藏收费陷阱。",
 				category: "选型指南",
 				content: "不少指纹浏览器都标榜「免费使用」，但真正影响落地的往往不是首页写的环境数量，而是每日创建/打开次数上限、是否屏蔽 Local API、Cookie 是否强制上云以及到期后能否无损导出。本文帮你用统一清单拆解 2026 常见免费额度模型，避免迁移账号后才发现受限。",
 				sections: [
@@ -91,7 +91,7 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "proxy-format-converter-cidr-checker",
-		date: "2026-12-20",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "adspower", "gologin", "multilogin"],
 		relatedTools: ["proxydetect", "ipqualityscore", "dnsleaktest"],
 		sources: [src.chromiumProxy, src.rfc1928, src.pwProxy],
@@ -139,7 +139,7 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "cookie-json-netscape-converter-guide",
-		date: "2026-12-20",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "adspower", "gologin", "dolphin-anty"],
 		relatedTools: ["playwright", "puppeteer", "selenium"],
 		sources: [src.mdnCookies, src.curlCookies, src.pwAuth],
@@ -187,7 +187,7 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "browser-font-fingerprint-os-leak-check",
-		date: "2026-12-20",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "multilogin", "kameleo", "camoufox"],
 		relatedTools: ["browserleaks", "creepjs", "amiunique"],
 		sources: [src.mdnFonts, src.mdnCanvas, src.w3cFp],
@@ -235,7 +235,7 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "ja3-ja4-tls-fingerprint-checker-guide",
-		date: "2026-12-20",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "multilogin", "camoufox", "kameleo"],
 		relatedTools: ["tls-peet", "curl-impersonate", "curl-cffi"],
 		sources: [src.ja4Spec, src.cfBot, src.w3cFp],
@@ -283,7 +283,7 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "err-proxy-connection-failed-chrome-fix",
-		date: "2026-12-20",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "adspower", "gologin", "bitbrowser"],
 		relatedTools: ["proxydetect", "dnsleaktest", "playwright"],
 		sources: [src.chromiumProxy, src.rfc1928, src.pwProxy],
@@ -331,7 +331,7 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "cloudflare-turnstile-antidetect-browser-troubleshooting",
-		date: "2026-12-20",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "multilogin", "adspower", "camoufox"],
 		relatedTools: ["creepjs", "browserleaks", "tls-peet", "pixelscan"],
 		sources: [src.cfTurnstile, src.cfBot, src.w3cFp],
@@ -379,15 +379,15 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "patchright-vs-nodriver-vs-camoufox-antidetect",
-		date: "2026-12-20",
+		date: "2027-01-02",
 		relatedBrowsers: ["camoufox", "easybr", "multilogin", "kameleo"],
 		relatedTools: ["playwright", "nodriver", "cdp", "creepjs"],
 		sources: [src.patchright, src.nodriver, src.camoufox, src.pwAuth],
 		relatedGuides: ["open-source-antidetect-browsers", "browser-use-vs-playwright", "browser-automation-profile-persistence"],
 		copy: {
 			en: {
-				title: "Camoufox vs Patchright vs nodriver (2026)",
-				description: "2026 comparison of Camoufox vs Patchright vs nodriver, curl-impersonate, and Brotector checks across CDP leaks, TLS handshakes, and anti-bot scores.",
+				title: "Camoufox vs Patchright vs nodriver (2027)",
+				description: "2027 comparison of Camoufox vs Patchright vs nodriver, curl-impersonate, and Brotector checks across CDP leaks, TLS handshakes, and anti-bot scores.",
 				category: "Automation guides",
 				content: "Developers researching browser automation in 2026 frequently weigh Camoufox vs Patchright vs nodriver (plus curl-impersonate at the HTTP/TLS layer and Brotector for CDP leak verification). Verify any live build in our [CreepJS Lie & CDP Detector](/en/tools/creepjs-alternative/), [BrowserScan 8-in-1 Alternative](/en/tools/browserscan-alternative/), and [JA4 / TLS Fingerprint Lookup](/en/tools/ja4-fingerprint-lookup/).",
 				sections: [
@@ -407,8 +407,8 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "Camoufox vs Patchright vs nodriver 对比 (2026)",
-				description: "2026 横向对比 Camoufox vs Patchright vs nodriver、curl-impersonate 与 Brotector 检出点，附可复制检测命令与在线测谎入口。",
+				title: "Camoufox vs Patchright vs nodriver 对比 (2027)",
+				description: "2027 横向对比 Camoufox vs Patchright vs nodriver、curl-impersonate 与 Brotector 检出点，附可复制检测命令与在线测谎入口。",
 				category: "自动化指南",
 				content: "2026 年做反检测自动化选型时，开发者高频比较 Camoufox vs Patchright vs nodriver（以及请求层的 curl-impersonate 与检测基准 Brotector）。可直接在待测环境打开[CreepJS 测谎与 CDP 检测](/zh-cn/tools/creepjs-alternative/)、[BrowserScan 8 合 1 替代](/zh-cn/tools/browserscan-alternative/)与[JA4 / TLS 指纹解码](/zh-cn/tools/ja4-fingerprint-lookup/)实时验收。",
 				sections: [

@@ -275,7 +275,7 @@ export function HomePage() {
 			<section className="border-t py-16 md:py-20">
 				<div className="container grid min-w-0 gap-12 lg:grid-cols-[1.6fr_1fr]">
 					<div className="min-w-0">
-						<SectionHeader eyebrow="Guides" title="指纹浏览器与环境检测核心指南" description="覆盖选型对比、2026 免费额度、代理与 /24 C 段排查、WebRTC/字体/JA4 检测及 Cloudflare Turnstile 排错。" href="/zh-cn/guides/" action="全部指南" />
+						<SectionHeader eyebrow="Guides" title="指纹浏览器与环境检测核心指南" description="覆盖选型对比、2027 免费额度、代理与 /24 C 段排查、WebRTC/字体/JA4 检测及 Cloudflare Turnstile 排错。" href="/zh-cn/guides/" action="全部指南" />
 						<div className="border-t">
 							{featuredGuides.map(guide => (
 								<Link key={guide.slug} href={`/zh-cn/guides/${guide.slug}/`} className="group flex items-center gap-4 border-b py-4 transition-colors hover:bg-muted/40 sm:gap-6">

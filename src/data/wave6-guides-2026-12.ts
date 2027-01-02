@@ -34,7 +34,7 @@ const src = {
 const specs: BilingualSpec[] = [
 	{
 		slug: "connect-playwright-mcp-antidetect-profile",
-		date: "2026-12-28",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "adspower", "gologin", "camoufox"],
 		relatedTools: ["playwright", "cdp", "creepjs", "browserscan"],
 		sources: [src.pwMcp, src.pwCdp, src.pwAuth, src.cdpSpec, src.easybr],
@@ -42,7 +42,7 @@ const specs: BilingualSpec[] = [
 		copy: {
 			en: {
 				title: "Connect Playwright MCP to Antidetect Profile",
-				description: "Step-by-step 2026 guide to connect Playwright MCP to an existing isolated Chrome or antidetect browser profile via CDP, keep logins, and audit leaks.",
+				description: "Step-by-step 2027 guide to connect Playwright MCP to an existing isolated Chrome or antidetect browser profile via CDP, keep logins, and audit leaks.",
 				category: "AI browser dev guide",
 				content: "TL;DR: Instead of spawning a blank headless Chromium window on every AI agent turn, start your isolated profile with a dedicated local CDP endpoint (`--remote-debugging-port=9222` on `127.0.0.1` only) and pass `--cdp-endpoint` to Playwright MCP. Then verify the attached session inside BrowserHub's [BrowserScan 8-in-1 Alternative](/en/tools/browserscan-alternative/) and [CreepJS Lie & CDP Detector](/en/tools/creepjs-alternative/).",
 				sections: [
@@ -76,7 +76,7 @@ const specs: BilingualSpec[] = [
 			},
 			"zh-cn": {
 				title: "Playwright MCP 连接指纹浏览器隔离环境实战",
-				description: "2026 实战教程：通过本地回环 CDP 端口将 Playwright MCP 接入已登录的 Chrome 或指纹浏览器隔离环境，保留登录态并排查泄漏风险。",
+				description: "2027 实战教程：通过本地回环 CDP 端口将 Playwright MCP 接入已登录的 Chrome 或指纹浏览器隔离环境，保留登录态并排查泄漏风险。",
 				category: "AI 浏览器开发指南",
 				content: "速答 TL;DR：不要每次都让 Playwright MCP 启动空白临时无头浏览器。正确做法是只对 `127.0.0.1` 暴露目标隔离环境的 CDP 调试端口（如 `--remote-debugging-port=9222`），再用 `--cdp-endpoint` 接入；连接后立刻用 [BrowserScan 8 合 1 替代](/zh-cn/tools/browserscan-alternative/) 和 [CreepJS 测谎与 CDP 检测](/zh-cn/tools/creepjs-alternative/) 完成上线前验收。",
 				sections: [
@@ -112,14 +112,14 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "selenium-browser-fingerprint-detection-fix",
-		date: "2026-12-28",
+		date: "2027-01-02",
 		relatedBrowsers: ["camoufox", "easybr", "gologin", "multilogin"],
 		relatedTools: ["selenium", "creepjs", "brotector", "sannysoft"],
 		sources: [src.seleniumDocs, src.w3cWebdriver, src.mdnUaData, src.w3cFp, src.patchright, src.nodriver, src.camoufox],
 		relatedGuides: ["patchright-vs-nodriver-vs-camoufox-antidetect", "user-agent-client-hints-check", "browser-fingerprinting-explained", "browser-fingerprint-testing-checklist"],
 		copy: {
 			en: {
-				title: "Fix Selenium Browser Fingerprint Leaks (2026)",
+				title: "Fix Selenium Browser Fingerprint Leaks (2027)",
 				description: "Diagnose Selenium browser fingerprint leaks across webdriver, CDC markers, and browser fingerprint APIs (Client Hints, WebGL, Canvas) with a 2026 table.",
 				category: "Automation guides",
 				content: "TL;DR: Default Selenium sessions expose far more than `navigator.webdriver = true`. Sites cross-check `cdc_*` globals, `HeadlessChrome` tokens, and standard browser fingerprint APIs (`navigator.userAgentData`, `WebGL`, `Canvas`, `Worker` contexts). Test your build live with our [UA & Selenium Fingerprint Inspector](/en/tools/user-agent-parser/) and [CreepJS Lie & CDP Detector](/en/tools/creepjs-alternative/).",
@@ -149,8 +149,8 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "Selenium 浏览器指纹泄漏排查与修复 (2026)",
-				description: "深度拆解 Selenium 浏览器指纹泄漏源头（webdriver、CDC 残留与 navigator.userAgentData 等浏览器指纹 API 冲突），附 2026 对照表与检测脚本。",
+				title: "Selenium 浏览器指纹泄漏排查与修复 (2027)",
+				description: "深度拆解 Selenium 浏览器指纹泄漏源头（webdriver、CDC 残留与 navigator.userAgentData 等浏览器指纹 API 冲突），附 2027 对照表与检测脚本。",
 				category: "自动化指南",
 				content: "速答 TL;DR：默认 Selenium 会话暴露的不止 `navigator.webdriver = true`，还包括 `cdc_*` 全局变量、`HeadlessChrome` 标识以及 `navigator.userAgentData`、WebGL、Canvas、Worker 等标准浏览器指纹 API 矛盾。建议直接在待测会话打开[UA 与 Selenium 指纹检测](/zh-cn/tools/user-agent-parser/)和[CreepJS 测谎替代](/zh-cn/tools/creepjs-alternative/)定位根因。",
 				sections: [

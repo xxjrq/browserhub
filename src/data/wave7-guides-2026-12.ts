@@ -32,15 +32,15 @@ const src = {
 const specs: BilingualSpec[] = [
 	{
 		slug: "playwright-stealth-guide-2026",
-		date: "2026-12-28",
+		date: "2027-01-02",
 		relatedBrowsers: ["camoufox", "easybr", "gologin", "adspower"],
 		relatedTools: ["playwright", "creepjs", "browserscan", "brotector"],
 		sources: [src.pwStealthPy, src.pwDocs, src.patchright, src.nodriver, src.camoufox, src.cdpSpec, src.mdnUaData, src.easybr],
 		relatedGuides: ["patchright-vs-nodriver-vs-camoufox-antidetect", "connect-playwright-mcp-antidetect-profile", "selenium-browser-fingerprint-detection-fix", "browser-fingerprint-testing-checklist"],
 		copy: {
 			en: {
-				title: "playwright-stealth Guide 2026: Patchright & Fixes",
-				description: "Honest 2026 review of playwright-stealth / playwright_stealth: prototype, Worker & CDP limits vs Patchright, Camoufox and isolated profiles.",
+				title: "playwright-stealth Guide 2027: Patchright & Fixes",
+				description: "Honest 2027 review of playwright-stealth / playwright_stealth: prototype, Worker & CDP limits vs Patchright, Camoufox and isolated profiles.",
 				category: "Automation guides",
 				content: "TL;DR: Legacy JS injection plugins like `playwright-stealth` (`playwright_stealth` on PyPI) still hide basic `navigator.webdriver` flags, but fail modern 2026 checks on prototype lie detection, `Web Worker` parity, Client Hints (`Sec-CH-UA`), and CDP `Runtime.enable`. Verify your exact setup live with our [CreepJS Lie & CDP Detector](/en/tools/creepjs-alternative/), [BrowserScan 8-in-1 Alternative](/en/tools/browserscan-alternative/), and [User Agent Parser](/en/tools/user-agent-parser/).",
 				sections: [
@@ -69,8 +69,8 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "playwright-stealth 2026 评测：局限与 Patchright 替代",
-				description: "深度实测 2026 年 playwright-stealth / playwright_stealth 插件在原型测谎、Worker、Client Hints 与 CDP 层的真实局限，附 Patchright、Camoufox 与隔离环境对比。",
+				title: "playwright-stealth 2027 评测：局限与 Patchright 替代",
+				description: "深度实测 2027 年 playwright-stealth / playwright_stealth 插件在原型测谎、Worker、Client Hints 与 CDP 层的真实局限，附 Patchright、Camoufox 与隔离环境对比。",
 				category: "自动化指南",
 				content: "速答 TL;DR：`playwright-stealth`（Python 包导入名 `playwright_stealth`）仍能遮蔽最表层的 `navigator.webdriver`，但在 2026 年的原型测谎、`Web Worker` 一致性、`Sec-CH-UA` Client Hints 与 CDP `Runtime.enable` 检测面前已频频暴露。建议直接用 [CreepJS 测谎与 CDP 检测](/zh-cn/tools/creepjs-alternative/)、[BrowserScan 8 合 1 替代](/zh-cn/tools/browserscan-alternative/) 和 [UA 解析工具](/zh-cn/tools/user-agent-parser/) 实测你的会话。",
 				sections: [

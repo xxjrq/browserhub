@@ -4,7 +4,7 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 	{
 		slug: "proxy-speed-test",
 		categorySlug: "network-testing",
-		updatedAt: "2026-12-25",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["proxydetect", "dnsleaktest", "ipqualityscore"],
 		relatedGuideSlugs: ["configure-socks5-proxy", "residential-vs-datacenter-proxies", "err-proxy-connection-failed-chrome-fix"],
 		relatedFingerprintSlugs: ["dns", "tls", "webrtc"],
@@ -392,7 +392,7 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 	{
 		slug: "proxy-format-converter",
 		categorySlug: "proxy-detection",
-		updatedAt: "2026-12-25",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["proxydetect", "ipqualityscore", "playwright"],
 		relatedGuideSlugs: ["proxy-format-converter-cidr-checker", "configure-socks5-proxy", "configure-http-proxy"],
 		relatedFingerprintSlugs: ["dns", "webrtc", "timezone"],
@@ -756,7 +756,7 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 	{
 		slug: "my-ip-lookup",
 		categorySlug: "ip-reputation",
-		updatedAt: "2026-12-25",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["browserleaks", "browserscan", "ipqualityscore"],
 		relatedGuideSlugs: ["residential-vs-datacenter-proxies", "webrtc-leak-check", "dns-leak-test-browser-proxy"],
 		relatedFingerprintSlugs: ["webrtc", "timezone", "language"],
@@ -1124,7 +1124,7 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 	{
 		slug: "user-agent-parser",
 		categorySlug: "fingerprint-detection",
-		updatedAt: "2026-12-28",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["creepjs", "browserscan", "pixelscan"],
 		relatedGuideSlugs: ["user-agent-client-hints-check", "selenium-browser-fingerprint-detection-fix", "browser-fingerprint-testing-checklist"],
 		relatedFingerprintSlugs: ["hardware", "workers", "tls"],
@@ -1235,7 +1235,7 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 						answer: "Copy the built-in zero-dependency JavaScript snippet right above to parse browser, version, and OS from any UA string, then enrich it with navigator.userAgentData high-entropy Client Hints when supported."
 					},
 					{
-						question: "How accurate is parsing user agent strings on Chrome in 2026?",
+						question: "How accurate is parsing user agent strings on Chrome in 2027?",
 						answer: "Due to User-Agent reduction, OS and minor Chrome versions are partially frozen in the legacy string. Pair your parsed user agent with Client Hints (Sec-CH-UA) for reliable detection."
 					},
 					{

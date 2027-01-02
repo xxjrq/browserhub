@@ -34,14 +34,14 @@ const src = {
 const specs: BilingualSpec[] = [
 	{
 		slug: "antidetect-browser-for-amazon-ecommerce",
-		date: "2026-12-21",
+		date: "2027-01-02",
 		relatedBrowsers: ["adspower", "multilogin", "gologin", "easybr"],
 		relatedTools: ["browserleaks", "pixelscan", "dnsleaktest"],
 		sources: [src.amazonPolicy, src.adspower, src.multilogin, src.gologin, src.easybr],
 		relatedGuides: ["best-antidetect-browsers-2026", "free-antidetect-browser-quotas-2026", "proxy-format-converter-cidr-checker"],
 		copy: {
 			en: {
-				title: "Antidetect Browsers for Amazon & Ecommerce (2026)",
+				title: "Antidetect Browsers for Amazon & Ecommerce (2027)",
 				description: "Practical guide to choosing an antidetect browser for legitimate multi-store Amazon and ecommerce workflows: isolation, proxies, team roles and backup drills.",
 				category: "Selection guide",
 				content: "Operating multiple authorized ecommerce storefronts—such as separate regional brands or agency-managed seller accounts—requires strict browser, cookie and network isolation. A single accidental cross-login or shared subnet can trigger policy reviews across unrelated stores. This guide explains how to evaluate antidetect browsers for Amazon and marketplace teams without relying on unverified vendor promises.",
@@ -60,7 +60,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "2026 亚马逊与跨境电商多店铺指纹浏览器选型指南",
+				title: "2027 亚马逊与跨境电商多店铺指纹浏览器选型指南",
 				description: "面向合法多品牌与代运营团队，拆解亚马逊及跨境多店铺防关联隔离要点、静态住宅 IP 规范、团队交接与选型对比。",
 				category: "选型指南",
 				content: "合规运营多个品牌店铺或代运营客户店铺时，最怕因误登、串用代理或同一 /24 网段引发连锁审核。本文从平台规则边界出发，梳理跨境电商团队筛选指纹浏览器的 4 层核心标准、代理避坑与交接备份流程。",
@@ -82,7 +82,7 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "antidetect-browser-for-tiktok-facebook-ads",
-		date: "2026-12-21",
+		date: "2027-01-02",
 		relatedBrowsers: ["dolphin-anty", "adspower", "gologin", "easybr"],
 		relatedTools: ["pixelscan", "browserscan", "creepjs"],
 		sources: [src.metaAds, src.tiktokAds, src.dolphin, src.adspower, src.easybr],
@@ -130,7 +130,7 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "antidetect-browser-for-crypto-web3-airdrops",
-		date: "2026-12-21",
+		date: "2027-01-02",
 		relatedBrowsers: ["easybr", "adspower", "gologin", "multilogin"],
 		relatedTools: ["browserleaks", "creepjs", "ublock-origin"],
 		sources: [src.mdnStorage, src.owaspAuth, src.easybr, src.gologin, src.adspower],
@@ -178,15 +178,15 @@ const specs: BilingualSpec[] = [
 	},
 	{
 		slug: "antidetect-browsers-for-linux-and-android",
-		date: "2026-12-21",
+		date: "2027-01-02",
 		relatedBrowsers: ["gologin", "adspower", "geelark", "camoufox", "easybr"],
 		relatedTools: ["playwright", "browserleaks", "creepjs"],
 		sources: [src.chromiumLinux, src.camoufox, src.geelark, src.gologin, src.adspower],
 		relatedGuides: ["antidetect-browser-macos", "browser-font-fingerprint-os-leak-check", "patchright-vs-nodriver-vs-camoufox-antidetect"],
 		copy: {
 			en: {
-				title: "Antidetect Browsers for Linux & Android (2026)",
-				description: "Compare 2026 antidetect options for Linux servers, desktop Linux and Android mobile workflows: native apps, cloud phones, font gaps and containers.",
+				title: "Antidetect Browsers for Linux & Android (2027)",
+				description: "Compare 2027 antidetect options for Linux servers, desktop Linux and Android mobile workflows: native apps, cloud phones, font gaps and containers.",
 				category: "Platform guide",
 				content: "Most antidetect comparisons assume Windows or macOS desktops, leaving Linux engineers and mobile-first marketers guessing. Running isolated environments on Linux introduces font-stack and SwiftShader gaps, while Android requires choosing between mobile web apps and true cloud-phone OS isolation. This guide maps the real 2026 landscape.",
 				sections: [
@@ -204,8 +204,8 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "2026 Linux 与 Android 跨平台指纹浏览器指南",
-				description: "盘点 2026 支持 Linux 桌面、Linux 容器自动化及 Android 真机/云手机环境的指纹方案，拆解字体缺失与 /dev/shm 崩溃排查。",
+				title: "2027 Linux 与 Android 跨平台指纹浏览器指南",
+				description: "盘点 2027 支持 Linux 桌面、Linux 容器自动化及 Android 真机/云手机环境的指纹方案，拆解字体缺失与 /dev/shm 崩溃排查。",
 				category: "平台指南",
 				content: "大多数指纹浏览器榜单只聊 Windows 和 Mac，让 Linux 工程师和移动端运营很难选型。在 Linux 上跑环境容易暴露稀疏字体栈与 SwiftShader 软渲染，而 Android 则要分清「伪装移动 UA」与「真实云手机系统」。本文帮你一次性厘清 2026 跨平台方案。",
 				sections: [

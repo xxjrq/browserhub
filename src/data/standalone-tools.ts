@@ -68,7 +68,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		slug: "webrtc-leak-test",
 		categorySlug: "privacy-testing",
-		updatedAt: "2026-12-28",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["browserleaks", "dnsleaktest", "browserscan"],
 		relatedGuideSlugs: ["webrtc-leak-check", "dns-leak-test-browser-proxy", "configure-socks5-proxy"],
 		relatedFingerprintSlugs: ["webrtc", "dns"],
@@ -340,7 +340,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		slug: "ip-purity-check",
 		categorySlug: "ip-reputation",
-		updatedAt: "2026-12-25",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["ipqualityscore", "proxydetect", "dnsleaktest"],
 		relatedGuideSlugs: ["residential-vs-datacenter-proxies", "configure-socks5-proxy", "proxy-format-converter-cidr-checker"],
 		relatedFingerprintSlugs: ["timezone", "language", "dns"],
@@ -620,7 +620,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		slug: "cookie-converter",
 		categorySlug: "privacy-testing",
-		updatedAt: "2026-12-25",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["playwright", "puppeteer", "browserscan"],
 		relatedGuideSlugs: ["cookie-json-netscape-converter-guide", "browser-profile-storage-isolation-test", "multi-account-best-practices"],
 		relatedFingerprintSlugs: ["storage"],
@@ -884,7 +884,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		slug: "ja4-fingerprint-lookup",
 		categorySlug: "network-fingerprint",
-		updatedAt: "2026-12-25",
+		updatedAt: "2027-01-02",
 		relatedToolSlugs: ["tls-peet", "fingerbank", "curl-cffi"],
 		relatedGuideSlugs: ["ja3-ja4-tls-fingerprint-checker-guide", "cloudflare-turnstile-antidetect-browser-troubleshooting", "patchright-vs-nodriver-vs-camoufox-antidetect"],
 		relatedFingerprintSlugs: ["ja3-ja4", "http-headers"],
@@ -1148,7 +1148,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		"slug": "2fa-authenticator",
 		"categorySlug": "privacy-testing",
-		"updatedAt": "2026-12-28",
+		"updatedAt": "2027-01-02",
 		"relatedToolSlugs": [
 			"browserscan",
 			"browserleaks",
@@ -1543,7 +1543,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		"slug": "dns-leak-test",
 		"categorySlug": "network-testing",
-		"updatedAt": "2026-12-25",
+		"updatedAt": "2027-01-02",
 		"relatedToolSlugs": [
 			"dnsleaktest",
 			"browserleaks",
@@ -1938,7 +1938,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		"slug": "whoer-alternative",
 		"categorySlug": "fingerprint-detection",
-		"updatedAt": "2026-12-25",
+		"updatedAt": "2027-01-02",
 		"relatedToolSlugs": [
 			"browserscan",
 			"pixelscan",
@@ -2313,7 +2313,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		"slug": "iphey-alternative",
 		"categorySlug": "anti-bot-testing",
-		"updatedAt": "2026-12-25",
+		"updatedAt": "2027-01-02",
 		"relatedToolSlugs": [
 			"creepjs",
 			"pixelscan",
@@ -2688,7 +2688,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 	{
 		"slug": "scamalytics-alternative",
 		"categorySlug": "ip-reputation",
-		"updatedAt": "2026-12-25",
+		"updatedAt": "2027-01-02",
 		"relatedToolSlugs": [
 			"ipqualityscore",
 			"proxydetect",
@@ -2775,7 +2775,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 			},
 			"en": {
 				"name": "Scamalytics Alternative",
-				"title": "IPQS & Scamalytics Free Alternative (2026)",
+				"title": "IPQS & Scamalytics Free Alternative (2027)",
 				"eyebrow": "11 Offline DBs · IPQS & Scamalytics Alt",
 				"h1": "IPQualityScore (IPQS) & Scamalytics Free Alternative",
 				"shortDesc": "Check any proxy IPv4/IPv6 against 11 offline DBs for location, datacenter flags, native status, and blocklists.",

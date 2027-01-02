@@ -71,7 +71,7 @@ const articles: BilingualEditorialGuide[] = [
 		relatedGuides: ["chrome-profiles-vs-antidetect-browser", "antidetect-browser-macos", "team-browser-evaluation-checklist", "browser-fingerprint-testing-checklist"],
 		copy: {
 			en: {
-				title: "Best Antidetect Browsers in 2026: A Practical Shortlist",
+				title: "Best Antidetect Browsers in 2027: Shortlist",
 				description: "Compare EasyBR, AdsPower, GoLogin and Multilogin by workflow, platform and trial criteria. An evidence-based shortlist without invented scores or anti-ban promises.",
 				category: "Buying guides",
 				content: "The best antidetect browser is the one that passes your actual isolation, platform, recovery and team requirements. Start with EasyBR, AdsPower, GoLogin and Multilogin as a shortlist to investigate, then run the same small trial on each. This guide compares buying decisions using official documentation checked on October 16, 2026; it does not claim a laboratory winner.",
@@ -85,14 +85,14 @@ const articles: BilingualEditorialGuide[] = [
 					{ heading: "Understand the limits and the commercial relationship", body: "An antidetect browser cannot guarantee account approval, anonymity or immunity from restrictions. Platforms can use account history, business information, network reputation and behavior alongside browser signals. A public fingerprint test is a measurement tool, not a platform's internal decision system. Use dedicated environments within the rules of the services you access.\n\nBrowserHub has a commercial relationship with EasyBR and may benefit when readers choose it. EasyBR is therefore disclosed here as a related product, while the same requirements and trial process apply to every candidate. The shortlist is documentation-based, covers four candidates rather than the entire market, and contains no claim of independent hands-on product testing." }
 				],
 				faq: [
-					{ question: "Which antidetect browser is best in 2026?", answer: "There is no demonstrated universal winner. Shortlist products that meet your platform, storage, automation and team constraints, then compare them using the same isolation and recovery trial. This guide does not assign performance scores." },
+					{ question: "Which antidetect browser is best in 2027?", answer: "There is no demonstrated universal winner. Shortlist products that meet your platform, storage, automation and team constraints, then compare them using the same isolation and recovery trial. This guide does not assign performance scores." },
 					{ question: "Can I start with a free plan?", answer: "A free plan or trial can validate a small workflow, but check its current retention, export, team and API limits on the official site. Do not assume a free allowance includes every feature in a paid plan." },
 					{ question: "Will changing browsers prevent account restrictions?", answer: "No. A browser controls part of the environment. Platform policy, account history, permissions and behavior still matter, and no product can promise that a platform will accept an account." },
 					{ question: "Are these products independently benchmarked here?", answer: "No. This is an original decision guide based on official sources reviewed on October 16, 2026. The recommended trial is a process for readers to run; its results have not been invented or presented as completed testing." }
 				]
 			},
 			"zh-cn": {
-				title: "2026 指纹浏览器怎么选：四款候选与实用对比",
+				title: "2027 指纹浏览器怎么选：四款候选与实用对比",
 				description: "从平台、环境隔离、迁移恢复、团队与自动化要求比较 EasyBR、AdsPower、GoLogin、Multilogin，提供有官方来源的选型矩阵与试用流程。",
 				category: "选型指南",
 				content: "适合你的指纹浏览器，应当先满足实际的平台、隔离、恢复与协作要求，再比较价格。可以把 EasyBR、AdsPower、GoLogin、Multilogin 放进候选清单，用同一套小规模流程验证。本篇依据 2026 年 10 月 16 日核对的官方资料提供决策方法，没有虚构实测成绩、排名或防封保障。",
@@ -106,7 +106,7 @@ const articles: BilingualEditorialGuide[] = [
 					{ heading: "理解能力边界与本站商业关系", body: "指纹浏览器不能保证账号获批、匿名或不被限制。平台除了浏览器信号，还可能考虑账号历史、业务资料、网络信誉和操作行为。公开指纹检测只能展示它测到的维度，并不是目标平台内部风控系统的镜像。使用环境管理工具时仍应遵守所访问服务的规则。\n\nBrowserHub 与 EasyBR 存在商业关系，读者选择 EasyBR 可能让本站受益，因此在此披露。EasyBR 和其他候选都需要接受相同需求清单与试用流程。本篇只覆盖四款候选，是依据公开官方资料编写的原创决策指南，不代表独立上机评测，也不声称覆盖了市场所有产品。" }
 				],
 				faq: [
-					{ question: "2026 年哪款指纹浏览器最好？", answer: "没有本篇能够证明的通用冠军。先筛选符合系统、存储、自动化和团队要求的产品，再按同一隔离与恢复流程试用。本文不提供虚构的性能评分。" },
+					{ question: "2027 年哪款指纹浏览器最好？", answer: "没有本篇能够证明的通用冠军。先筛选符合系统、存储、自动化和团队要求的产品，再按同一隔离与恢复流程试用。本文不提供虚构的性能评分。" },
 					{ question: "可以从免费版开始吗？", answer: "可以用当前免费版或试用计划验证小规模流程，但要去官网确认保留、导出、协作和 API 限制，不能默认免费额度包含全部付费能力。" },
 					{ question: "换指纹浏览器能保证不被限制吗？", answer: "不能。浏览器只控制环境的一部分，平台规则、账号历史、业务权限和行为依然影响结果。任何工具都无法保证平台接受某个账号。" },
 					{ question: "这里做过独立上机评测吗？", answer: "没有。本篇依据 2026 年 10 月 16 日核对的官方来源编写。文中的试用步骤供读者执行，没有把未做的测试写成事实。" }
@@ -477,7 +477,7 @@ const articles: BilingualEditorialGuide[] = [
 export const editorialGuides: EditorialGuide[] = articles.map(article => ({
 	...article.copy["zh-cn"],
 	slug: article.slug,
-	date: "2026-10-16",
+	date: "2027-01-02",
 	sourcePath: `src/data/editorial-guides.ts#${article.slug}`,
 	availableLocales: ["zh-cn", "en"],
 	relatedBrowsers: article.relatedBrowsers,

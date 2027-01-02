@@ -7,6 +7,7 @@ import { localizedGuideCopy } from "@/data/guide-translations";
 import { fingerprintCategoryLabel, fingerprintSignalSummary } from "@/data/fingerprint-sections";
 import { infoDescription } from "@/data/info-sections";
 import { resourceHubCopy } from "@/data/resource-hub";
+import { ptCompareDeep2027 } from "@/data/pt-compare-deep-2027";
 
 import { locales, localeMeta, localePath, contentLocales, contentPath, t, type Locale } from "./locale-ui";
 export * from "./locale-ui";
@@ -59,10 +60,12 @@ export function pageMeta(locale: Locale, path: string) {
 			guides: [labels.guides, labels.guideIntro],
 			compare: [
 				locale === "en"
-					? "Multi Account Browser Comparison (2026)"
+					? "Multi Account Browser Comparison (2027)"
 					: locale === "zh-cn"
-						? "多账号指纹浏览器对比：免费额度与防关联"
-						: labels.compare,
+						? "多账号指纹浏览器对比：免费额度与防关联 (2027)"
+						: locale === "pt"
+							? "Comparar Navegador Antidetect & Multilogin (2027)"
+							: labels.compare,
 				labels.compareIntro
 			],
 			about: [labels.about, infoDescription("about", locale)],
@@ -82,14 +85,17 @@ export function pageMeta(locale: Locale, path: string) {
 	const name = resource && "name" in resource ? resource.name : resource && "title" in resource ? resource.title : slug;
 	const section = names[kind] ?? labels.homeTitle;
 	if (kind === "compare" && resource && "browsers" in resource) {
+		if (locale === "pt" && ptCompareDeep2027[slug]) {
+			return { title: ptCompareDeep2027[slug].title, description: ptCompareDeep2027[slug].description };
+		}
 		const a = browsers.find(browser => browser.slug === resource.browsers[0]) ?? browsers[0];
 		const b = browsers.find(browser => browser.slug === resource.browsers[1]) ?? browsers[1];
 		const comparison = comparisonCopy(locale, a, b);
-		const enPair = `${a.name} vs ${b.name} (2026): Specs & Pricing`;
+		const enPair = `${a.name} vs ${b.name} (2027): Specs & Pricing`;
 		const title = locale === "en"
-			? (enPair.length <= 54 ? enPair : `${a.name} vs ${b.name} (2026)`)
+			? (enPair.length <= 49 ? enPair : `${a.name} vs ${b.name} (2027)`)
 			: locale === "zh-cn"
-				? `${a.name} vs ${b.name}：功能与价格对比`
+				? `${a.name} vs ${b.name}：功能与价格对比 (2027)`
 				: `${a.name} vs ${b.name} — ${labels.compare}`;
 		return { title, description: comparison.overview };
 	}
@@ -105,9 +111,9 @@ export function pageMeta(locale: Locale, path: string) {
 	if (kind === "browsers") {
 		if (slug === "multilogin") {
 			return {
-				title: locale === "en" ? "Multilogin Browser Review & Pricing (2026)" : locale === "zh-cn" ? "Multilogin 浏览器评测、价格与免费替代 (2026)" : `${name} | ${section}`,
+				title: locale === "en" ? "Multilogin Browser Review & Pricing (2027)" : locale === "zh-cn" ? "Multilogin 浏览器评测、价格与免费替代 (2027)" : `${name} | ${section}`,
 				description: locale === "en"
-					? "Multilogin browser 2026 review: Mimic/Stealthfox engines, proxy support, pricing snapshot, automation API, and free anti-detect browser alternatives."
+					? "Multilogin browser 2027 review: Mimic/Stealthfox engines, proxy support, pricing snapshot, automation API, and free anti-detect browser alternatives."
 					: resource && "description" in resource ? localizedResourceDescription(locale, kind, resource) : `${name} — ${section}. ${labels.sourceNote}`
 			};
 		}
