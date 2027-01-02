@@ -394,7 +394,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "Chromium BoringSSL JA3/JA4 与 WebRTC 泄漏架构",
+				title: "BoringSSL JA3/JA4 与 WebRTC 架构",
 				description: "从 third_party/boringssl/、ssl_client_socket_impl.cc、net/spdy/ 与 third_party/webrtc/ 拆解 TLS/JA4、HTTP/2 与 WebRTC 泄漏原理。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：传输层指纹发生在任何 JS 执行之前——TLS 握手由 `third_party/boringssl/` 与 `net/socket/ssl_client_socket_impl.cc` 决定，HTTP/2 帧由 `net/spdy/` 生成，UDP STUN 穿透由 `third_party/webrtc/` 发起。可用[WebRTC 泄漏检测](/zh-cn/tools/webrtc-leak-test/)与[DNS 泄漏检测](/zh-cn/tools/dns-leak-test/)现场实测。",

@@ -13,6 +13,7 @@ import { infoFaq } from "@/data/info-sections";
 import { ResourceHubPage } from "@/components/resource-hub-page";
 import { resourceHubCopy } from "@/data/resource-hub";
 import { easybrPtFreeUrl, ptCompareDeep2027, ptCompareDeepSlugs } from "@/data/pt-compare-deep-2027";
+import { easybrEnFreeUrl, ruCompareDeep2027, ruCompareDeepSlugs } from "@/data/ru-compare-deep-2027";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -76,18 +77,19 @@ function jsonLd(locale: Locale, path: string, title: string, description: string
 		const copy = comparisonCopy(locale, a, b);
 		const questions = comparisonFaq(locale, a, b, copy);
 		// Comparison pages inherit freshness from the browsers they cover, bumped on 2027 editorial refresh.
-		if (locale === "pt" && ptCompareDeep2027[item.slug]) {
-			graph[0].dateModified = ptCompareDeep2027[item.slug].updatedAt;
+		const regionalDeep = locale === "pt" ? ptCompareDeep2027[item.slug] : locale === "ru" ? ruCompareDeep2027[item.slug] : undefined;
+		if (regionalDeep) {
+			graph[0].dateModified = regionalDeep.updatedAt;
 		} else if (!graph[0].dateModified || graph[0].dateModified < "2027-01-02") {
 			graph[0].dateModified = "2027-01-02";
 		}
 		graph.push({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: [a, b].map((browser, index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "SoftwareApplication", name: browser.name, operatingSystem: browser.platforms.join(", "), applicationCategory: "WebApplication", url: browser.website } })) });
-		const ptDeepFaq = locale === "pt" ? (ptCompareDeep2027[item.slug]?.faq ?? []) : [];
+		const regionalDeepFaq = regionalDeep?.faq ?? [];
 		graph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
 			{ "@type": "Question", name: questions[0], acceptedAnswer: { "@type": "Answer", text: copy.verdict } },
 			{ "@type": "Question", name: questions[1], acceptedAnswer: { "@type": "Answer", text: copy.source } },
 			{ "@type": "Question", name: questions[2], acceptedAnswer: { "@type": "Answer", text: comparisonApiAnswer(locale, a, b) } },
-			...ptDeepFaq.map(row => ({ "@type": "Question", name: row.question, acceptedAnswer: { "@type": "Answer", text: row.answer } }))
+			...regionalDeepFaq.map(row => ({ "@type": "Question", name: row.question, acceptedAnswer: { "@type": "Answer", text: row.answer } }))
 		] });
 	}
 	if (item && "content" in item) {
@@ -195,7 +197,7 @@ function Home({ locale }: { locale: Locale }) {
 	const homeGuides = coreGuideSlugs.map(slug => guides.find(guide => guide.slug === slug)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 	const featured = browserDisplay(browsers.find(item => item.featured) ?? browsers[0], locale);
 	const featuredRest = browsers.filter(b => b.slug !== featured.slug && ["gologin", "adspower", "multilogin"].includes(b.slug)).slice(0, 3).map(b => browserDisplay(b, locale));
-	const hotCompareSlugs = locale === "pt"
+	const hotCompareSlugs = locale === "pt" || locale === "ru"
 		? ["adspower-vs-multilogin", "gologin-vs-dolphin-anty", "incogniton-vs-gologin", "adspower-vs-gologin", "gologin-vs-multilogin", "easybr-vs-adspower"]
 		: ["adspower-vs-gologin", "gologin-vs-multilogin", "adspower-vs-multilogin", "dolphin-anty-vs-octo-browser", "camoufox-vs-gologin", "easybr-vs-adspower"];
 	const hotComparisons = hotCompareSlugs.map(slug => comparisons.find(c => c.slug === slug)).filter((c): c is (typeof comparisons)[number] => Boolean(c));
@@ -292,6 +294,15 @@ function Home({ locale }: { locale: Locale }) {
 						</Link>;
 					})}
 				</div>
+				{locale === "ru" && (
+					<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/[0.04] p-4 text-xs [overflow-wrap:anywhere]">
+						<p className="min-w-0 flex-1 leading-6 text-muted-foreground">Хотите проверить прокси и утечки до выбора браузера? Откройте бесплатную лабораторию 8-в-1 или оцените альтернативу с бесплатными профилями (связанный продукт: EasyBR).</p>
+						<div className="flex flex-wrap gap-2">
+							<Link href={localePath("ru", "tools/browserscan-alternative")} className="inline-flex items-center gap-1 rounded-lg border border-primary/40 bg-card px-3 py-1.5 font-semibold text-primary hover:bg-primary/10">BrowserScan Alternative<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+							<a href={easybrEnFreeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 font-semibold hover:border-primary/40">EasyBR (бесплатные профили)<ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+						</div>
+					</div>
+				)}
 				{locale === "pt" && (
 					<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/[0.04] p-4 text-xs [overflow-wrap:anywhere]">
 						<p className="min-w-0 flex-1 leading-6 text-muted-foreground">Quer testar proxy e multilogin antes de escolher? Valide seu perfil no laboratório 8-em-1 grátis ou conheça uma alternativa de navegador antidetect gratuito (produto relacionado: EasyBR).</p>
@@ -448,7 +459,35 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 			<p className="mt-3 text-xs leading-5 text-muted-foreground">Preços variam conforme perfis e assentos — consulte os planos oficiais de cada marca. Valide sempre seu proxy em <Link href={localePath("pt", "tools/browserscan-alternative")} className="font-medium text-primary underline underline-offset-4">BrowserScan Alternative</Link>. EasyBR é produto relacionado ao BrowserHub.</p>
 		</section>
 	) : null;
-	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{ptCompareFeatured}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div>{compareExtras}</Shell>;
+	const ruCompareFeatured = kind === "compare" && locale === "ru" ? (
+		<section className="mb-8 rounded-xl border border-primary/30 bg-primary/[0.04] p-5 [overflow-wrap:anywhere]">
+			<div className="flex flex-wrap items-center justify-between gap-3">
+				<div>
+					<p className="eyebrow text-primary">Сравнения · 2027</p>
+					<h2 className="mt-1 text-lg font-semibold">Ключевые сравнения антидетект-браузеров</h2>
+				</div>
+				<a href={easybrEnFreeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/40 bg-card px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10">
+					EasyBR: бесплатный тест
+					<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+				</a>
+			</div>
+			<div className="mt-4 grid gap-3 md:grid-cols-3">
+				{ruCompareDeepSlugs.map(deepSlug => {
+					const entry = ruCompareDeep2027[deepSlug];
+					return (
+						<Link key={deepSlug} href={localePath("ru", `compare/${deepSlug}`)} className="group flex min-w-0 flex-col rounded-lg border bg-card p-4 transition-colors hover:border-primary/50">
+							<h3 className="text-sm font-semibold group-hover:text-primary">{entry.title}</h3>
+							<p className="mt-1.5 flex-1 text-xs leading-5 text-muted-foreground">{entry.description}</p>
+							<span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">Открыть обзор<ArrowRight className="h-3 w-3" aria-hidden="true" /></span>
+						</Link>
+					);
+				})}
+			</div>
+			<p className="mt-3 text-xs leading-5 text-muted-foreground">Условия и цены зависят от числа профилей — проверяйте актуальные тарифы на официальном сайте. Проверьте прокси в <Link href={localePath("ru", "tools/browserscan-alternative")} className="font-medium text-primary underline underline-offset-4">BrowserScan Alternative</Link>. EasyBR — связанный с BrowserHub продукт.</p>
+		</section>
+	) : null;
+	const regionalCompareFeatured = ptCompareFeatured ?? ruCompareFeatured;
+	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{regionalCompareFeatured}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div>{compareExtras}</Shell>;
 }
 
 function InfoRoute({ locale, kind }: { locale: Locale; kind: "about" | "contact" | "privacy" }) {
@@ -573,27 +612,52 @@ function Detail({ locale, kind, item: rawItem }: { locale: Locale; kind: Localiz
 			{ q: questions[4], a: comparisonIsolationAnswer(locale) }
 		];
 		const ptDeep = locale === "pt" ? ptCompareDeep2027[item.slug] : undefined;
+		const ruDeep = locale === "ru" ? ruCompareDeep2027[item.slug] : undefined;
+		const regionalDeep = ptDeep ?? ruDeep;
+		const deepUi = locale === "ru"
+			? {
+				criterion: "Критерий",
+				browserscanCta: "Проверить в BrowserScan Alternative",
+				dnsCta: "Тест утечек DNS",
+				webrtcCta: "Тест утечек WebRTC",
+				easybrCta: "EasyBR: бесплатные профили",
+				easybrUrl: easybrEnFreeUrl,
+				disclosure: "Раскрытие: EasyBR является связанным с BrowserHub продуктом. Цены конкурентов уточняйте напрямую — проверяйте актуальные тарифы на официальном сайте.",
+				faqTitle: "Частые вопросы (2027)",
+				dataAttr: { "data-ru-compare-deep": ruDeep?.slug }
+			}
+			: {
+				criterion: "Critério",
+				browserscanCta: "Testar no BrowserScan Alternative",
+				dnsCta: "Teste de vazamento DNS",
+				webrtcCta: "Teste de vazamento WebRTC",
+				easybrCta: "EasyBR: navegador antidetect grátis",
+				easybrUrl: easybrPtFreeUrl,
+				disclosure: "Divulgação: o EasyBR é um produto relacionado ao BrowserHub. Todos os preços de concorrentes exigem verificação direta — consulte os planos oficiais.",
+				faqTitle: "Perguntas frequentes no Brasil (2027)",
+				dataAttr: { "data-pt-compare-deep": ptDeep?.slug }
+			};
 		const pitfallsHeading = { "zh-cn": "常见误区", en: "Common pitfalls", ja: "よくある誤り", ko: "흔한 실수", es: "Errores comunes", pt: "Erros comuns", ru: "Частые ошибки" }[locale];
 		return <Shell locale={locale} path={path} related={relatedSlot}><article className="mx-auto max-w-6xl [overflow-wrap:anywhere]">
-			<header className="mb-10"><div className="flex flex-wrap items-center gap-4"><ResourceIcon name={a.name} src={a.icon} website={a.website} size={52} /><span className="text-2xl font-semibold">{a.name}</span><span className="rounded-full border px-3 py-1 font-mono text-sm text-muted-foreground">vs</span><ResourceIcon name={b.name} src={b.icon} website={b.website} size={52} /><span className="text-2xl font-semibold">{b.name}</span></div><h1 className="mt-7 text-3xl font-semibold tracking-tight sm:text-4xl">{a.name} vs {b.name}</h1><p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground">{ptDeep ? ptDeep.description : copy.overview}</p></header>
-			<section className="mb-8 rounded-xl border border-primary/30 bg-primary/[0.04] p-6"><p className="eyebrow text-primary">Verdict</p><p className="mt-3 leading-8 text-muted-foreground">{ptDeep ? ptDeep.tldr : copy.verdict}</p></section>
-			{ptDeep && (
-				<section className="mb-10 space-y-6 rounded-xl border border-primary/30 bg-card p-6 [overflow-wrap:anywhere]" data-pt-compare-deep={ptDeep.slug}>
+			<header className="mb-10"><div className="flex flex-wrap items-center gap-4"><ResourceIcon name={a.name} src={a.icon} website={a.website} size={52} /><span className="text-2xl font-semibold">{a.name}</span><span className="rounded-full border px-3 py-1 font-mono text-sm text-muted-foreground">vs</span><ResourceIcon name={b.name} src={b.icon} website={b.website} size={52} /><span className="text-2xl font-semibold">{b.name}</span></div><h1 className="mt-7 text-3xl font-semibold tracking-tight sm:text-4xl">{a.name} vs {b.name}</h1><p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground">{regionalDeep ? regionalDeep.description : copy.overview}</p></header>
+			<section className="mb-8 rounded-xl border border-primary/30 bg-primary/[0.04] p-6"><p className="eyebrow text-primary">Verdict</p><p className="mt-3 leading-8 text-muted-foreground">{regionalDeep ? regionalDeep.tldr : copy.verdict}</p></section>
+			{regionalDeep && (
+				<section className="mb-10 space-y-6 rounded-xl border border-primary/30 bg-card p-6 [overflow-wrap:anywhere]" {...deepUi.dataAttr}>
 					<div>
-						<p className="eyebrow text-primary">{ptDeep.eyebrow}</p>
-						<h2 className="mt-1.5 text-xl font-semibold">{ptDeep.heading}</h2>
+						<p className="eyebrow text-primary">{regionalDeep.eyebrow}</p>
+						<h2 className="mt-1.5 text-xl font-semibold">{regionalDeep.heading}</h2>
 					</div>
 					<div className="overflow-x-auto rounded-lg border">
 						<table className="w-full min-w-[540px] text-sm">
 							<thead>
 								<tr className="border-b bg-muted/50 text-left">
-									<th className="p-3.5">Critério</th>
-									<th className="p-3.5">{ptDeep.leftLabel}</th>
-									<th className="p-3.5">{ptDeep.rightLabel}</th>
+									<th className="p-3.5">{deepUi.criterion}</th>
+									<th className="p-3.5">{regionalDeep.leftLabel}</th>
+									<th className="p-3.5">{regionalDeep.rightLabel}</th>
 								</tr>
 							</thead>
 							<tbody>
-								{ptDeep.rows.map(row => (
+								{regionalDeep.rows.map(row => (
 									<tr key={row.criterion} className="border-b last:border-0">
 										<td className="p-3.5 font-medium text-muted-foreground">{row.criterion}</td>
 										<td className="p-3.5">{row.left}</td>
@@ -604,7 +668,7 @@ function Detail({ locale, kind, item: rawItem }: { locale: Locale; kind: Localiz
 						</table>
 					</div>
 					<div className="space-y-5">
-						{ptDeep.sections.map(sec => (
+						{regionalDeep.sections.map(sec => (
 							<div key={sec.heading}>
 								<h3 className="text-base font-semibold">{sec.heading}</h3>
 								<p className="mt-2 text-sm leading-7 text-muted-foreground">{sec.body}</p>
@@ -612,16 +676,16 @@ function Detail({ locale, kind, item: rawItem }: { locale: Locale; kind: Localiz
 						))}
 					</div>
 					<div className="flex flex-wrap gap-2 border-t pt-4">
-						<Link href={localePath("pt", "tools/browserscan-alternative")} className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/[0.06] px-3.5 py-2 text-xs font-semibold text-primary hover:bg-primary/10">Testar no BrowserScan Alternative<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
-						<Link href={localePath("pt", "tools/dns-leak-test")} className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3.5 py-2 text-xs font-medium hover:border-primary/40">Teste de vazamento DNS</Link>
-						<Link href={localePath("pt", "tools/webrtc-leak-test")} className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3.5 py-2 text-xs font-medium hover:border-primary/40">Teste de vazamento WebRTC</Link>
-						<a href={easybrPtFreeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-background px-3.5 py-2 text-xs font-semibold hover:border-primary">EasyBR: navegador antidetect grátis<ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+						<Link href={localePath(locale, "tools/browserscan-alternative")} className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/[0.06] px-3.5 py-2 text-xs font-semibold text-primary hover:bg-primary/10">{deepUi.browserscanCta}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+						<Link href={localePath(locale, "tools/dns-leak-test")} className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3.5 py-2 text-xs font-medium hover:border-primary/40">{deepUi.dnsCta}</Link>
+						<Link href={localePath(locale, "tools/webrtc-leak-test")} className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-3.5 py-2 text-xs font-medium hover:border-primary/40">{deepUi.webrtcCta}</Link>
+						<a href={deepUi.easybrUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-background px-3.5 py-2 text-xs font-semibold hover:border-primary">{deepUi.easybrCta}<ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
 					</div>
-					<p className="text-xs leading-5 text-muted-foreground">Divulgação: o EasyBR é um produto relacionado ao BrowserHub. Todos os preços de concorrentes exigem verificação direta — consulte os planos oficiais.</p>
+					<p className="text-xs leading-5 text-muted-foreground">{deepUi.disclosure}</p>
 					<div className="space-y-3 border-t pt-4">
-						<h3 className="text-base font-semibold">Perguntas frequentes no Brasil (2027)</h3>
+						<h3 className="text-base font-semibold">{deepUi.faqTitle}</h3>
 						<dl className="divide-y">
-							{ptDeep.faq.map(row => (
+							{regionalDeep.faq.map(row => (
 								<div key={row.question} className="py-3">
 									<dt className="text-sm font-semibold">{row.question}</dt>
 									<dd className="mt-1.5 text-sm leading-6 text-muted-foreground">{row.answer}</dd>
@@ -651,7 +715,7 @@ function Detail({ locale, kind, item: rawItem }: { locale: Locale; kind: Localiz
 				<ul className="mt-4 space-y-3">{comparisonPitfalls(locale).map(pitfall => <li key={pitfall} className="flex items-start gap-2.5 text-sm leading-7 text-muted-foreground"><Minus className="mt-1 h-3.5 w-3.5 shrink-0 text-muted-foreground/50" aria-hidden="true" /><span>{pitfall}</span></li>)}</ul>
 			</section>
 			<section className="mt-10"><h2 className="text-xl font-semibold">{copy.faq}</h2><div className="mt-4 space-y-3">{faq.map(entry => <Card key={entry.q}><CardHeader><CardTitle className="text-base">{entry.q}</CardTitle></CardHeader><CardContent><p className="text-sm leading-7 text-muted-foreground">{entry.a}</p></CardContent></Card>)}</div></section>
-			<p className="mt-10 border-t pt-5 text-xs leading-6 text-muted-foreground">{copy.source} · {labels.updated} {ptDeep ? ptDeep.updatedAt : "2027-01-02"}</p>
+			<p className="mt-10 border-t pt-5 text-xs leading-6 text-muted-foreground">{copy.source} · {labels.updated} {regionalDeep ? regionalDeep.updatedAt : "2027-01-02"}</p>
 		</article></Shell>;
 	}
 	notFound();

@@ -309,7 +309,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "Chrome 报错 ERR_PROXY_CONNECTION_FAILED 分层排查",
+				title: "ERR_PROXY_CONNECTION_FAILED 排查",
 				description: "按错误码快速定位并修复 Chrome / Playwright 中常见的 ERR_PROXY_CONNECTION_FAILED、ERR_SOCKS_CONNECTION_FAILED 与 ERR_TUNNEL_CONNECTION_FAILED。",
 				category: "排查指南",
 				content: "Chrome 报代理错误时，盲目重启网络或换节点往往效率很低。不同错误码精确对应 TCP 不可达、SOCKS 握手认证失败或 HTTPS CONNECT 隧道被拒三个不同层级。本文用 curl -v 与分层排查表帮你几分钟定位根因。",
@@ -318,7 +318,7 @@ const specs: BilingualSpec[] = [
 					{ heading: "优先排查系统代理残留", body: "异常退出 Clash、Charles、Fiddler 或某些 VPN 后，操作系统可能仍保留 127.0.0.1 代理设置，导致所有浏览器报 -130。先检查系统网络设置并确认直连测试是否正常。" },
 					{ heading: "用 curl -v 绕过浏览器快速定界", body: "在终端直接验证代理端点：\n\n```bash\ncurl -v --max-time 10 -x http://user:pass@HOST:PORT https://api.ipify.org\ncurl -v --max-time 10 --socks5-hostname HOST:PORT https://api.ipify.org\n```\n\n如果 curl 返回超时或 HTTP 407，说明问题在上游代理（账密错误、流量耗尽或白名单未加），并非浏览器问题。" },
 					{ heading: "排查 SOCKS5 账密特殊字符与 Chrome 限制", body: "密码含 `@`、`:`、`#` 时必须 URL 编码。此外原生 Chrome `--proxy-server` 不支持内联 SOCKS5 账密，需改用本地无认证中转或指纹浏览器原生代理模块。" },
-					{ heading: "Playwright 与容器环境常见坑", body: "Playwright 建议把 `server`、`username`、`password` 分字段传入 `proxy` 对象；在 Docker 中运行还需检查出站端口防火墙与容器 DNS。" },
+					{ heading: "Playwright 与容器环境常见坑", body: "Playwright 建议把 `server`、`username`、`password` 分字段传入 `proxy` 对象；在 Docker 中运行还需检查出站端口防火墙与容器 DNS。若容器通过宿主机代理网关转发流量，务必确认监听地址绑定在正确的桥接网卡而不是仅限 `127.0.0.1`，并核查环境变量 `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` 是否把目标域名意外绕过。对于带密码的 SOCKS5 节点，优先使用支持本地中转或原生鉴权的客户端，避免在自动化启动日志中明文打印代理凭据。" },
 					{ heading: "修复后三步回测", body: "页面恢复访问后，顺手复核出口 IP、WebRTC 是否泄漏真实公网地址以及 DNS 解析位置是否一致。若你是为 Playwright 或团队批量环境排错，还建议将 `curl -v --max-time 10` 的验证命令写成上线前冒烟脚本，自动捕获超时、HTTP 407 鉴权失败与 TLS 握手中断。记录每次故障的错误码（-130、-120 或 -111）和上游响应头，可以在联系代理服务商或排查公司防火墙策略时节省大量来回沟通时间。" }
 				],
 				faq: [
@@ -357,14 +357,14 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "指纹浏览器 Cloudflare Turnstile 循环验证 6 层排查清单",
+				title: "Cloudflare Turnstile 循环验证排查",
 				description: "从 IP 信誉、时区语言、WebRTC/DNS 泄漏、随机噪点副作用、OS/GPU 矛盾到 TLS 降级，逐层排查 Turnstile 转圈不通过。",
 				category: "排查指南",
 				content: "在指纹浏览器中遇到 Cloudflare Turnstile 无限转圈或反复弹验证，极少是由单一开关导致的。验证机制会综合评估网络信誉、TLS/HTTP2、系统特征一致性与自动化残留。按下面 6 层逐一核对，能避免盲目改参数。",
 				sections: [
 					{ heading: "第 1 层：IP 信誉与 /24 C 段密度", body: "机房 IP、被高频滥用的共享住宅池以及拥挤的 /24 网段，即使在原生 Chrome 里也会频繁触发验证。排查前先用干净基线网络做对照测试。" },
 					{ heading: "第 2 层：时区、语言与地理位置打架", body: "代理出口在美东，而 `Intl` 时区还是 `Asia/Shanghai` 或 `navigator.languages` 首位仍是 `zh-CN`，会形成明显跨层矛盾。应让时区、语言与可选经纬度和出口地区保持合理一致。" },
-					{ heading: "第 3 层：WebRTC 与 DNS 旁路泄漏", body: "HTTP 走了代理但 WebRTC STUN 或 DNS 查询绕过代理暴露真实宽带地区，是反复触发校验的常见盲区。用本站 WebRTC 工具即可快速排查。" },
+					{ heading: "第 3 层：WebRTC 与 DNS 旁路泄漏", body: "HTTP 走了代理但 WebRTC STUN 或 DNS 查询绕过代理暴露真实宽带地区，是反复触发校验的常见盲区。用本站 WebRTC 工具与 DNS 泄漏检测页即可快速排查：在双栈家庭或办公网络下，尤其要检查原生 IPv6 流量是否绕过仅配置了 IPv4 的代理通道，以及 Chrome 是否启用了 `socks5h://` 或 `--host-resolver-rules` 将域名解析放到远端代理执行。" },
 					{ heading: "第 4 层：随机噪点插件的副作用", body: "部分扩展在每次读取 Canvas 或 AudioContext 时随机加噪，导致连画两次哈希完全不同。真实硬件在同一会话里应保持稳定输出，异常抖动反而更容易被标记。建议用本站指纹诊断工具箱中的「双次渲染哈希」实测当前环境：如果连续点击两次重新检测出现不同的 8 位十六进制值，说明浏览器存在动态随机加噪干扰。对于长期运营的重要账号，相比盲目追求「每次刷新都变」，保持单环境内硬件特征稳定且与其他环境合理隔离往往更符合真实设备行为。" },
 					{ heading: "第 5 层：OS、GPU 与字体栈矛盾", body: "UA 写 Windows，WebGL 却暴露 `Apple M2` 或 `SwiftShader`，或者字体列表暴露 Linux 标志字体，都属于典型的跨信号穿帮。可用本地工具箱联合核验。此外，在无头 Docker 或云主机上运行 Playwright 时，要特别检查 `navigator.platform`、`sec-ch-ua-platform` 高熵头、`UNMASKED_RENDERER_WEBGL` 以及标志字体命中结果是否指向同一个操作系统；只要其中一项露馅，就可能引发反复的 Cloudflare 挑战循环。" },
 					{ heading: "第 6 层：自动化标志与 TLS 降级", body: "检查 `navigator.webdriver` 与 JA4 是否从 TLS 1.3 + `h2` 被代理降级为 TLS 1.2 / `h1`。遇到需要人工完成的验证码或安全校验时，应交由人工确认通过。整个排查过程建议坚持「每次只改一个变量」的原则：先验证干净网络基线，再核对时区语言、WebRTC 与 DNS 旁路，最后再检查 Canvas/Audio 双次渲染稳定性和 OS/GPU/字体一致性。把每轮修改前后的检测快照留存下来，才能准确判断到底是哪一项矛盾引发了循环挑战，而不是盲目叠加各种来源不明的随机插件。" }
@@ -407,7 +407,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "Camoufox vs Patchright vs nodriver 对比 (2027)",
+				title: "Camoufox vs Patchright (2027)",
 				description: "2027 横向对比 Camoufox vs Patchright vs nodriver、curl-impersonate 与 Brotector 检出点，附可复制检测命令与在线测谎入口。",
 				category: "自动化指南",
 				content: "2026 年做反检测自动化选型时，开发者高频比较 Camoufox vs Patchright vs nodriver（以及请求层的 curl-impersonate 与检测基准 Brotector）。可直接在待测环境打开[CreepJS 测谎与 CDP 检测](/zh-cn/tools/creepjs-alternative/)、[BrowserScan 8 合 1 替代](/zh-cn/tools/browserscan-alternative/)与[JA4 / TLS 指纹解码](/zh-cn/tools/ja4-fingerprint-lookup/)实时验收。",

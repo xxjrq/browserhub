@@ -3,6 +3,7 @@ import { llmsLocaleCopy } from "@/data/llms-locale-copy";
 import { infoDescription, infoFaq } from "@/data/info-sections";
 import { resourceHubCopy } from "@/data/resource-hub";
 import { ptCompareDeep2027 } from "@/data/pt-compare-deep-2027";
+import { ruCompareDeep2027 } from "@/data/ru-compare-deep-2027";
 import { localizedGuideCopy } from "@/data/guide-translations";
 import { browsers, comparisons, guides, technologies, tools } from "@/data/resources";
 import { standaloneTools } from "@/data/standalone-tools";
@@ -89,8 +90,8 @@ function technologyEntry(locale: Locale, technology: (typeof technologies)[numbe
 function comparisonEntry(locale: Locale, comparison: (typeof comparisons)[number]) {
 	const a = browsers.find(browser => browser.slug === comparison.browsers[0]) ?? browsers[0];
 	const b = browsers.find(browser => browser.slug === comparison.browsers[1]) ?? browsers[1];
-	const ptDeep = locale === "pt" ? ptCompareDeep2027[comparison.slug] : undefined;
-	return `- [${ptDeep ? ptDeep.title : comparison.title}](${link(locale, `compare/${comparison.slug}`)}) — ${ptDeep ? ptDeep.description : comparisonCopy(locale, a, b).overview}`;
+	const regionalDeep = locale === "pt" ? ptCompareDeep2027[comparison.slug] : locale === "ru" ? ruCompareDeep2027[comparison.slug] : undefined;
+	return `- [${regionalDeep ? regionalDeep.title : comparison.title}](${link(locale, `compare/${comparison.slug}`)}) — ${regionalDeep ? regionalDeep.description : comparisonCopy(locale, a, b).overview}`;
 }
 
 function guideEntry(locale: Locale, guide: (typeof guides)[number]) {

@@ -312,7 +312,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "puppeteer-extra-plugin-stealth 2027 原理与演进",
+				title: "puppeteer-stealth 2027 原理",
 				description: "客观拆解 puppeteer-extra-plugin-stealth evasion 机制、旧版 headless 与原型链补丁失效原因，及向 Patchright 与隔离环境迁移的规范路径。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：`puppeteer-extra-plugin-stealth` 仍具学习参考价值，但它在 2026 年的纯 JS 注入方案无法消除 CDP `Runtime.enable`、原型描述符校验与 Worker 漂移。建议直接在[CreepJS 测谎替代](/zh-cn/tools/creepjs-alternative/)实测，并搭配[playwright-stealth 2026 评测](/zh-cn/guides/playwright-stealth-guide-2026/)对比演进路线。",
@@ -390,7 +390,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "Chromium HTTP/2 与 HTTP/3 QUIC 传输层特征解析",
+				title: "Chromium HTTP/2 与 QUIC 特征",
 				description: "深入 net/spdy/ HTTP/2 SETTINGS 帧与 net/third_party/quiche/ QUIC 特性，修正只看 TLS JA3 而忽略帧顺序与伪头部的旧误区。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：传输层识别远不止 TLS ClientHello / JA3。Chromium 还会经由 `net/spdy/` 发出特定的 HTTP/2 `SETTINGS`、`WINDOW_UPDATE` 与伪头部顺序，并经由 `net/third_party/quiche/` 发起 HTTP/3 QUIC UDP 传输。请结合[BrowserScan 8 合 1 替代](/zh-cn/tools/browserscan-alternative/)与[BoringSSL JA3/JA4 指南](/zh-cn/guides/chromium-boringssl-ja3-ja4-webrtc-leak-architecture/)交叉验证。",

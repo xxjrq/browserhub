@@ -311,7 +311,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "CDP Page.addScriptToEvaluateOnNewDocument 边界拆解",
+				title: "CDP 注入脚本执行边界拆解",
 				description: "从自动化安全调试视角解析 Page.addScriptToEvaluateOnNewDocument 执行时机、Worker/iframe 边界与 toString 完整性校验。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：`Page.addScriptToEvaluateOnNewDocument` 虽能在页面脚本前注入 JS，但它仍停留在 JS 世界——无法覆盖所有 Worker 线程、无法消除 `Runtime.enable` 痕迹，也容易破坏原生原型特征。建议用[CreepJS 测谎与 CDP 检测](/zh-cn/tools/creepjs-alternative/)实测验收。",

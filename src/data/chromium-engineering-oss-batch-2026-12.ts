@@ -79,7 +79,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "fingerprint-chromium vs ungoogled-chromium 架构对比",
+				title: "fingerprint vs ungoogled 架构对比",
 				description: "工程级对比 adryfish/fingerprint-chromium 与 ungoogled-chromium：去 Google 化基座、C++ 指纹补丁及上游 rebase 维护成本。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：`ungoogled-chromium` 专注剔除 Google 联网服务与遥测，不内置多账号指纹伪装；`adryfish/fingerprint-chromium` 则在其去 Google 化基座上叠加了 WebGL、WebGPU、Client Hints、字体与硬件参数的 C++ 层补丁。任何构建产物都建议用[Canvas 与 WebGL 指纹检测](/zh-cn/tools/canvas-fingerprint-test/)做实证验收。",
@@ -313,7 +313,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "Patchright vs rebrowser-patches CDP 补丁对比",
+				title: "Patchright vs rebrowser 对比",
 				description: "工程级对比 Patchright 与 rebrowser-patches / rebrowser-playwright：协议层 Runtime.enable 修复、零改动替换与引擎覆盖边界。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：**Patchright**（`Kaliiiiiiiiii-Vinyzu/patchright`）与 **rebrowser-patches**（`rebrowser-playwright`）是两个独立开源项目（无共享代码），但都直接在**驱动协议层**规避默认 `Runtime.enable` 泄漏。部署后建议立即在[CreepJS 测谎与 CDP 检测](/zh-cn/tools/creepjs-alternative/)实测验收。",

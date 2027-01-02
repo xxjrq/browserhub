@@ -1,88 +1,128 @@
-# BrowserHub · 指纹浏览器资源大全
+# BrowserHub — Anti-Detect Browser Database & Live Fingerprint Diagnostics (2027)
 
-BrowserHub 是一个面向全球用户的静态资源导航站，集中整理指纹浏览器、浏览器指纹检测工具、自动化框架、代理与隐私技术。项目以中文内容为主，同时保留英文、日文、韩文、西班牙文、葡萄牙文和俄文入口，方便用户按场景查找资源。
+BrowserHub is a multilingual static resource hub and free live browser-diagnostic lab covering 36+ anti-detect browsers, 17+ interactive zero-login diagnostic tools, 15+ browser fingerprint technologies, and 36 source-level Chromium & anti-detect engineering guides.
 
-## 在线入口
+- **Global / English**: [https://browserhub.co/en/](https://browserhub.co/en/)
+- **Português (Brasil)**: [https://browserhub.co/pt/](https://browserhub.co/pt/)
+- **Русский**: [https://browserhub.co/ru/](https://browserhub.co/ru/)
+- **中文 (简体)**: [https://browserhub.co/zh-cn/](https://browserhub.co/zh-cn/)
+- **Home**: [https://browserhub.co/](https://browserhub.co/)
+- **Related Product (Disclosure)**: [EasyBR — Free Anti-Detect Browser (5 isolated profiles)](https://www.ebrower.com/en/free-antidetect-browser/)
 
-- 正式网站：[browserhub.co](https://browserhub.co/)
-- GitHub 资源库：[xxjrq/antidetect-browser-hub](https://github.com/xxjrq/antidetect-browser-hub)
-- Gitee 资源库：[xxjrq/antidetect-browser-hub](https://gitee.com/xxjrq/antidetect-browser-hub)
+> Prices, quotas, and features change over time — always verify current plans on each vendor's official pricing page. EasyBR is disclosed as a related product of BrowserHub.
 
-## 内容范围
+## 2027 Live Diagnostic Lab Tools (Free, No Login)
 
-- 36+ 个指纹浏览器与多账号浏览器
-- 35+ 个指纹检测、自动化、代理和隐私工具
-- 15+ 项浏览器指纹技术
-- 9 个典型使用场景与选型指南
-- 浏览器对比页、教程页、联系与社区入口
+| Tool | Description | URL |
+| --- | --- | --- |
+| BrowserScan Alternative (8-in-1) | Instant fingerprint score, 11 offline IP DBs, WebRTC/DNS, Canvas/WebGL & TLS/JA4 | [Open](https://browserhub.co/en/tools/browserscan-alternative/) |
+| CreepJS Alternative | Prototype lie/tamper probes, 12 Brotector/CDP checks & Worker/Iframe matrix | [Open](https://browserhub.co/en/tools/creepjs-alternative/) |
+| WebRTC Leak Test | Detect STUN/TURN local, IPv4 & IPv6 ICE candidate leaks over proxies | [Open](https://browserhub.co/en/tools/webrtc-leak-test/) |
+| DNS Leak Test | DNSLeakTest & BrowserLeaks DNS alternative with IPv6 + Chrome SOCKS5h flags | [Open](https://browserhub.co/en/tools/dns-leak-test/) |
+| Canvas Fingerprint Test | Canvas 2D + WebGL hash, entropy, dual-render noise & `toDataURL` lie audit | [Open](https://browserhub.co/en/tools/canvas-fingerprint-test/) |
+| Timezone & Language Checker | `Intl` timezone, UTC offset, `navigator.languages` & Linux/Meta checklist | [Open](https://browserhub.co/en/tools/timezone-language-checker/) |
+| IP Purity Check | 11 public offline IP DBs (residential, datacenter, Tor, VPN, blocklists) | [Open](https://browserhub.co/en/tools/ip-purity-check/) |
+| Scamalytics / IPQS Alternative | Transparent 0–100 purity score with multi-source cross-check links | [Open](https://browserhub.co/en/tools/scamalytics-alternative/) |
+| My IP Lookup | Instant IPv4/IPv6, ASN, city, RIR native vs broadcast & WebRTC parity | [Open](https://browserhub.co/en/tools/my-ip-lookup/) |
+| Proxy Speed Test | Live RTT, P95, jitter, packet loss & throughput over your real egress | [Open](https://browserhub.co/en/tools/proxy-speed-test/) |
+| Proxy Format Converter | Local zero-upload batch conversion (`host:port:user:pass`, SOCKS5, HTTP, CSV/JSON) | [Open](https://browserhub.co/en/tools/proxy-format-converter/) |
+| User-Agent Parser | Local UA + Client Hints (`Sec-CH-UA`) parser with JS/Python snippets | [Open](https://browserhub.co/en/tools/user-agent-parser/) |
+| JA4 Fingerprint Lookup | Live HTTP/2 & TLS echo plus offline 36-char JA4 decoder | [Open](https://browserhub.co/en/tools/ja4-fingerprint-lookup/) |
+| Cookie Converter | Local JSON ↔ Netscape cookie format converter with validation | [Open](https://browserhub.co/en/tools/cookie-converter/) |
+| 2FA Authenticator | Pure-client RFC 6238 TOTP generator (zero upload) | [Open](https://browserhub.co/en/tools/2fa-authenticator/) |
+| Whoer Alternative | Anonymity & proxy consistency audit across IP, DNS, WebRTC & OS hints | [Open](https://browserhub.co/en/tools/whoer-alternative/) |
+| Iphey Alternative | Cross-context consistency audit across Window, Worker & Iframe | [Open](https://browserhub.co/en/tools/iphey-alternative/) |
 
-资源信息用于导航和选型参考；价格、免费额度、平台与功能可能随供应商调整，使用前请以官方页面为准。EasyBR 作为本站关联产品单独披露，不影响其他资源的客观列示。
+## Chromium & Fingerprint Browser Engineering Column (36 Bilingual Guides / 72 Pages)
 
-## 本地开发
+Original, source-referenced engineering guides covering Chromium builds, rendering pipelines, Client Hints, CDP detection, TLS/JA4/HTTP2/HTTP3, WebRTC, storage isolation, and open-source antidetect engines:
+
+### Builds, Source Navigation & Patch Queues
+1. [Build Chromium From Source & `gn args` Guide](https://browserhub.co/en/guides/build-chromium-from-source-gn-args-guide/)
+2. [Chromium Source Code Navigation Guide](https://browserhub.co/en/guides/chromium-source-code-navigation-guide/)
+3. [Build Chromium on Windows & macOS Cross-Platform](https://browserhub.co/en/guides/build-chromium-windows-macos-cross-platform/)
+4. [Maintain Dual Chromium Kernels & Patch Queues](https://browserhub.co/en/guides/maintain-dual-chromium-kernels-patches/)
+5. [Chromium Custom Command-Line Flags Guide](https://browserhub.co/en/guides/chromium-custom-command-line-flags-guide/)
+6. [Fingerprint Browser QA & CI Regression Pipeline](https://browserhub.co/en/guides/fingerprint-browser-qa-regression-pipeline/)
+
+### Rendering, Audio, Fonts, Hardware & Client Hints
+7. [Chromium Canvas & WebGL Fingerprint Source Architecture](https://browserhub.co/en/guides/chromium-canvas-webgl-fingerprint-source-architecture/)
+8. [WebGL `UNMASKED_RENDERER`, ANGLE & SwiftShader Guide](https://browserhub.co/en/guides/webgl-unmasked-renderer-angle-swiftshader-guide/)
+9. [Chromium AudioContext Fingerprint Architecture](https://browserhub.co/en/guides/chromium-audio-context-fingerprint-architecture/)
+10. [Chromium Font Enumeration & OS Leak Architecture](https://browserhub.co/en/guides/chromium-font-enumeration-os-leak-architecture/)
+11. [Chromium Screen, DPR & Hardware Concurrency Consistency](https://browserhub.co/en/guides/chromium-screen-dpr-hardware-concurrency-consistency/)
+12. [Chromium Client Hints, Navigator & Timezone Parity](https://browserhub.co/en/guides/chromium-client-hints-navigator-timezone-parity/)
+13. [Chromium `Intl`/ICU Timezone Override Internals](https://browserhub.co/en/guides/chromium-intl-icu-timezone-override-internals/)
+14. [Chromium UA-CH GREASE Brand Ordering Guide](https://browserhub.co/en/guides/chromium-ua-ch-grease-brand-ordering-guide/)
+15. [Chromium Web Worker & Service Worker Fingerprint Parity](https://browserhub.co/en/guides/chromium-web-worker-service-worker-fingerprint-parity/)
+16. [Chromium Geolocation & Media Devices Permission Isolation](https://browserhub.co/en/guides/chromium-geolocation-media-devices-permission-isolation/)
+
+### CDP, Automation & Stealth Internals
+17. [Chrome DevTools Protocol `Runtime.enable` Detection](https://browserhub.co/en/guides/chrome-devtools-protocol-runtime-enable-detection-architecture/)
+18. [CDP `Page.addScriptToEvaluateOnNewDocument` Pitfalls](https://browserhub.co/en/guides/cdp-page-addscripttoevaluateonnewdocument-pitfalls/)
+19. [CDP `Network.getAllCookies` & Extra Headers Best Practices](https://browserhub.co/en/guides/cdp-network-cookies-extra-headers-best-practices/)
+20. [`puppeteer-extra-plugin-stealth` 2027 Guide & Internals](https://browserhub.co/en/guides/puppeteer-extra-plugin-stealth-2026-internals/)
+21. [`Patchright` vs `rebrowser-patches` CDP Internals](https://browserhub.co/en/guides/patchright-vs-rebrowser-patches-cdp-internals/)
+22. [`undetected-chromedriver` vs `Patchright` vs `nodriver`](https://browserhub.co/en/guides/undetected-chromedriver-vs-patchright-vs-nodriver-internals/)
+
+### TLS, HTTP/2/3, DNS, Proxy & WebRTC
+23. [Chromium BoringSSL JA3/JA4 & WebRTC Leak Architecture](https://browserhub.co/en/guides/chromium-boringssl-ja3-ja4-webrtc-leak-architecture/)
+24. [Chromium HTTP/2 & HTTP/3 QUIC Fingerprint Analysis](https://browserhub.co/en/guides/chromium-http2-http3-quic-fingerprint-analysis/)
+25. [Chromium WebRTC ICE/SDP Proxy Leak Fix](https://browserhub.co/en/guides/chromium-webrtc-ice-sdp-proxy-leak-fix/)
+26. [Chromium DoH, DNS Prefetch & Proxy Leak Architecture](https://browserhub.co/en/guides/chromium-doh-dns-prefetch-proxy-leak-architecture/)
+27. [Chromium SOCKS5 & HTTP Proxy Auth Tunnel Design](https://browserhub.co/en/guides/chromium-socks5-http-proxy-auth-tunnel-design/)
+
+### Profile Storage, Encryption & Extensions
+28. [Chromium Profile Isolation & Cookie Encryption](https://browserhub.co/en/guides/chromium-profile-isolation-cookie-encryption-architecture/)
+29. [Chromium App-Bound Encryption & Cookie Migration](https://browserhub.co/en/guides/chromium-app-bound-encryption-cookie-migration/)
+30. [Chromium IndexedDB, localStorage & OPFS Isolation](https://browserhub.co/en/guides/chromium-indexeddb-localstorage-opfs-isolation/)
+31. [Chromium Extension MV3 Profile Loading Architecture](https://browserhub.co/en/guides/chromium-extension-mv3-profile-loading-architecture/)
+
+### Open-Source Antidetect & Privacy Browser Ecosystem
+32. [`fingerprint-chromium` vs `ungoogled-chromium` Architecture](https://browserhub.co/en/guides/fingerprint-chromium-vs-ungoogled-chromium-architecture/)
+33. [Camoufox Firefox Antidetect Engine Architecture](https://browserhub.co/en/guides/camoufox-firefox-antidetect-engine-architecture/)
+34. [Mullvad Browser vs LibreWolf Privacy Architecture](https://browserhub.co/en/guides/mullvad-browser-vs-librewolf-privacy-architecture/)
+35. [CEF / Electron vs Chromium Fingerprinting Differences](https://browserhub.co/en/guides/cef-electron-vs-chromium-fingerprinting-differences/)
+36. [Open-Source Antidetect Browsers & MCP Landscape (2027)](https://browserhub.co/en/guides/open-source-antidetect-browsers-mcp-landscape-2026/)
+
+## Regional Commercial Comparisons (2027)
+
+- **Português (Brasil)**: [Multilogin vs AdsPower](https://browserhub.co/pt/compare/adspower-vs-multilogin/) · [GoLogin vs Dolphin Anty](https://browserhub.co/pt/compare/gologin-vs-dolphin-anty/) · [Incogniton vs GoLogin](https://browserhub.co/pt/compare/incogniton-vs-gologin/)
+- **Русский**: [AdsPower vs Multilogin](https://browserhub.co/ru/compare/adspower-vs-multilogin/) · [GoLogin vs Dolphin Anty](https://browserhub.co/ru/compare/gologin-vs-dolphin-anty/) · [Incogniton vs GoLogin](https://browserhub.co/ru/compare/incogniton-vs-gologin/)
+- **English**: [All 39 Browser Comparisons](https://browserhub.co/en/compare/)
+
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-打开 [http://localhost:3000](http://localhost:3000) 查看本地站点。
-
-## 静态构建与验收
+## Full CI Build & SEO Audit
 
 ```bash
-# 生成品牌资源并构建 browserhub.co 的静态站
 npm run ci
 ```
 
-`npm run ci` 会依次执行 ESLint、品牌资源生成、Next.js 静态构建和产物检查。构建产物位于 `out/`，可直接部署到 Nginx、Vercel、Cloudflare Pages、GitHub Pages 或 Gitee Pages。
+`npm run ci` runs ESLint, content-purity and editorial checks, brand asset generation, Next.js static export (`out/`), sitemap/hreflang/llms.txt checks, heading localisation checks, SEO audit, and product-evidence verification.
 
-也可以按需执行：
+## Deployment
 
-```bash
-npm run lint
-npm run assets:brand
-NEXT_PUBLIC_SITE_URL=https://browserhub.co npm run build
-npm run check:dist
-```
+Nginx vhost examples live under `deploy/nginx/`. Production deployment uses `scripts/deploy.sh`:
 
-## 服务器部署
-
-Nginx vhost 示例位于 `deploy/nginx/`。本仓库只负责静态站源码和构建产物，不包含服务器凭据。
-
-**部署目标（已确认，直接用，不要再猜）**
-
-| 项 | 值 |
-|---|---|
-| SSH | `root@178.156.220.215`（远端 hostname `mz1`），公钥免密 |
-| ssh 别名 | `browserhub-deploy`（已写入 `~/.ssh/config`） |
-| 部署根目录 | `/opt/browsertools`，`current` 软链接指向 `releases/<日期>-<commit>` |
-| 保留版本数 | 5（`KEEP_RELEASES`） |
-| 源站直连域 | `browsers.draxgr.cc`（nginx 1.24.0 Ubuntu） |
-| Cloudflare 主域 | `browserhub.co`（DNS 指向 172.67.x / 104.21.x，代理回源到上面那台） |
-| 证书 | `/etc/letsencrypt/live/{browserhub.co,browsers.draxgr.cc}` |
-
-发布命令：
+| Setting | Value |
+| --- | --- |
+| SSH alias | `browserhub-deploy` (`root@178.156.220.215`) |
+| Deploy root | `/opt/browsertools` (`current` → `releases/<timestamp>`) |
+| Keep releases | `5` (`KEEP_RELEASES`) |
+| Origin domain | `browsers.draxgr.cc` |
+| Public domain | `browserhub.co` (Cloudflare proxied) |
 
 ```bash
 bash scripts/deploy.sh
-# 等价于 DEPLOY_HOST=browserhub-deploy DOMAIN=browsers.draxgr.cc bash scripts/deploy.sh
 ```
 
-`deploy.sh` 会依次执行：清理构建缓存 → `npm run ci` → 上传到新的 release 目录 →
-`current` 原子切换 → reload Nginx → 冒烟测试。任一步失败都会保留上一版本继续对外服务。
+## Related Repositories
 
-**冒烟测试为什么用 `browsers.draxgr.cc` 而不是 `browserhub.co`**：主域在 Cloudflare 后面，
-缓存可能让一次旧版本的响应返回 200，让部署看起来成功而实际没更新。`browsers.draxgr.cc`
-直连本机，读到的就是刚上传的产物。上线后仍建议对两个域名都 curl 复验一次。
-
-## 数据来源与维护
-
-浏览器、工具、技术和场景目录集中存放在 `src/data/catalog/`；浏览器详情同时参考主资源库 `xxjrq/antidetect-browser-hub` 的公开整理内容。新增或修订条目时，请保留官方链接、适用场景和限制说明，不提交密码、令牌或其他敏感信息。
-
-## SEO / GEO 内容维护
-
-- [90 天执行计划](docs/seo/strategy-2026-10-16.md)、[关键词与页面映射](docs/seo/keyword-map-2026-10-16.json)、[本轮交付与验收](docs/seo/delivery-2026-10-16.md)
-- 新的中英文长文集中在 `src/data/editorial-guides.ts`；未完整翻译的语言不自动扩为可索引版本。每篇保留官方来源、真实核查日期、边界说明和关联关系披露。
-- `npm run ci` 包含规范地址、sitemap、hreflang、内部链接、正文与结构化数据一致性检查；`npm run audit:seo` 可以单独复验已有 `out/`。
-- Google/Bing 验证文件和 IndexNow ownership 文件在 `public/`，后续发布应保留。提交搜索引擎不等于已收录，也不能替代点击和转化数据。
-- 生产使用原有百度统计和本站独立 nginx 日志；观测口径见 `docs/seo/measurement-setup-2026-10-16.md`。
+- GitHub catalogue: [xxjrq/antidetect-browser-hub](https://github.com/xxjrq/antidetect-browser-hub)
+- Gitee catalogue: [xxjrq/antidetect-browser-hub](https://gitee.com/xxjrq/antidetect-browser-hub)

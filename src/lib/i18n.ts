@@ -8,6 +8,7 @@ import { fingerprintCategoryLabel, fingerprintSignalSummary } from "@/data/finge
 import { infoDescription } from "@/data/info-sections";
 import { resourceHubCopy } from "@/data/resource-hub";
 import { ptCompareDeep2027 } from "@/data/pt-compare-deep-2027";
+import { ruCompareDeep2027 } from "@/data/ru-compare-deep-2027";
 
 import { locales, localeMeta, localePath, contentLocales, contentPath, t, type Locale } from "./locale-ui";
 export * from "./locale-ui";
@@ -62,10 +63,12 @@ export function pageMeta(locale: Locale, path: string) {
 				locale === "en"
 					? "Multi Account Browser Comparison (2027)"
 					: locale === "zh-cn"
-						? "多账号指纹浏览器对比：免费额度与防关联 (2027)"
+						? "多账号指纹浏览器对比 (2027)"
 						: locale === "pt"
 							? "Comparar Navegador Antidetect & Multilogin (2027)"
-							: labels.compare,
+							: locale === "ru"
+								? "Сравнение антидетект-браузеров (2027)"
+								: labels.compare,
 				labels.compareIntro
 			],
 			about: [labels.about, infoDescription("about", locale)],
@@ -88,6 +91,9 @@ export function pageMeta(locale: Locale, path: string) {
 		if (locale === "pt" && ptCompareDeep2027[slug]) {
 			return { title: ptCompareDeep2027[slug].title, description: ptCompareDeep2027[slug].description };
 		}
+		if (locale === "ru" && ruCompareDeep2027[slug]) {
+			return { title: ruCompareDeep2027[slug].title, description: ruCompareDeep2027[slug].description };
+		}
 		const a = browsers.find(browser => browser.slug === resource.browsers[0]) ?? browsers[0];
 		const b = browsers.find(browser => browser.slug === resource.browsers[1]) ?? browsers[1];
 		const comparison = comparisonCopy(locale, a, b);
@@ -95,7 +101,7 @@ export function pageMeta(locale: Locale, path: string) {
 		const title = locale === "en"
 			? (enPair.length <= 49 ? enPair : `${a.name} vs ${b.name} (2027)`)
 			: locale === "zh-cn"
-				? `${a.name} vs ${b.name}：功能与价格对比 (2027)`
+				? `${a.name} vs ${b.name} 对比 (2027)`
 				: `${a.name} vs ${b.name} — ${labels.compare}`;
 		return { title, description: comparison.overview };
 	}

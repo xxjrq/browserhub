@@ -69,7 +69,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "playwright-stealth 2027 评测：局限与 Patchright 替代",
+				title: "playwright-stealth 2027 评测",
 				description: "深度实测 2027 年 playwright-stealth / playwright_stealth 插件在原型测谎、Worker、Client Hints 与 CDP 层的真实局限，附 Patchright、Camoufox 与隔离环境对比。",
 				category: "自动化指南",
 				content: "速答 TL;DR：`playwright-stealth`（Python 包导入名 `playwright_stealth`）仍能遮蔽最表层的 `navigator.webdriver`，但在 2026 年的原型测谎、`Web Worker` 一致性、`Sec-CH-UA` Client Hints 与 CDP `Runtime.enable` 检测面前已频频暴露。建议直接用 [CreepJS 测谎与 CDP 检测](/zh-cn/tools/creepjs-alternative/)、[BrowserScan 8 合 1 替代](/zh-cn/tools/browserscan-alternative/) 和 [UA 解析工具](/zh-cn/tools/user-agent-parser/) 实测你的会话。",

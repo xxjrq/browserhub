@@ -15,6 +15,7 @@ import { BrowserscanAlternativeLab } from "@/components/lab/browserscan-alternat
 import { CreepjsAlternativeLab } from "@/components/lab/creepjs-alternative-lab";
 import { CanvasFingerprintTestLab } from "@/components/lab/canvas-fingerprint-test-lab";
 import { TimezoneLanguageCheckerLab } from "@/components/lab/timezone-language-checker-lab";
+import { CiteToolBox } from "@/components/lab/cite-tool-box";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { standaloneTools, type StandaloneToolDef } from "@/data/standalone-tools";
 import { guides, technologies, tools } from "@/data/resources";
@@ -293,6 +294,10 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 					))}
 				</div>
 			</section>
+
+			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test") && (
+				<CiteToolBox slug={tool.slug} toolName={copy.name} locale={locale} />
+			)}
 
 			<section className="mt-10 rounded-xl border border-primary/25 bg-primary/[0.04] p-5">
 				<div className="flex flex-wrap items-center justify-between gap-4">

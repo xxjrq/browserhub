@@ -310,7 +310,7 @@ const specs: BilingualSpec[] = [
 				]
 			},
 			"zh-cn": {
-				title: "undetected-chromedriver vs Patchright vs nodriver",
+				title: "UC vs Patchright vs nodriver 对比",
 				description: "深度横评 chrome/test/chromedriver/、undetected-chromedriver、Patchright 与 nodriver 的协议补丁层差异与 2026 选型建议。",
 				category: "Chromium 内核开发",
 				content: "速答 TL;DR：传统 `undetected-chromedriver` 通过修改 `chromedriver` 二进制抹除 `cdc_*` 残留（源码源于 `chrome/test/chromedriver/`），而现代 **Patchright** 与 **nodriver** 直接脱离 WebDriver 层并针对 CDP `Runtime.enable` 做协议级优化。建议在[CreepJS 测谎与 CDP 检测](/zh-cn/tools/creepjs-alternative/)实测验收。",

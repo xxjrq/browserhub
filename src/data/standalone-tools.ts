@@ -1573,7 +1573,7 @@ export const standaloneTools: StandaloneToolDef[] = [
 		"copy": {
 			"zh-cn": {
 				"name": "DNS 泄漏与时区检测",
-				"title": "DNS 泄漏检测：DNSLeakTest 与 BrowserLeaks DNS 替代",
+				"title": "DNS 泄漏检测与 IPv6 排查工具",
 				"eyebrow": "实时探测 · 11 套离线库",
 				"h1": "DNSLeakTest & BrowserLeaks DNS 免费替代（IPv6 + SOCKS5 参数）",
 				"shortDesc": "联动 /fpapi/ 实时核查出口 IP、ASN 属性、IP 时区与浏览器语言一致性，检测 WebRTC IPv4/IPv6 并生成加固命令。",

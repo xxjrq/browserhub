@@ -119,7 +119,7 @@ If Browser Use attaches but has the wrong account or tabs, stop it and verify wh
         ],
       },
       "zh-cn": {
-        title: "Browser Use 接入已有 Chrome 会话：Python CDP 配置",
+        title: "Browser Use 接入已有 Chrome 会话",
         description:
           "让 Browser Use 接入已启动的 Chrome 会话，并设置 keep_alive，避免 Agent 清理流程关闭 Chrome。",
         category: "浏览器智能体指南",
