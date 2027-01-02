@@ -34,6 +34,7 @@ BrowserHub is a multilingual static resource hub and free live browser-diagnosti
 | Iphey Alternative | Cross-context consistency audit across Window, Worker & Iframe | [Open](https://browserhub.co/en/tools/iphey-alternative/) |
 | Currency & FX Fee Converter | Local 10-currency converter with editable reference rates & FX fee % | [Open](https://browserhub.co/en/tools/currency-converter/) |
 | Browser Speed Test (RTT/Jitter) | Same-origin HTTP RTT, P95, jitter, failure rate & `navigator.connection` | [Open](https://browserhub.co/en/tools/speed-test/) |
+| IPCheck Parity Workbench | Real exit IP, ASN, location, timezone, language, UA & WebRTC parity | [Open](https://browserhub.co/en/tools/ipcheck/) |
 
 ## Chromium & Fingerprint Browser Engineering Column (36 Bilingual Guides / 72 Pages)
 

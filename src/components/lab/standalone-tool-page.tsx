@@ -17,6 +17,7 @@ import { CanvasFingerprintTestLab } from "@/components/lab/canvas-fingerprint-te
 import { TimezoneLanguageCheckerLab } from "@/components/lab/timezone-language-checker-lab";
 import { CurrencyConverterLab } from "@/components/lab/currency-converter-lab";
 import { SpeedTestLab } from "@/components/lab/speed-test-lab";
+import { IpcheckLab } from "@/components/lab/ipcheck-lab";
 import { CiteToolBox } from "@/components/lab/cite-tool-box";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { standaloneTools, type StandaloneToolDef } from "@/data/standalone-tools";
@@ -45,6 +46,7 @@ function ToolEyebrowIcon({ slug }: { slug: StandaloneToolDef["slug"] }) {
 		case "timezone-language-checker": return <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "currency-converter": return <Coins className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "speed-test": return <Activity className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "ipcheck": return <MapPin className="h-3.5 w-3.5" aria-hidden="true" />;
 	}
 }
 
@@ -193,6 +195,10 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 		"speed-test": {
 			"zh-cn": { label: "速答 TL;DR", text: "同源轻量 HTTP RTT、P95、抖动（Jitter）与失败率实测工具，直读浏览器 navigator.connection，零第三方追踪脚本，不虚构千兆带宽。" },
 			en: { label: "Quick Answer", text: "Free same-origin browser speed test measuring real HTTP RTT, average, P95, jitter, failure rate, and navigator.connection — zero trackers and no fake 1000 Mbps numbers." }
+		},
+		"ipcheck": {
+			"zh-cn": { label: "速答 TL;DR", text: "聚合 /fpapi/ip 与 /fpapi/echo 真实回显及浏览器 WebRTC、Intl 时区、语言、UA 一致性核查工作台，零虚假风控分。" },
+			en: { label: "Quick Answer", text: "All-in-one factual IPCheck workbench combining real exit IP, ASN, location, HTTP/TLS echo, Intl timezone, language, UA, and WebRTC parity — zero fabricated risk scores." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];
@@ -266,6 +272,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "timezone-language-checker" && <TimezoneLanguageCheckerLab locale={locale} />}
 				{tool.slug === "currency-converter" && <CurrencyConverterLab locale={locale} />}
 				{tool.slug === "speed-test" && <SpeedTestLab locale={locale} />}
+				{tool.slug === "ipcheck" && <IpcheckLab locale={locale} />}
 			</div>
 
 			<section className="mt-10">
@@ -341,7 +348,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				</div>
 			</section>
 
-			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter" || tool.slug === "speed-test") && (
+			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter" || tool.slug === "speed-test" || tool.slug === "ipcheck") && (
 				<CiteToolBox slug={tool.slug} toolName={copy.name} locale={locale} />
 			)}
 

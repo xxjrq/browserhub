@@ -4,6 +4,7 @@ import { standaloneToolsWave10 } from "./standalone-tools-wave10";
 import { standaloneToolsWave11 } from "./standalone-tools-wave11";
 import { standaloneToolsWave19 } from "./standalone-tools-wave19";
 import { standaloneToolsWave20 } from "./standalone-tools-wave20";
+import { standaloneToolsWave21 } from "./standalone-tools-wave21";
 
 export type StandaloneToolSlug =
 	| "webrtc-leak-test"
@@ -24,7 +25,8 @@ export type StandaloneToolSlug =
 	| "canvas-fingerprint-test"
 	| "timezone-language-checker"
 	| "currency-converter"
-	| "speed-test";
+	| "speed-test"
+	| "ipcheck";
 
 export type StandaloneToolLocaleCopy = {
 	name: string;
@@ -66,6 +68,7 @@ export type StandaloneToolDef = {
 };
 
 export const standaloneTools: StandaloneToolDef[] = [
+	...standaloneToolsWave21,
 	...standaloneToolsWave20,
 	...standaloneToolsWave19,
 	...standaloneToolsWave11,
