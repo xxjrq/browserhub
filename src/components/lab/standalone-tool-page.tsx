@@ -221,12 +221,84 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 			</header>
 
 			<div className="mb-12">
-				{tool.slug === "webrtc-leak-test" && <WebrtcLeakLab locale={locale} standaloneSlug="webrtc-leak-test" />}
+				{tool.slug === "webrtc-leak-test" && (
+					<>
+						<WebrtcLeakLab locale={locale} standaloneSlug="webrtc-leak-test" />
+						{(() => {
+							const ebUrl = locale === "pt"
+								? "https://www.ebrower.com/pt/navegador-antidetect-gratis/"
+								: locale === "es"
+									? "https://www.ebrower.com/es/navegador-antidetect-gratis/"
+									: "https://www.ebrower.com/en/free-antidetect-browser/";
+							const c = {
+								"zh-cn": { h: "2027 WebRTC 泄漏排查与关联工具", p: "重点核查：非代理 UDP（disable_non_proxied_udp）、IPv6 双栈旁路、.local mDNS 占位符与实际公网 srflx 候选地址。", note: "披露：EasyBR 为 BrowserHub 关联产品。", eb: "EasyBR 免费隔离环境" },
+								en: { h: "2027 WebRTC Hardening Checklist & Related Tools", p: "Check non-proxied UDP flags (disable_non_proxied_udp), IPv6 dual-stack bypass, .local mDNS placeholders, and public srflx candidates.", note: "Disclosure: EasyBR is a related product of BrowserHub.", eb: "EasyBR Free Profiles" },
+								ja: { h: "2027 WebRTC 対策チェックと関連ツール", p: "非プロキシ UDP 制限、IPv6 デュアルスタック漏れ、.local mDNS と公開 srflx 候補の違いを確認してください。", note: "開示：EasyBR は BrowserHub の関連製品です。", eb: "EasyBR 無料プロファイル" },
+								ko: { h: "2027 WebRTC 차단 체크리스트 및 관련 도구", p: "비프록시 UDP 제한, IPv6 이중 스택 누출, .local mDNS 및 공인 srflx 후보를 함께 확인하세요.", note: "고지: EasyBR은 BrowserHub 관련 제품입니다.", eb: "EasyBR 무료 프로필" },
+								es: { h: "Lista WebRTC 2027 y herramientas relacionadas", p: "Revisa disable_non_proxied_udp, fugas IPv6 de doble pila, marcadores .local mDNS y candidatos srflx públicos.", note: "Aviso: EasyBR es un producto relacionado con BrowserHub.", eb: "EasyBR gratis" },
+								pt: { h: "Checklist WebRTC 2027 e ferramentas relacionadas", p: "Confira disable_non_proxied_udp, vazamento IPv6 dual-stack, placeholders .local mDNS e candidatos srflx públicos.", note: "Divulgação: EasyBR é um produto relacionado ao BrowserHub.", eb: "EasyBR grátis" },
+								ru: { h: "Чеклист WebRTC 2027 и связанные инструменты", p: "Проверьте флаг disable_non_proxied_udp, утечки IPv6 dual-stack, .local mDNS и публичные srflx-кандидаты.", note: "Раскрытие: EasyBR — связанный с BrowserHub продукт.", eb: "EasyBR бесплатно" }
+							}[locale];
+							return (
+								<div className="mt-6 rounded-xl border border-primary/25 bg-primary/[0.04] p-4 [overflow-wrap:anywhere]" data-leak-crosslinks="webrtc">
+									<p className="text-sm font-semibold">{c.h}</p>
+									<p className="mt-1 text-xs leading-6 text-muted-foreground">{c.p}</p>
+									<div className="mt-3 flex flex-wrap gap-2">
+										<Link href={localePath(locale, "tools/ipcheck")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">IPCheck</Link>
+										<Link href={localePath(locale, "tools/dns-leak-test")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">DNS Leak Test</Link>
+										<Link href={localePath(locale, "tools/speed-test")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">Speed Test</Link>
+										<Link href={localePath(locale, "tools/whoer-alternative")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">Whoer Alternative</Link>
+										<Link href={localePath(locale, "tools/2fa-authenticator")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">2FA</Link>
+										<Link href={localePath(locale, "tools/currency-converter")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">FX Converter</Link>
+										<a href={ebUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-primary/40 bg-card px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10">{c.eb}</a>
+									</div>
+									<p className="mt-2 text-xs text-muted-foreground">{c.note}</p>
+								</div>
+							);
+						})()}
+					</>
+				)}
 				{tool.slug === "ip-purity-check" && <IpPurityLab locale={locale} standaloneSlug="ip-purity-check" />}
 				{tool.slug === "cookie-converter" && <CookieConverterLab locale={locale} standaloneSlug="cookie-converter" />}
 				{tool.slug === "ja4-fingerprint-lookup" && <Ja4TlsLab locale={locale} standaloneSlug="ja4-fingerprint-lookup" />}
 				{tool.slug === "2fa-authenticator" && <Totp2faLab locale={locale} />}
-				{tool.slug === "dns-leak-test" && <DnsLeakLab locale={locale} />}
+				{tool.slug === "dns-leak-test" && (
+					<>
+						<DnsLeakLab locale={locale} />
+						{(() => {
+							const ebUrl = locale === "pt"
+								? "https://www.ebrower.com/pt/navegador-antidetect-gratis/"
+								: locale === "es"
+									? "https://www.ebrower.com/es/navegador-antidetect-gratis/"
+									: "https://www.ebrower.com/en/free-antidetect-browser/";
+							const c = {
+								"zh-cn": { h: "2027 DNS 泄漏排查要点与关联工具", p: "重点核查：SOCKS5 远端解析（socks5h:// / --host-resolver-rules）、浏览器安全 DNS / DoH 冲突（DnsOverHttpsUpgrade）及 IPv6 双栈绕过。", note: "披露：EasyBR 为 BrowserHub 关联产品。", eb: "EasyBR 免费隔离环境" },
+								en: { h: "2027 DNS Leak Checklist & Related Tools", p: "Verify SOCKS5 remote DNS (socks5h:// / --host-resolver-rules), DoH (DnsOverHttpsUpgrade) proxy conflicts, and IPv6 dual-stack leaks.", note: "Disclosure: EasyBR is a related product of BrowserHub.", eb: "EasyBR Free Profiles" },
+								ja: { h: "2027 DNS リーク対策チェックと関連ツール", p: "SOCKS5 リモート DNS（socks5h://）、DoH 競合、IPv6 デュアルスタック漏れを確認してください。", note: "開示：EasyBR は BrowserHub の関連製品です。", eb: "EasyBR 無料プロファイル" },
+								ko: { h: "2027 DNS 누출 체크리스트 및 관련 도구", p: "SOCKS5 원격 DNS(socks5h://), DoH 충돌 및 IPv6 이중 스택 누출을 확인하세요.", note: "고지: EasyBR은 BrowserHub 관련 제품입니다.", eb: "EasyBR 무료 프로필" },
+								es: { h: "Lista DNS 2027 y herramientas relacionadas", p: "Verifica DNS remoto SOCKS5 (socks5h://), conflictos DoH y fugas IPv6 de doble pila.", note: "Aviso: EasyBR es un producto relacionado con BrowserHub.", eb: "EasyBR gratis" },
+								pt: { h: "Checklist DNS 2027 e ferramentas relacionadas", p: "Verifique DNS remoto SOCKS5 (socks5h://), conflitos DoH e vazamentos IPv6 dual-stack.", note: "Divulgação: EasyBR é um produto relacionado ao BrowserHub.", eb: "EasyBR grátis" },
+								ru: { h: "Чеклист DNS 2027 и связанные инструменты", p: "Проверьте удалённый DNS SOCKS5 (socks5h://), конфликты DoH и утечки IPv6 dual-stack.", note: "Раскрытие: EasyBR — связанный с BrowserHub продукт.", eb: "EasyBR бесплатно" }
+							}[locale];
+							return (
+								<div className="mt-6 rounded-xl border border-primary/25 bg-primary/[0.04] p-4 [overflow-wrap:anywhere]" data-leak-crosslinks="dns">
+									<p className="text-sm font-semibold">{c.h}</p>
+									<p className="mt-1 text-xs leading-6 text-muted-foreground">{c.p}</p>
+									<div className="mt-3 flex flex-wrap gap-2">
+										<Link href={localePath(locale, "tools/ipcheck")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">IPCheck</Link>
+										<Link href={localePath(locale, "tools/webrtc-leak-test")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">WebRTC Leak Test</Link>
+										<Link href={localePath(locale, "tools/speed-test")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">Speed Test</Link>
+										<Link href={localePath(locale, "tools/whoer-alternative")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">Whoer Alternative</Link>
+										<Link href={localePath(locale, "tools/2fa-authenticator")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">2FA</Link>
+										<Link href={localePath(locale, "tools/currency-converter")} className="rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">FX Converter</Link>
+										<a href={ebUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-primary/40 bg-card px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10">{c.eb}</a>
+									</div>
+									<p className="mt-2 text-xs text-muted-foreground">{c.note}</p>
+								</div>
+							);
+						})()}
+					</>
+				)}
 				{tool.slug === "whoer-alternative" && (
 					<>
 						<WorkbenchLab locale={locale} defaultTab="overview" standaloneSlug="whoer-alternative" />

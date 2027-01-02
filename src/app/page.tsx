@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { browsers, comparisons, guides, technologies, tools, useCases } from "@/data/resources";
 import { standaloneTools } from "@/data/standalone-tools";
+import { HOME_HUB_FAQ } from "@/data/hub-faqs-2027";
 import { BrowserCard } from "@/components/browser-card";
 import { ResourceIcon } from "@/components/resource-icon";
 import { SectionHeader } from "@/components/section-header";
@@ -299,6 +300,23 @@ export function HomePage() {
 								</Link>
 							))}
 						</div>
+					</div>
+				</div>
+			</section>
+
+			{/* FAQ */}
+			<section className="pb-12" id="faq">
+				<div className="container">
+					<div className="border-t pt-10">
+						<h2 className="text-xl font-semibold">常见问题</h2>
+						<dl className="mt-4 divide-y">
+							{(HOME_HUB_FAQ["zh-cn"] ?? []).map(row => (
+								<div key={row.q} className="py-4">
+									<dt className="font-semibold">{row.q}</dt>
+									<dd className="mt-2 text-sm leading-7 text-muted-foreground">{row.a}</dd>
+								</div>
+							))}
+						</dl>
 					</div>
 				</div>
 			</section>

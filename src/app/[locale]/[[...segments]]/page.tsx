@@ -14,6 +14,7 @@ import { ResourceHubPage } from "@/components/resource-hub-page";
 import { resourceHubCopy } from "@/data/resource-hub";
 import { easybrPtFreeUrl, ptCompareDeep2027, ptCompareDeepSlugs } from "@/data/pt-compare-deep-2027";
 import { easybrEnFreeUrl, ruCompareDeep2027, ruCompareDeepSlugs } from "@/data/ru-compare-deep-2027";
+import { COLLECTION_HUB_FAQ, COMPARE_EXTRA_FAQ, HOME_HUB_FAQ } from "@/data/hub-faqs-2027";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -147,6 +148,7 @@ function PageHeader({ locale, eyebrow, title, description, count }: { locale: Lo
 }
 
 const HOME_REGIONAL_FAQ: Partial<Record<Locale, Array<{ q: string; a: string }>>> = {
+	...HOME_HUB_FAQ,
 	pt: [
 		{ q: "O que é o BrowserHub e para que serve?", a: "O BrowserHub é uma plataforma gratuita que reúne laboratórios em tempo real de fingerprint, WebRTC, DNS, Canvas/WebGL e pureza de IP (11 bases offline), além de comparar mais de 36 navegadores antidetect e opções de multilogin gratuito por recursos, preços, API e suporte a proxy." },
 		{ q: "Multilogin gratuito: qual a diferença entre a marca e a categoria?", a: "No Brasil, muitas pessoas pesquisam multilogin como sinônimo geral de navegador antidetect para múltiplos perfis isolados, enquanto Multilogin também é o nome de uma empresa específica do setor. No BrowserHub comparamos dezenas de alternativas com transparência sobre cotas gratuitas e recursos oficiais." },
@@ -159,6 +161,7 @@ const HOME_REGIONAL_FAQ: Partial<Record<Locale, Array<{ q: string; a: string }>>
 };
 
 const COMPARE_FAQ: Partial<Record<Locale, Array<{ q: string; a: string }>>> = {
+	...COMPARE_EXTRA_FAQ,
 	"zh-cn": [
 		{ q: "什么是多账号指纹浏览器（Multi-Account Browser）？", a: "多账号指纹浏览器为每个账号提供独立的 Cookie、存储、代理出口及可控浏览器指纹环境，常用于跨境电商、广告投放、社媒运营与隔离 QA 测试。" },
 		{ q: "免费指纹浏览器一般提供多少个永久免费环境？", a: "常见产品（如 AdsPower、GoLogin、Dolphin Anty、EasyBR 等）的免费额度通常在 2–10 个隔离环境不等，具体是否支持本地 API、团队协作和批量导入以各产品官网实时套餐为准。" },
@@ -368,7 +371,8 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 				detailsLabel: labels.details
 			};
 		});
-		return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} /><BrowserDirectoryClient items={dirItems} locale={locale} /></Shell>;
+		const browserFaq = COLLECTION_HUB_FAQ.browsers[locale];
+		return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} /><BrowserDirectoryClient items={dirItems} locale={locale} /><section className="mt-10 border-t pt-8" id="faq"><h2 className="text-xl font-semibold">{labels.faq}</h2><dl className="mt-4 divide-y">{browserFaq.map(row => <div key={row.q} className="py-4"><dt className="font-semibold">{row.q}</dt><dd className="mt-2 text-sm leading-7 text-muted-foreground">{row.a}</dd></div>)}</dl></section></Shell>;
 	}
 	const compareOptions = kind === "compare" ? comparisons.map(c => ({
 		slug: c.slug,
@@ -398,39 +402,41 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 		</section>
 	) : null;
 	const compareLabSlugs = ["dns-leak-test", "webrtc-leak-test", "ip-purity-check", "whoer-alternative", "iphey-alternative"];
-	const compareFaqItems = kind === "compare" ? (COMPARE_FAQ[locale] ?? []) : [];
+	const compareFaqItems = kind === "compare"
+		? (COMPARE_FAQ[locale] ?? [])
+		: (kind === "tools" || kind === "fingerprint" || kind === "guides")
+			? COLLECTION_HUB_FAQ[kind][locale]
+			: [];
+	const hubFaqSection = compareFaqItems.length > 0 ? (
+		<section className="mt-10 border-t pt-8" id="faq">
+			<h2 className="text-xl font-semibold">{labels.faq}</h2>
+			<dl className="mt-4 divide-y">
+				{compareFaqItems.map(row => (
+					<div key={row.q} className="py-4">
+						<dt className="font-semibold">{row.q}</dt>
+						<dd className="mt-2 text-sm leading-7 text-muted-foreground">{row.a}</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+	) : null;
 	const compareExtras = kind === "compare" ? (
-		<>
-			<section className="mt-10 rounded-xl border border-primary/25 bg-card p-5">
-				<h2 className="text-base font-semibold">{locale === "zh-cn" ? "选型后立刻用免费实验室复核防泄漏" : "Verify Any Antidetect Browser With Live Leak Labs"}</h2>
-				<div className="mt-3 flex flex-wrap gap-2">
-					{compareLabSlugs.map(slug => {
-						const tool = standaloneTools.find(item => item.slug === slug);
-						if (!tool) return null;
-						const toolCopy = tool.copy[locale] ?? tool.copy.en;
-						return (
-							<Link key={slug} href={localePath(locale, `tools/${slug}`)} className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary">
-								<span>{toolCopy.name}</span>
-								<ArrowRight className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
-							</Link>
-						);
-					})}
-				</div>
-			</section>
-			{compareFaqItems.length > 0 && (
-				<section className="mt-10 border-t pt-8" id="faq">
-					<h2 className="text-xl font-semibold">{labels.faq}</h2>
-					<dl className="mt-4 divide-y">
-						{compareFaqItems.map(row => (
-							<div key={row.q} className="py-4">
-								<dt className="font-semibold">{row.q}</dt>
-								<dd className="mt-2 text-sm leading-7 text-muted-foreground">{row.a}</dd>
-							</div>
-						))}
-					</dl>
-				</section>
-			)}
-		</>
+		<section className="mt-10 rounded-xl border border-primary/25 bg-card p-5">
+			<h2 className="text-base font-semibold">{locale === "zh-cn" ? "选型后立刻用免费实验室复核防泄漏" : "Verify Any Antidetect Browser With Live Leak Labs"}</h2>
+			<div className="mt-3 flex flex-wrap gap-2">
+				{compareLabSlugs.map(slug => {
+					const tool = standaloneTools.find(item => item.slug === slug);
+					if (!tool) return null;
+					const toolCopy = tool.copy[locale] ?? tool.copy.en;
+					return (
+						<Link key={slug} href={localePath(locale, `tools/${slug}`)} className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary">
+							<span>{toolCopy.name}</span>
+							<ArrowRight className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
+						</Link>
+					);
+				})}
+			</div>
+		</section>
 	) : null;
 	const ptCompareFeatured = kind === "compare" && locale === "pt" ? (
 		<section className="mb-8 rounded-xl border border-primary/30 bg-primary/[0.04] p-5 [overflow-wrap:anywhere]">
@@ -487,7 +493,7 @@ function Collection({ locale, kind }: { locale: Locale; kind: LocalizedKind }) {
 		</section>
 	) : null;
 	const regionalCompareFeatured = ptCompareFeatured ?? ruCompareFeatured;
-	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{regionalCompareFeatured}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div>{compareExtras}</Shell>;
+	return <Shell locale={locale} path={kind}><PageHeader locale={locale} eyebrow={config.eyebrow} title={config.title} description={config.intro} count={config.items.length} />{standaloneCards}{kind === "tools" && <WorkbenchLab locale={locale} />}{regionalCompareFeatured}{kind === "compare" && <ComparePickerClient pairs={compareOptions} locale={locale} />}{kind === "guides" && <GuideSeriesIndex locale={locale} />}<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{config.items.map(item => { const name = "content" in item ? localizedGuideCopy(locale, item.slug, item).title : "name" in item ? item.name : "title" in item ? item.title : ""; const description = localizedResourceDescription(locale, kind, item); const badgeLabel = "category" in item ? (kind === "guides" ? guideCategoryLabel(locale, item.category) : kind === "tools" && "categorySlug" in item ? (locale === "zh-cn" ? item.category : toolCategoryLabel(locale, item.categorySlug)) : item.category) : kind; return <Link key={item.slug} href={contentPath(locale, `${kind}/${item.slug}`)} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/30"><div className="flex items-start gap-3">{"name" in item && "website" in item && <ResourceIcon name={item.name} src={item.icon} website={item.website} size={40} />}<div className="min-w-0 flex-1"><h2 className="font-semibold tracking-tight">{name}</h2><p className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">{badgeLabel}</p></div>{"status" in item && <StatusBadge status={item.status} locale={locale} />}</div><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium text-muted-foreground group-hover:text-primary">{labels.details}<ArrowRight className="h-3.5 w-3.5" /></span></Link>; })}</div>{compareExtras}{hubFaqSection}</Shell>;
 }
 
 function InfoRoute({ locale, kind }: { locale: Locale; kind: "about" | "contact" | "privacy" }) {
@@ -762,9 +768,13 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 	if (!slug) {
 		const graph = jsonLd(locale, path, pageMeta(locale, path).title, pageMeta(locale, path).description, "CollectionPage");
 		graph[0].dateModified = "2027-01-02";
-		const compareFaqSchema = kind === "compare" ? COMPARE_FAQ[locale] : undefined;
-		if (compareFaqSchema?.length) {
-			graph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: compareFaqSchema.map(row => ({ "@type": "Question", name: row.q, acceptedAnswer: { "@type": "Answer", text: row.a } })) });
+		const hubFaqSchema = kind === "compare"
+			? COMPARE_FAQ[locale]
+			: (kind === "browsers" || kind === "tools" || kind === "fingerprint" || kind === "guides")
+				? COLLECTION_HUB_FAQ[kind][locale]
+				: undefined;
+		if (hubFaqSchema?.length) {
+			graph.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: hubFaqSchema.map(row => ({ "@type": "Question", name: row.q, acceptedAnswer: { "@type": "Answer", text: row.a } })) });
 		}
 		return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} /><Collection locale={locale} kind={kind} /></>;
 	}
