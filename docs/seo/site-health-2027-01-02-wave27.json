@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2027-01-02T12:35:13.079Z",
+  "dir": "/Users/myd/develop/brower/easybrmy/browsertools/out",
+  "healthScore": 100,
+  "metrics": {
+    "totalIndexable": 1531,
+    "hasFaq": 1531,
+    "faqCoveragePct": 100,
+    "jsonLdErrors": 0,
+    "multiH1": 0,
+    "enHanzi": 0,
+    "brokenInternalLinks": 0,
+    "nonReciprocalHreflang": 0,
+    "orphanPages": 0,
+    "missingDesc": 0,
+    "shortDesc": 0,
+    "longTitleEn": 0,
+    "longTitleZh": 28
+  },
+  "focusStats": {
+    "/en/guides/": {
+      "totalGuideLinks": 216,
+      "first12Count": 12,
+      "first12FingerprintCore": 12,
+      "first12AiConsumer": 0
+    },
+    "/en/": {
+      "totalGuideLinks": 8,
+      "first12Count": 8,
+      "first12FingerprintCore": 7,
+      "first12AiConsumer": 0
+    },
+    "/zh-cn/guides/": {
+      "totalGuideLinks": 216,
+      "first12Count": 12,
+      "first12FingerprintCore": 12,
+      "first12AiConsumer": 0
+    },
+    "/zh-cn/": {
+      "totalGuideLinks": 8,
+      "first12Count": 8,
+      "first12FingerprintCore": 7,
+      "first12AiConsumer": 0
+    }
+  },
+  "samples": {
+    "enHanzi": [],
+    "longTitleEn": [],
+    "shortDesc": [],
+    "brokenLinks": [],
+    "orphans": []
+  }
+}

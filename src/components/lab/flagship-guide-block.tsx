@@ -246,6 +246,7 @@ export function FlagshipGuideBlock({ slug, locale }: { slug: "browserscan-altern
 					<Link href={localePath(locale, "tools/dns-leak-test")} className="inline-flex items-center gap-1 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">DNS Leak Test</Link>
 					<Link href={localePath(locale, "tools/webrtc-leak-test")} className="inline-flex items-center gap-1 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">WebRTC Leak Test</Link>
 					<Link href={localePath(locale, "tools/http-header-analyzer")} className="inline-flex items-center gap-1 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">HTTP Header Analyzer</Link>
+					<Link href={localePath(locale, "tools/cidr-subnet-calculator")} className="inline-flex items-center gap-1 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">Subnet & CIDR</Link>
 					<a href={ebUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-primary/40 bg-primary/[0.06] px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10">{c.easybrLabel}<ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
 				</div>
 				<p className="mt-2.5 text-xs text-muted-foreground">{c.disclosure}</p>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Activity, Check, Coins, FileCode2, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
+import { ArrowRight, Activity, Check, Coins, FileCode2, Network, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
 import { SectionBody } from "@/components/section-body";
 import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
 import { IpPurityLab } from "@/components/lab/ip-purity-lab";
@@ -19,6 +19,7 @@ import { CurrencyConverterLab } from "@/components/lab/currency-converter-lab";
 import { SpeedTestLab } from "@/components/lab/speed-test-lab";
 import { IpcheckLab } from "@/components/lab/ipcheck-lab";
 import { HttpHeaderAnalyzerLab } from "@/components/lab/http-header-analyzer-lab";
+import { CidrSubnetCalculatorLab } from "@/components/lab/cidr-subnet-calculator-lab";
 import { FlagshipGuideBlock } from "@/components/lab/flagship-guide-block";
 import { CiteToolBox } from "@/components/lab/cite-tool-box";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
@@ -50,6 +51,7 @@ function ToolEyebrowIcon({ slug }: { slug: StandaloneToolDef["slug"] }) {
 		case "speed-test": return <Activity className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "ipcheck": return <MapPin className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "http-header-analyzer": return <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "cidr-subnet-calculator": return <Network className="h-3.5 w-3.5" aria-hidden="true" />;
 	}
 }
 
@@ -211,6 +213,15 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 			es: { label: "Resumen", text: "Analiza cabeceras de DevTools, curl -i o JSON localmente: paridad UA vs Sec-CH-UA, 9 cabeceras de seguridad y ocultación automática." },
 			pt: { label: "Resumo", text: "Analise cabeçalhos do DevTools, curl -i ou JSON localmente: paridade UA vs Sec-CH-UA, 9 cabeçalhos de segurança e mascaramento padrão." },
 			ru: { label: "Кратко", text: "Локальный разбор заголовков из DevTools, curl -i и JSON: сверка UA и Sec-CH-UA, 9 заголовков безопасности и автомаскировка секретов." }
+		},
+		"cidr-subnet-calculator": {
+			"zh-cn": { label: "速答 TL;DR", text: "100% 浏览器本地 BigInt 计算 IPv4/IPv6 子网掩码与 CIDR 可用主机（含 RFC 3021 /31），支持代理池 /24·/64 碰撞去重与最小路由聚合，默认剥离账密。" },
+			en: { label: "Quick Answer", text: "100% local BigInt IP subnet mask & CIDR calculator (IPv4/IPv6, RFC 3021 /31, route collapse) plus batch proxy /24 and /64 collision deduplication with credentials stripped by default." },
+			ja: { label: "要点", text: "100% ローカル BigInt 演算で IPv4/IPv6 サブネットマスク・CIDR 計算、ルート集約、プロキシ /24・/64 重複除去を認証情報除去付きで実行します。" },
+			ko: { label: "요약", text: "100% 로컬 BigInt 연산으로 IPv4/IPv6 서브넷 마스크·CIDR 계산, 경로 병합 및 프록시 /24·/64 충돌 중복 제거를 수행합니다." },
+			es: { label: "Resumen", text: "Calculadora local de subred y CIDR (IPv4/IPv6, RFC 3021 /31, agregación) y dedup /24·/64 de proxies sin subir credenciales." },
+			pt: { label: "Resumo", text: "Calculadora local de sub-rede e CIDR (IPv4/IPv6, RFC 3021 /31, agregação) e dedup /24·/64 de proxies sem enviar credenciais." },
+			ru: { label: "Кратко", text: "Локальный BigInt-калькулятор подсетей и CIDR (IPv4/IPv6, RFC 3021 /31, агрегация) и дедуп /24·/64 с удалением паролей по умолчанию." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];
@@ -358,6 +369,17 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "speed-test" && <SpeedTestLab locale={locale} />}
 				{tool.slug === "ipcheck" && <IpcheckLab locale={locale} />}
 				{tool.slug === "http-header-analyzer" && <HttpHeaderAnalyzerLab locale={locale} />}
+				{tool.slug === "cidr-subnet-calculator" && (
+					<>
+						<CidrSubnetCalculatorLab locale={locale} />
+						<div className="mt-5 flex flex-wrap gap-2 rounded-xl border border-primary/20 bg-primary/[0.04] p-3.5 [overflow-wrap:anywhere]" data-cidr-crosslinks={locale}>
+							<Link href={localePath(locale, "tools/proxy-format-converter")} className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">Proxy Format Converter<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+							<Link href={localePath(locale, "tools/ipcheck")} className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">IPCheck<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+							<Link href={localePath(locale, "tools/http-header-analyzer")} className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">HTTP Header Analyzer<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+							<Link href={contentPath(locale, "guides/proxy-leak-debugging-2027")} className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">Proxy Leak Debugging (2027)<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+						</div>
+					</>
+				)}
 			</div>
 
 			<section className="mt-10">
@@ -437,7 +459,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				<FlagshipGuideBlock slug={tool.slug} locale={locale} />
 			)}
 
-			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter" || tool.slug === "speed-test" || tool.slug === "ipcheck" || tool.slug === "http-header-analyzer") && (
+			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter" || tool.slug === "speed-test" || tool.slug === "ipcheck" || tool.slug === "http-header-analyzer" || tool.slug === "cidr-subnet-calculator") && (
 				<CiteToolBox slug={tool.slug} toolName={copy.name} locale={locale} />
 			)}
 
