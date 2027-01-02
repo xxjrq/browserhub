@@ -209,7 +209,39 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "ja4-fingerprint-lookup" && <Ja4TlsLab locale={locale} standaloneSlug="ja4-fingerprint-lookup" />}
 				{tool.slug === "2fa-authenticator" && <Totp2faLab locale={locale} />}
 				{tool.slug === "dns-leak-test" && <DnsLeakLab locale={locale} />}
-				{tool.slug === "whoer-alternative" && <WorkbenchLab locale={locale} defaultTab="overview" standaloneSlug="whoer-alternative" />}
+				{tool.slug === "whoer-alternative" && (
+					<>
+						<WorkbenchLab locale={locale} defaultTab="overview" standaloneSlug="whoer-alternative" />
+						{(() => {
+							const ebrowerUrl = locale === "pt"
+								? "https://www.ebrower.com/pt/navegador-antidetect-gratis/"
+								: locale === "es"
+									? "https://www.ebrower.com/es/navegador-antidetect-gratis/"
+									: "https://www.ebrower.com/en/free-antidetect-browser/";
+							const whoerLinks = {
+								"zh-cn": { heading: "继续深度排查与免费隔离方案", webrtc: "WebRTC 泄漏检测", dns: "DNS 泄漏检测", tz: "时区与语言检测", ebrower: "EasyBR 免费隔离环境", note: "披露：EasyBR 为 BrowserHub 关联产品。" },
+								en: { heading: "Run Deep Leak Checks & Free Isolation", webrtc: "WebRTC Leak Test", dns: "DNS Leak Test", tz: "Timezone & Language Checker", ebrower: "EasyBR Free Antidetect Browser", note: "Disclosure: EasyBR is a related product of BrowserHub." },
+								ja: { heading: "詳細リーク診断と無料分離環境", webrtc: "WebRTC リーク検査", dns: "DNS リーク検査", tz: "タイムゾーンと言語検査", ebrower: "EasyBR 無料アンチディテクト", note: "開示：EasyBR は BrowserHub の関連製品です。" },
+								ko: { heading: "심층 누출 진단 및 무료 격리 환경", webrtc: "WebRTC 누출 테스트", dns: "DNS 누출 테스트", tz: "시간대 및 언어 확인", ebrower: "EasyBR 무료 안티디텍트", note: "고지: EasyBR은 BrowserHub 관련 제품입니다." },
+								es: { heading: "Diagnósticos avanzados y perfil aislado gratis", webrtc: "Test de fuga WebRTC", dns: "Test de fuga DNS", tz: "Zona horaria e idioma", ebrower: "EasyBR: navegador antidetect gratis", note: "Aviso: EasyBR es un producto relacionado con BrowserHub." },
+								pt: { heading: "Testes avançados e navegador antidetect grátis", webrtc: "Teste de vazamento WebRTC", dns: "Teste de vazamento DNS", tz: "Fuso horário e idioma", ebrower: "EasyBR: navegador antidetect grátis", note: "Divulgação: EasyBR é um produto relacionado ao BrowserHub." },
+								ru: { heading: "Глубокая проверка утечек и бесплатные профили", webrtc: "Тест утечек WebRTC", dns: "Тест утечек DNS", tz: "Часовой пояс и язык", ebrower: "EasyBR: бесплатные профили", note: "Раскрытие: EasyBR — связанный с BrowserHub продукт." }
+							}[locale];
+							return (
+								<div className="mt-6 rounded-xl border border-primary/25 bg-primary/[0.04] p-4 [overflow-wrap:anywhere]" data-whoer-crosslinks={locale}>
+									<p className="text-sm font-semibold">{whoerLinks.heading}</p>
+									<div className="mt-3 flex flex-wrap gap-2">
+										<Link href={localePath(locale, "tools/webrtc-leak-test")} className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">{whoerLinks.webrtc}<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+										<Link href={localePath(locale, "tools/dns-leak-test")} className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">{whoerLinks.dns}<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+										<Link href={localePath(locale, "tools/timezone-language-checker")} className="inline-flex items-center gap-1 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary">{whoerLinks.tz}<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
+										<a href={ebrowerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-primary/40 bg-card px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10">{whoerLinks.ebrower}<ArrowRight className="h-3 w-3" aria-hidden="true" /></a>
+									</div>
+									<p className="mt-2 text-xs text-muted-foreground">{whoerLinks.note}</p>
+								</div>
+							);
+						})()}
+					</>
+				)}
 				{tool.slug === "iphey-alternative" && <WorkbenchLab locale={locale} defaultTab="antibot" standaloneSlug="iphey-alternative" />}
 				{tool.slug === "scamalytics-alternative" && <IpPurityLab locale={locale} standaloneSlug="scamalytics-alternative" />}
 				{tool.slug === "proxy-speed-test" && <ProxySpeedTestLab locale={locale} />}
@@ -295,7 +327,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				</div>
 			</section>
 
-			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test") && (
+			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative") && (
 				<CiteToolBox slug={tool.slug} toolName={copy.name} locale={locale} />
 			)}
 

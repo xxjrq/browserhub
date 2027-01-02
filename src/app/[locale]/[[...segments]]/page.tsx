@@ -776,7 +776,7 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
 			const graph = [
 				{
 					"@context": "https://schema.org",
-					"@type": "WebApplication",
+					"@type": standalone.slug === "2fa-authenticator" || standalone.slug === "whoer-alternative" ? "SoftwareApplication" : "WebApplication",
 					name: copy.h1,
 					description: copy.description,
 					url,

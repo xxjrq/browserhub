@@ -291,7 +291,7 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 				eyebrow: "Saída real · Sem nós falsos",
 				h1: "Teste de velocidade de proxy (RTT, jitter e download)",
 				shortDesc: "Meça RTT real, P95, jitter, perda e Mbps concorrentes da saída atual do navegador.",
-				description: "Teste gratuito de velocidade de proxy com RTT, jitter, perda e download real em endpoints HTTPS, exibindo o POP observado e relatório copiável.",
+				description: "Verificador de proxy gratuito para testar proxy na saída real do navegador: meça RTT, jitter, perda e download em HTTPS para operações de proxy e multilogin.",
 				featuresHeading: "Métricas medidas",
 				features: [
 					"Medição em 4 endpoints HTTPS reais",
@@ -309,7 +309,7 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 				sections: [
 					{
 						heading: "Por que estabilidade supera pico de download",
-						body: "Operações com múltiplas contas dependem mais de baixa variação de latência e zero perda do que de um pico isolado de banda."
+						body: "Quem precisa testar proxy para operações de proxy e multilogin depende mais de baixa variação de latência (jitter) e zero perda do que de um pico isolado de banda. Use este verificador de proxy antes de vincular um nó a perfis comerciais para evitar timeouts, quedas de sessão e reconexões."
 					}
 				],
 				faqHeading: "Dúvidas sobre o teste de velocidade",
@@ -317,6 +317,10 @@ export const standaloneToolsWave9: StandaloneToolDef[] = [
 					{
 						question: "O teste mede minha internet ou o proxy?",
 						answer: "Mede a rota de saída ativa no navegador atual — incluindo o proxy quando estiver habilitado."
+					},
+					{
+						question: "Como testar proxy antes de usar em proxy e multilogin?",
+						answer: "Ative o proxy no perfil desejado, rode este verificador de proxy para conferir RTT, P95, jitter e perda de pacotes, e confirme também WebRTC e DNS no BrowserScan Alternative antes do login."
 					},
 					{
 						question: "Os dados ficam salvos?",
