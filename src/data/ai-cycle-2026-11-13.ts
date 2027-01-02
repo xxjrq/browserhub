@@ -367,7 +367,7 @@ If you cannot determine the rule's exact matching behavior from the current inte
 		},
 		"zh-cn": {
 			title: "Dia Link Rules 链接规则：让工作链接打开到正确配置文件",
-			description: "设置 Dia 链接路由规则，检查 URL 打开的目标配置文件，并了解当前更新说明没有交代哪些细节。",
+			description: "配置 Dia Link Rules 链接路由规则，验证工作与个人 URL 打开的目标配置文件是否准确，并了解当前官方更新说明尚未交代的实现细节。",
 			category: "AI 浏览器指南",
 			content: "Dia Link Rules 将其他应用传入的链接路由到预期配置文件。当前 Windows 与 Mac 版把编辑器放在 Profiles 面板；11 月 5 日 macOS 更新说明给出的路径是 Settings > Advanced。移动标签后 Dia 也会建议规则。公开说明没有写清规则按完整域名、路径还是页面内容匹配。用无害的外部链接测试，并在依赖路由前检查目标配置文件。",
 			sections: [

@@ -80,7 +80,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
 		},
 		"zh-cn": {
 			title: "浏览器智能体如何操作原生和自定义日期选择器",
-			description: "先区分 HTML 日期输入框与自定义日历，再使用适用的日期值或可访问控件，并核对最终字段状态。",
+			description: "浏览器智能体操作日期选择器前，先区分原生 HTML 日期输入框与前端自定义日历组件，选用对应输入法或可访问控件并核对最终保存的字段值。",
 			category: "AI 浏览器指南",
 			content: "看起来像日历的日期控件，可能是原生 HTML <input type=\"date\">，也可能是应用自建的日历组件。先识别控件，再决定是否点击箭头或输入本地化日期字符串。MDN 说明，原生日期输入框的值采用 yyyy-mm-dd 格式，即使显示格式会随浏览器地区设置变化。自定义选择器则要操作组件提供的输入框、对话框和日期按钮，并核对应用接受的值。原生日期格式不约束所有自定义组件，也不保证每种自动化工具都能填写每种输入框。文中示例使用 Playwright JavaScript API；需确认智能体或 MCP 运行时实际公开的操作。相关流程见[浏览器智能体如何提交表单](/zh-cn/guides/browser-agent-form-submission/)和[浏览器智能体如何处理 iframe 内容](/zh-cn/guides/browser-agent-iframes/)。",
 			sections: [

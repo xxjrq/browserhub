@@ -90,7 +90,7 @@ const copy: Record<"en" | "zh-cn", Record<string, EditorialGuideCopy>> = {
     },
     [extractionSlug]: {
       title: "用浏览器智能体和 Pydantic 提取结构化数据",
-      description: "定义有类型的提取结果，为字段保留来源和不确定状态，并分别检查格式、事实与页面覆盖范围。",
+      description: "用浏览器智能体结合 Pydantic 提取结构化网页数据时，先定义严格类型的输出模型，为字段保留来源与不确定标记，并分别核查格式、事实与覆盖面。",
       category: "浏览器智能体开发",
       content: "Pydantic schema 可以让浏览器智能体的答案更容易解析，但它不能证明智能体读对了页面，也不能证明没有漏掉记录。Browser Use 当前 Python API 用 output_model_schema 接收 Pydantic 模型；旧教程中的参数名可能对应更早版本。要区分单页抽取 schema 与最终任务结果 schema，为未知值保留明确表示，并在格式验证之外单独检查事实证据与页面覆盖。以下 API 说明在 2026 年 10 月 22 日对照当前项目源码核实。附带验证器使用合成样例，不会启动浏览器或调用模型。",
       sections: [

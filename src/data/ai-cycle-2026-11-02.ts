@@ -94,7 +94,7 @@ Treat the comparison as a dated working note. Availability and prices can change
     },
     "zh-cn": {
       title: "用 AI 浏览器核对出租房源再安排看房",
-      description: "把公开房源整理成带来源的对照表，分开记录月租与入住费用，并标出需要人工确认的内容。",
+      description: "使用 AI 浏览器将公开出租房源整理为带来源链接的对照表，分开记录月租与押金等入住费用，并明确标出需线下看房或人工核实的条款。",
       category: "AI 浏览器指南",
       content: "租房页面上的可租日期、一次性费用、月费和照片都可能变化，也未必对应具体房间。AI 浏览器可以汇总公开信息，但房源页面和物业方才是核实详情的来源。每条判断都保留原始网址和查看时间。工作流程停在对照表，不让智能体联系房东、预约看房、提交申请、发送证件或转账。",
       sections: [
@@ -188,7 +188,7 @@ That checklist describes a possible owner-run test; it is not a report that Brow
     },
     "zh-cn": {
       title: "用 AI 浏览器核对笔记本与 USB-C 扩展坞是否兼容",
-      description: "根据厂商的具体型号资料，核实一套笔记本、扩展坞、线缆和显示器组合能否支持所需功能。",
+      description: "依据厂商公布的具体型号规格表与支持文档，逐项核实笔记本、USB-C 扩展坞、线缆与显示器组合能否真正满足分辨率、供电与外设需求。",
       category: "AI 浏览器指南",
       content: "USB-C 插头只能说明接口形状，不能证明笔记本接口能输出视频、通过扩展坞充电或支持扩展坞的全部功能。AI 浏览器可以把具体型号的资料整理成兼容性矩阵，但应以厂商规格和支持表为准。逐项核对所需功能，资料缺失就保留未知；网页摘要不是硬件测试。",
       sections: [
@@ -282,7 +282,7 @@ An audit is complete when you can explain which entries are confirmed, which nee
     },
     "zh-cn": {
       title: "用 AI 浏览器盘点订阅，再由你决定是否取消",
-      description: "从服务商和账单来源整理带日期的订阅清单，核对续费条款，并由用户保留最终取消决定。",
+      description: "结合服务商页面与历史账单来源整理带日期的订阅盘点清单，逐条核对自动续费周期与退订条款，并在取消前由用户本人保留最终确认权。",
       category: "AI 浏览器指南",
       content: "订阅盘点很容易和取消操作混在一起。AI 浏览器可以整理你提供的服务名称、查找官方账单入口并准备复核表，但它不知道家庭应该保留哪些服务；点过取消也不代表未来扣费一定停止。本文流程停在账户变更之前。",
       sections: [

@@ -90,7 +90,7 @@ Keep the terms precise in your notes: “search provider changed,” “AI summa
 		},
 		"zh-cn": {
 			title: "AI 浏览器和 AI 搜索引擎：区别与选择",
-			description: "区分浏览器、默认搜索引擎、搜索结果 AI 和页面助手，判断该改哪个设置、哪些功能仍会保留。",
+			description: "从产品层级区分浏览器、默认搜索引擎、搜索结果 AI 与页面侧边栏助手，帮助你判断应当调整哪项设置以及变更后哪些功能仍会继续保留。",
 			category: "AI 浏览器指南",
 			content: "在 Chrome 输入问题后出现 AI 答案，不等于 Chrome 本身就是 AI 浏览器。浏览器负责打开和管理网页；默认搜索引擎接收地址栏查询；搜索服务可能在结果页加入生成式答案；浏览器助手则可能读取当前页面或执行操作。先确认你遇到的是哪一层，再选择工具或设置。如果你要跨网页查找并比较来源，可查看搜索服务提供的能力；部分服务也有连接应用或智能体操作。如果要理解已打开的页面，可查看页面助手；如果不想用某个 AI 搜索结果，可更换默认搜索服务并检查仍保留哪些独立 AI 功能。本指南进一步细分了[AI 浏览器与浏览器智能体的区别](/zh-cn/guides/ai-browser-vs-browser-agent/)，聚焦搜索发现与当前标签页操作的差异。",
 			sections: [
@@ -161,7 +161,7 @@ For recurring comparison work, ask for a compact table with source, date, claim 
 
 If you are organizing broader browser work, see [how to organize tabs by task](/en/guides/ai-browser-organize-tabs-by-task/) and [how to verify research sources](/en/guides/ai-browser-research-source-verification/). Those guides address the surrounding workflow rather than shortcut creation itself.` }
 	], faq: [ { question: "Do Comet shortcuts run automatically?", answer: "Perplexity's current help page says a shortcut will not run when selected. Type /, select it, add any extra context, then click Submit; the shortcut expands into its full prompt at submission. Edit and review the saved prompt in Settings → Shortcuts." }, { question: "Which fields can I configure?", answer: "The current guide describes a prompt plus Search Mode, Model and Source. Check Comet's live editor because interface labels and options can change." }, { question: "Are query shortcuts the same as keyboard shortcuts?", answer: "No. Query Shortcuts are saved prompt setups. Keyboard shortcuts are key combinations documented separately in Comet settings." }, { question: "Can I share one with a coworker?", answer: "Perplexity documents link sharing and a new-tab widget. Review the prompt for private details and have the recipient inspect its settings before use." } ] },
-		"zh-cn": { title: "如何创建和使用 Perplexity Comet 查询快捷方式", description: "配置可复用的 Comet 提示词、搜索模式、模型和来源，并了解为什么快捷方式仍需你检查后提交。", category: "AI 浏览器指南", content: "Comet 查询快捷方式是可复用的提示词设置，不是会在后台静默运行的任务。Perplexity 当前说明支持设置提示词、搜索模式、模型和来源，再从搜索栏或助手侧栏调用。它可以减少重复配置，但仍需你检查提示并提交查询。本文按 2026 年 11 月 5 日的 Perplexity 文档整理步骤；BrowserHub 未登录 Comet 实测。键盘快捷键是另一种浏览器控制。", sections: [
+		"zh-cn": { title: "如何创建和使用 Perplexity Comet 查询快捷方式", description: "配置可复用的 Perplexity Comet 查询快捷方式，预设提示词、搜索模式、模型与信息来源，并了解为何提交前仍需人工检查结果范围。", category: "AI 浏览器指南", content: "Comet 查询快捷方式是可复用的提示词设置，不是会在后台静默运行的任务。Perplexity 当前说明支持设置提示词、搜索模式、模型和来源，再从搜索栏或助手侧栏调用。它可以减少重复配置，但仍需你检查提示并提交查询。本文按 2026 年 11 月 5 日的 Perplexity 文档整理步骤；BrowserHub 未登录 Comet 实测。键盘快捷键是另一种浏览器控制。", sections: [
 		{ heading: "查询快捷方式能保存什么", body: `快捷方式把重复使用的指令与搜索选项打包，省去每次重新设置。例如“比较官方版本说明并列出设置变化”，或“总结当前页面并附上支持结论的链接”。它能减少重复输入，却不能让模糊提示自动变准确，也不能保证答案遵守每一项偏好或访问某个来源。
 
 Perplexity 当前的[查询快捷方式帮助页](https://www.perplexity.ai/help-center/comet/en/articles/11906981-comet-query-shortcuts)说明，可从搜索栏或侧栏调用配方；选中后不会自动运行。可先在设置→快捷方式中查看已保存的提示词。调用时可补充临时上下文；点击提交后，快捷方式才会展开成完整提示词。

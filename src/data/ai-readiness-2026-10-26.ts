@@ -42,7 +42,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
     },
     "zh-cn": {
       title: "浏览器智能体怎样等待页面就绪",
-      description: "用与下一步动作和页面状态相关的有界条件，替代固定睡眠和泛化的 network-idle 等待。",
+      description: "浏览器智能体等待页面就绪时，应采用与下一步动作及目标状态直接相关的有界条件断言，替代脆弱的固定时间睡眠与泛化的 network-idle 等待。",
       category: "AI 浏览器指南",
       content: "导航完成时，你要操作的控件可能还不能用；反过来，目标控件已准备好时，网络请求也可能仍未结束。在 Playwright 中，导航事件和动作可执行性等待回答的是不同问题：前者描述文档生命周期，后者检查特定操作能否执行。应根据下一项任务，选择可见、启用、稳定或状态已变化等条件。本文使用 Playwright API 和一个本地小型页面，不宣称评测 AI 智能体。若后续需要定位失败原因，请看[浏览器智能体调试追踪](/zh-cn/guides/browser-agent-debugging-traces/)。",
       sections: [
@@ -80,7 +80,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
     },
     "zh-cn": {
       title: "可访问性快照还是截图？怎样选网页输入",
-      description: "查找有名称的控件和阅读结构时先用语义快照；遇到视觉布局、画布或空间关系时再补截图。",
+      description: "为浏览器智能体选择网页输入方式时，定位具名控件与阅读结构优先使用可访问性语义快照；涉及视觉布局、Canvas 画布或空间关系时再补充截图。",
       category: "AI 浏览器指南",
       content: "可访问性快照和截图提供的证据不同。快照呈现角色、名称、文字和部分状态；截图展示像素、空间布局，以及可能没有可读标签的视觉内容。普通控件先看快照；如果布局或图像内容会影响判断，再截取画面。两者都不能证明智能体理解了页面。要了解 MCP 工具的具体选择，请看[Playwright MCP 与 Chrome DevTools MCP 对比](/zh-cn/guides/playwright-mcp-vs-chrome-devtools-mcp/)。",
       sections: [

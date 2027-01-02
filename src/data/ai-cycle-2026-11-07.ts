@@ -136,7 +136,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
 		},
 		"zh-cn": {
 			"title": "Comet Assistant 历史记录：区分对话与浏览器数据再删除",
-			"description": "分清 Comet 本地浏览数据、Perplexity 对话、记忆和账号导出，再选择相应删除入口。",
+			"description": "在删除历史记录前分清 Comet 本地浏览数据、Perplexity 对话历史、助手记忆与账号导出范围，再按实际隐私需求选择对应的清理入口。",
 			"category": "AI 浏览器指南",
 			"content": "删除 Comet 中的一条对话，与清除 Comet 浏览器数据不是一回事。Comet 是 Perplexity 的浏览器，Assistant 对话则保存在 Perplexity 账号的 Library 中。Perplexity 当前的数据说明分别列出本地 Comet 数据、单条或全部对话、账号导出和账号删除。操作前先确认要处理哪种记录。本文依据公开账号和浏览器设置说明，不声称一次删除能清除备份、连接应用或其他服务中的所有副本。",
 			"sections": [

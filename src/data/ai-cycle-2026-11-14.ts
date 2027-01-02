@@ -185,7 +185,7 @@ An [October 2026 Brave Community report](https://community.brave.app/t/leo-ai-st
 		},
 		"zh-cn": {
 			title: "Brave Leo 跨标签页使用：检查侧边栏并选择页面上下文",
-			description: "了解 Leo 侧边栏为何会随标签切换保持打开，并在多页提问前选择要附加的网页。",
+			description: "了解 Brave Leo 侧边栏为何在切换标签页时保持打开，并在发起跨多页提问前明确选择要附加的网页上下文，避免无关页面被一并发送。",
 			category: "AI 浏览器指南",
 			content: "切换标签页时，Brave Leo 侧边栏可以继续显示同一段对话；Multi Tab Context 则允许你选择哪些网页要加入本次请求。这是两种不同的行为。比较多个来源或讨论已登录页面前，先打开回形针上下文选择器，检查当前选中的标签。侧边栏保持打开，不代表所有标签都已附加到对话。",
 			sections: [

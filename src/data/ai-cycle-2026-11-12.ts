@@ -102,7 +102,7 @@ If you need current source research, see [how to verify AI browser research befo
 		},
 		"zh-cn": {
 			title: "按任务选择 AI 浏览器：看网页、做研究还是执行操作",
-			description: "按任务、平台与账号条件、允许的操作和数据上下文比较当前 AI 浏览器功能。",
+			description: "按看网页、做研究或执行操作等实际任务，从平台与账号条件、允许的操作权限以及发送的数据上下文四个维度对比当前主流 AI 浏览器功能。",
 			category: "AI 浏览器指南",
 			content: "没有一款 AI 浏览器适合所有工作。只想询问当前网页时，先看页面助手；需要比较多个标签时，确认产品能否读取这些标签；任务必须导航或填写表单时，才考虑智能体，并让重要提交由你把关。比较你能用到的具体功能、账号和设备条件，不看产品标签或厂商打分。",
 			sections: [
@@ -203,7 +203,7 @@ Arc announced this schedule on October 22, 2026; BrowserHub checked the official
 		},
 		"zh-cn": {
 			title: "Arc 停止服务后会怎样？按日期迁移浏览数据",
-			description: "区分 Arc 桌面版与手机版的停止日期，决定导出或导入什么，并核对哪些内容不会迁入 Dia。",
+			description: "核对 Arc 桌面版与手机版停止服务的具体日期，梳理书签、标签与密码等数据导出或导入清单，并提前确认哪些历史内容不会自动迁入 Dia。",
 			category: "AI 浏览器指南",
 			content: "Arc 的 macOS 和 Windows 版计划于 2026 年 12 月 22 日停止工作。Arc Search 的 AI、登录和同步会在 11 月 23 日提前关闭；iOS 版仍可作为浏览器使用，Android 版则在 12 月 22 日移除。如果要保留桌面版 Spaces、标签和浏览数据，应在桌面截止日期前导入 Dia，或先导出链接清单。Dia 的导入是一次性复制，不会迁移保存的支付方式和自动填充数据。",
 			sections: [

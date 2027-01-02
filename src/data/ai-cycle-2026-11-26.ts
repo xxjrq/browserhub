@@ -79,7 +79,7 @@ BrowserHub did not test a signed-in Chrome account or measure answer accuracy. S
     },
     "zh-cn": {
       title: "在 Chrome 中只选取网页的一部分交给 Gemini",
-      description: "用“从屏幕选择”询问图表、商品行或段落；发送前调整或移除选区，并核对设备与开放条件。",
+      description: "用 Chrome 的“从屏幕选择”框选图表、商品行或段落向 Gemini 提问；发送前可调整或移除选区，并逐项核对设备支持与账号开放条件。",
       category: "AI 浏览器指南",
       content: "如果问题只涉及一个图表、段落或商品行，让 Gemini 总结整页可能带入过多信息。Gemini in Chrome 提供“从屏幕选择”，可把指定网页区域附加到提示词。Google 列出的支持设备包括 Chromebook Plus、Mac 和 Windows 桌面电脑，且需要所在国家或地区受支持。下面说明如何选择、修正和检查截图区域。",
       sections: [
@@ -259,7 +259,7 @@ Google's [Chrome Help](https://support.google.com/chrome/answer/16283624?hl=en) 
     },
     "zh-cn": {
       title: "把 Gemini in Chrome 对话移出侧栏",
-      description: "侧栏太窄时使用官方记录的弹出与最近对话控件，并把聊天窗口位置和共享标签分开核对。",
+      description: "侧栏太窄影响阅读时，使用官方记录的弹出窗口与最近对话控件把 Gemini 对话移出侧栏，并分别核对聊天窗口位置和当前共享标签范围。",
       category: "AI 浏览器指南",
       content: "Gemini in Chrome 会把对话放在网页旁边，适合简短提问；长回答或需要对照资料时，侧栏可能显得窄。Google 当前文档列出了 Pop-out chat、Dock to original tab 和最近对话列表。有用户报告看到“在新标签页继续对话”的字样，但帮助页使用另一组名称。本文区分已记录的弹出控件和可能随开放版本变化的菜单文字。",
       sections: [
@@ -319,7 +319,7 @@ The word Task can refer to different Gemini features. Chrome Auto Browse control
     },
     "zh-cn": {
       title: "暂停和恢复 Gemini Tasks 定时任务",
-      description: "找到 Gemini Apps 任务日程，区分暂停后续运行与停止当前工作，并核对日程限制和连接依赖。",
+      description: "查找 Gemini Apps 中的 Tasks 任务日程入口，清晰区分暂停后续自动运行与停止当前正在执行的工作，并核对日程数量限制与外部连接依赖。",
       category: "AI 浏览器指南",
       content: "Gemini Tasks 可以按日程再次运行，因此需要管理两件事：当前任务和下一次计划运行。如果连接器需要重新授权，或列表很乱，暂停日程可以停止未来运行，同时保留之后恢复的可能。本文介绍日程控件，并区分 Gemini Apps Tasks、Chrome Auto Browse 和普通聊天里的定时操作。",
       sections: [

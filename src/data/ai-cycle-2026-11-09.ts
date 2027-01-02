@@ -468,7 +468,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
     },
     "zh-cn": {
       "title": "保存并定时运行 Claude in Chrome 快捷方式",
-      "description": "区分可复用提示和录制流程，确认经典侧栏与 Cowork 侧栏的不同，并在依赖定时运行前核对设置。",
+      "description": "区分可复用提示词与录制的操作流程，确认 Claude in Chrome 经典侧栏与 Cowork 侧栏的功能差异，并在依赖定时运行前完整核对各项设置。",
       "category": "AI 浏览器指南",
       "content": "Claude in Chrome 可以把有效的浏览器指令保存为快捷方式，并安排它再次运行。这个入口容易找错，因为 Anthropic 现在同时说明经典扩展侧栏和 Cowork 侧栏，而录制工作流只适用于经典侧栏。本文梳理重复任务的几种方式、当前帮助页明确写出的运行条件，以及定时任务开始前的核验清单。",
       "sections": [

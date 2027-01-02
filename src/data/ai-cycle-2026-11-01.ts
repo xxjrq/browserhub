@@ -84,7 +84,7 @@ Read the cited source pages yourself, then compare the plan with the degree audi
     },
     "zh-cn": {
       title: "用 AI 浏览器根据课程目录起草学位修读计划",
-      description: "把官方课程要求整理成带来源的计划草稿，保留先修课和开课学期规则，并把未解决的问题交给学业顾问。",
+      description: "依据学校官方课程目录整理带来源链接的学位修读计划草稿，完整保留先修课与开课学期约束规则，并将存疑学分问题留交学业顾问复核。",
       category: "AI 浏览器指南",
       content: "浏览器智能体可以帮你整理学位目录、培养方案和当学期课程表中的信息。它给出的应是草稿：课程开设会变化，特殊替代需要批准，符合先修顺序也不等于学校完成了正式学位审核。每项要求都保留学校来源，把已确认规则与假设分开，目录没有说明的部分留给学业顾问确认。",
       sections: [
@@ -166,7 +166,7 @@ After the agent finishes, check every row against the source page and verify roo
     },
     "zh-cn": {
       title: "用 AI 浏览器整理会议或大会的个人议程",
-      description: "从公开的多轨日程中筛选场次，保留来源链接、时区和换场时间，并标出尚未解决的冲突。",
+      description: "从公开的多轨会议或大会日程中按主题筛选场次，完整保留官方来源链接、会议时区与换场缓冲时间，并清楚标出尚未解决的时间冲突。",
       category: "AI 浏览器指南",
       content: "会议日程中的场次会争用同一段时间、会议室和换场时间。AI 浏览器可以根据兴趣收集场次并整理成个人议程草稿。每个标题都要留有官方来源，保留大会使用的时区，并标记时间冲突或不可能的换场。收藏或列入议程不代表已占座或完成注册。",
       sections: [
@@ -251,7 +251,7 @@ Read the original role pages before choosing. A browser can make the search and 
     },
     "zh-cn": {
       title: "用 AI 浏览器筛选符合时间安排的志愿服务",
-      description: "按可服务时间、投入时长、无障碍需求、资格和组织方信息比较公开岗位，先核实再联系。",
+      description: "按个人可服务时间、每周投入时长、无障碍支持、申请资格与组织方背景对比公开志愿服务岗位，完成来源核实后再决定是否联系报名。",
       category: "AI 浏览器指南",
       content: "志愿服务岗位看起来合适，实际可能不符合每周可投入时间、通勤范围、技能或无障碍需求。AI 浏览器可以把公开岗位整理成可复核清单。每个岗位都应在组织方自己的网站确认，把时间和资格条件与来源放在一起，并在联系或报名之前停下。目录匹配只是线索，不能证明岗位仍开放或适合你。",
       sections: [
@@ -339,7 +339,7 @@ The fixture checks the synthetic admin and member page states and one direct mem
     },
     "zh-cn": {
       title: "用 Playwright 测试多角色权限边界",
-      description: "为虚构管理员和普通成员创建独立浏览器上下文，并分别检查受保护接口响应和页面显示内容。",
+      description: "在 Playwright 中为管理员和普通成员创建相互隔离的独立浏览器上下文，分别校验受保护 API 接口响应状态与页面可见权限内容。",
       category: "浏览器智能体开发",
       content: "基于角色的界面测试，既要检查不同用户能看到什么，也要检查服务器实际允许什么。真实测试可以让 Playwright 为两个经批准的一次性身份创建独立浏览器上下文，使 Cookie 和存储数据各自隔离。这有助于模拟两个会话，但不能证明应用已经执行权限控制。应分别验证受保护接口或持久化操作。本文下载示例使用调用方可控的演示选择器代替认证，因此不能验证真实权限策略。",
       sections: [
@@ -433,7 +433,7 @@ The fixture makes two same-process captures of one synthetic page with different
     },
     "zh-cn": {
       title: "处理动态内容导致的 Playwright 截图断言不稳定",
-      description: "先固定页面状态，只遮罩已确认会变化的区域，并单独断言被遮罩的内容。",
+      description: "修复动态内容导致的 Playwright 截图断言抖动：先固定测试时间与页面状态，仅遮罩已确认会变化的区域，并对被遮罩的关键信息单独断言。",
       category: "浏览器智能体开发",
       content: "截图不匹配可能来自真实布局变化、时间戳更新、动画、测试数据变化，也可能来自不同的渲染环境。Playwright 的截图断言会等待连续截图稳定，但不会替你判断哪些差异影响产品。先让页面状态可重复，再只遮罩确定的噪声，并通过文字或可访问状态单独检查重要动态内容。",
       sections: [

@@ -183,7 +183,7 @@ Browser Use 的 [issue 3191](https://github.com/browser-use/browser-use/issues/3
     },
     [submissionSlug]: {
       title: "如何让浏览器智能体安全地提交表单",
-      description: "先填写和核对字段，再为有实际后果的操作请求批准，最后验证服务端结果并避免重复提交。",
+      description: "让浏览器智能体安全提交表单的标准流程：先完成字段填写与校验，再针对具有实际后果的提交请求人工批准，最后验证服务端结果并防止重复提交。",
       category: "浏览器智能体开发",
       content: "浏览器智能体可以填写表单，但点击提交可能发送消息、下单、修改账户资料，或创建法律与财务记录。应把填写、检查、批准、提交和验证分成不同步骤。对会产生实际后果的操作，在用户尚未授权该项具体动作时先请求人工批准。提交后还要确认目标记录，并由应用处理重试与重复请求。Playwright 提供定位器操作和自动等待；Browser Use 当前开源智能体通过 CDP 控制浏览器，其 API 不是 Playwright 的 page API。本文没有提交任何真实表单。",
       sections: [

@@ -195,7 +195,7 @@ For a specific request, check the model label in that chat before sending. If th
 		},
 		"zh-cn": {
 			title: "Firefox Smart Window 模型：切换默认值或单次聊天",
-			description: "在设置中更改 Smart Window 默认助手模型，或用聊天内选择器仅切换当前会话。",
+			description: "了解如何在 Firefox Smart Window 设置中更改默认助手模型，或通过聊天内选择器仅切换当前单次会话，避免误改长期默认配置与使用边界。",
 			category: "AI 浏览器指南",
 			content: "Firefox Smart Window 有两处模型控制：设置中的默认助手模型，以及只作用于当前聊天的模型选择器。在聊天里切换不会改动默认值。若要更改之后新聊天使用的默认模型，请到“设置 > AI Controls > Smart Window settings”。可选模型会变化，应以安装版本显示的选项为准。",
 			sections: [
@@ -250,7 +250,7 @@ The Smart Window marketing page emphasizes local Memory storage. For a privacy d
 		},
 		"zh-cn": {
 			title: "Firefox Smart Window 记忆：数据流向与清除方法",
-			description: "区分本地记忆保存与服务器端推断；关闭新记忆、在单次聊天中屏蔽记忆，或删除已保存项目。",
+			description: "清晰区分 Firefox Smart Window 的本地记忆保存与服务器端推断流程，掌握关闭新记忆、在单次聊天中屏蔽记忆及彻底删除已保存项目的方法。",
 			category: "AI 浏览器指南",
 			content: "Firefox Smart Window 的 Memories 保存在本机，但 Mozilla 的隐私说明称，浏览和助手活动可能先在 Mozilla 服务器上处理，用来推断记忆。关闭学习只会阻止生成新记忆，已有记忆仍可能被使用。你可以在单次聊天中屏蔽记忆，也可以到设置里删除已保存的记忆。",
 			sections: [

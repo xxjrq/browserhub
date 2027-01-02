@@ -63,7 +63,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
     },
     "zh-cn": {
       title: "浏览器智能体读写剪贴板：核对文字，不只看提示",
-      description: "不读取开发者电脑的真实剪贴板，分开排查页面逻辑、浏览器权限、安全上下文和 iframe 策略。",
+      description: "测试浏览器智能体读写剪贴板时避免触碰开发者本机真实内容，并分开排查页面业务逻辑、浏览器授权、安全上下文与 iframe 策略限制。",
       category: "AI 浏览器指南",
       content: "页面显示“已复制”只说明它显示了提示，并不能证明剪贴板里出现了正确文字。剪贴板读写规则会随浏览器内核、焦点、用户操作、来源和嵌入策略变化。应核对剪贴板返回或编辑器收到的准确文字，并避免把开发者系统剪贴板接入自动化。若你要处理的是本机文件，请看[浏览器智能体上传文件](/zh-cn/guides/browser-agent-upload-files/)。",
       sections: [
@@ -101,7 +101,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
     },
     "zh-cn": {
       title: "用 Playwright 测试网页定位：权限、坐标与后备方案",
-      description: "测试自有定位网页应用时，分开设置浏览器权限、模拟坐标和位置不可用状态。",
+      description: "在 Playwright 中测试自有定位网页应用时，分开配置浏览器定位权限、模拟经纬度坐标与位置不可用后备状态，确保异常路径也能稳定覆盖。",
       category: "AI 浏览器指南",
       content: "地理位置测试至少要区分两个输入：网页能否请求位置，以及浏览器返回什么位置。只设置坐标并不会授予访问权限；反过来，只授权而不设置模拟位置，也可能让测试依赖运行机器的环境。本文只讲本地应用测试。浏览器地理位置模拟不会改变代理 IP 位置，也不等于测试真实设备 GPS，更不能证明隐私保护或指纹抵抗能力。其他环境诊断请看[浏览器时区与语言不一致](/zh-cn/guides/browser-timezone-language-check/)。",
       sections: [
@@ -178,7 +178,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
     },
     "zh-cn": {
       title: "浏览器智能体遇到 Cookie 横幅：遵循用户选择",
-      description: "把同意横幅当作用户决策。根据明确偏好操作，核对网站记录的状态；没有授权时暂停。",
+      description: "浏览器智能体遇到 Cookie 同意横幅时应将其视为用户隐私决策，仅按明确授权偏好操作并核对站点记录状态，未获用户授权时必须暂停。",
       category: "AI 浏览器指南",
       content: "Cookie 横幅可能挡住智能体要操作的网页控件。最省事的做法是点最显眼的按钮或直接删除横幅元素，但这可能替用户做了决定，也可能让网站的同意状态一直没有解决。先确认用户提出了什么偏好，使用网站提供的对应控件，再检查横幅是否关闭以及页面是否记录了相应状态。本文讲交互步骤，不提供法律意见，也不保证合规。网页里出现不可信指令时，请看[浏览器智能体提示注入](/zh-cn/guides/browser-agent-prompt-injection/)。",
       sections: [
@@ -218,7 +218,7 @@ const copies: Record<string, Record<"en" | "zh-cn", EditorialGuideCopy>> = {
     },
     "zh-cn": {
       title: "浏览器智能体帮你购物：结账前核对购物车",
-      description: "把购物要求变成明确的商品和规格条件，核对购物车条目；除非另有授权，否则停在付款前。",
+      description: "使用浏览器智能体辅助购物时，先将需求转化为明确的商品型号、规格与数量条件，逐项核对购物车条目，除非另有明确授权否则停在付款前。",
       category: "AI 浏览器指南",
       content: "“加一瓶蓝色水壶”可能让智能体选错尺寸、套装或颜色。开始找商品前，应把要求拆成可核对的条件；只比较满足硬性条件的商品，并在报告完成前检查购物车里的实际条目。本文讲商品筛选和购物车核对，不表示我们测试了真实店铺，也不建议让智能体自行提交付款。若任务是把网页内容提取为结构化数据，请看[浏览器智能体结构化数据提取](/zh-cn/guides/browser-agent-structured-data-extraction/)。",
       sections: [

@@ -160,7 +160,7 @@ When the app uses Socket.IO, its protocol adds event framing around the underlyi
     },
     "zh-cn": {
       title: "在 Playwright 中等待 WebSocket 驱动的页面更新",
-      description: "先注册 Socket 和界面断言，再触发操作；分别确认收到消息和页面状态变化。",
+      description: "在 Playwright 测试中先注册 WebSocket 监听与界面断言，再触发用户操作，分别确认收到预期消息帧与页面真实状态变化，减少偶发超时。",
       category: "AI 浏览器开发指南",
       content: "WebSocket 消息可能在测试开始等待之前就已到达；即使收到了帧，也不能证明应用已渲染相应内容。浏览器智能体或 Playwright 测试应先注册预期事件，再触发一次操作，并单独断言最终界面。传输层证据、应用渲染和后端完成情况是不同结论；本地模拟只说明事件顺序，不代表生产 Socket 服务正常。",
       sections: [
@@ -235,7 +235,7 @@ Keep the original failing locator, the full error and the final match count in t
     },
     "zh-cn": {
       title: "先找出多余匹配项，再修复 Playwright 严格模式错误",
-      description: "检查错误列出的元素，收紧语义定位器，并在重复控件中先缩小到具体行或区域。",
+      description: "遇到 Playwright 严格模式冲突时，先读取报错列出的全部匹配元素，收紧语义定位器并在重复控件场景下先缩小到具体行或容器区域。",
       category: "AI 浏览器开发指南",
       content: "Playwright 严格模式错误表示某个单元素操作或断言匹配了多个元素。此时 Playwright 还没有误点；它是因为无法判断你想选哪个元素而停止。浏览器智能体开发者应把错误列出的匹配项当作页面结构线索，再用角色、精确名称、表格行或页面区域表达目标。直接加 first() 或 nth() 虽然可能消除错误，却会让操作更不可靠。",
       sections: [
@@ -311,7 +311,7 @@ The example uses fresh contexts and loopback-only page requests. It does not vis
     },
     "zh-cn": {
       title: "区分 Playwright 控制台错误、页面异常和请求失败",
-      description: "分别收集浏览器信号，并让断言对应测试真正要检测的问题。",
+      description: "分别监听并分类收集 Playwright 的控制台错误、未捕获页面异常与网络请求失败信号，确保测试断言精准对应真正要排查的问题。",
       category: "AI 浏览器开发指南",
       content: "一次运行可能同时出现 console.error、未捕获的 JavaScript 异常、HTTP 404 响应和网络请求失败。这些信号的成因并不相同。对 AI 浏览器或 Playwright 开发者来说，注册监听器只是收集证据；还要判断哪些事件违反当前应用约定。把所有控制台消息都判为测试失败会引入噪声，只看 requestfailed 又会漏掉普通 HTTP 错误响应。",
       sections: [
@@ -387,7 +387,7 @@ The exact file ran in Node.js 22.22.3, Playwright 1.64.1 and headless Chrome 156
     },
     "zh-cn": {
       title: "区分 Playwright 页面崩溃与页面关闭",
-      description: "监听页面 crash 事件，停止操作失效目标，并将渲染器故障与正常关闭或应用错误区分开。",
+      description: "监听 Playwright 页面的 crash 事件，及时停止操作已经失效的目标页面，并将浏览器渲染器故障与正常关闭或前端应用报错准确区分开。",
       category: "AI 浏览器开发指南",
       content: "渲染器崩溃、页面自行关闭、JavaScript 异常和网络请求失败都可能让浏览器任务中断，但需要不同的排查方法。Playwright 会发出 page crash 事件；崩溃后继续操作该页面会抛错。浏览器智能体应停止向失效目标发指令，保留错误上下文，只通过明确的恢复流程新建页面。本文介绍检测和分诊；链接的本地夹具不会强行制造或声称复现真实渲染器崩溃。",
       sections: [

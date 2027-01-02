@@ -88,7 +88,7 @@ Test the request on two or three known public postings before scaling it. Compar
     },
     "zh-cn": {
       title: `用 AI 浏览器整理一份可核验的求职岗位清单`,
-      description: `把公开招聘信息整理成带来源的岗位短名单，保留硬性条件、证据、重复项和申请前的人工确认。`,
+      description: `把公开招聘页面整理为带来源链接的岗位短名单，完整保留硬性任职要求、原文证据、重复岗位标记及正式投递前必须完成的人工复核项。`,
       category: "AI 浏览器指南",
       content: `AI 浏览器可以把公开招聘信息整理成候选清单，但匹配分数不能证明岗位适合你。要求它逐项对照你写明的条件，保留重要字段的原文，并把未确认的信息留空。本文只处理岗位研究与复核，不替你投递、联系招聘方或上传简历。`,
       sections: [
@@ -185,7 +185,7 @@ Before relying on the results, open a small sample of provider pages yourself an
     },
     "zh-cn": {
       title: `用 AI 浏览器筛选奖学金，别猜申请资格`,
-      description: `按官方来源、资格规则、截止时间和缺失证据比较奖学金。把智能体给出的清单与实际获奖决定分开。`,
+      description: `按官方发布来源、申请资格规则、截止日期与缺失材料证据系统对比奖学金选项，并将 AI 智能体整理的候选清单与最终评定结果严格区分。`,
       category: "AI 浏览器指南",
       content: `奖学金信息分散在资助方、学校和公开目录网站上，漂亮的匹配分数也可能漏掉未核实的条件或过期截止日期。可以让 AI 浏览器收集候选项目与来源原文，再把每项要求标为已确认、不符合或待核实。清单帮助你决定下一步查什么，不能替资助方确认资格或取代当期申请规则。`,
       sections: [
@@ -287,7 +287,7 @@ Successful output is JSON with local_browser_agent_interaction_fixture_passed, t
     },
     "zh-cn": {
       title: `用 Playwright 稳定选择动态组合框选项`,
-      description: `区分原生 select 和异步自定义组合框，等待目标选项并核验最终提交值，不要盲目重试点击。`,
+      description: `在 Playwright 中区分原生 select 与异步加载的自定义组合框，先等待目标选项稳定出现并核验最终提交值，避免盲目循环重试点击。`,
       category: "浏览器智能体开发指南",
       content: `Playwright 无法选中自动补全项时，先确认控件类型。原生 select 的选项在控件中；自定义组合框可能在输入后请求建议、把弹层渲染到门户容器，或只挂载部分列表项。修复方法取决于这些行为。本文提供浏览器智能体开发者的排查路径和验收清单，不承诺某个定位器适用于所有组件库。`,
       sections: [
@@ -393,7 +393,7 @@ Its JSON output reports a Playwright actionability trial detecting the overlay, 
     },
     "zh-cn": {
       title: `排查浏览器智能体被遮罩挡住的点击`,
-      description: `读取 Playwright 的命中目标线索，识别遮挡层，并选择安全恢复方法，避免盲目强制点击。`,
+      description: `借助 Playwright 报错中的命中目标与遮挡元素线索，准确定位弹窗、悬浮层或透明遮罩，并选择安全的等待或关闭策略替代盲目强制点击。`,
       category: "浏览器智能体开发指南",
       content: `Playwright 点击因其他元素拦截指针事件而超时时，说明目标在当前点击位置接收不到事件。应根据命中对象线索判断是等待、使用界面支持的关闭操作、重新定位还是停止。强制点击不是通用修复。`,
       sections: [
@@ -499,7 +499,7 @@ Its JSON includes tooltip text revealed first by hover and then by programmatic 
     },
     "zh-cn": {
       title: `让浏览器智能体找到提示气泡里的说明`,
-      description: `通过悬停或键盘焦点显示帮助文字，确认它属于哪个控件，并区分提示气泡、菜单和对话框。`,
+      description: `指导浏览器智能体通过悬停或键盘焦点触发并读取提示气泡说明，确认文字所属的目标控件，并准确区分 Tooltip、菜单与模态对话框。`,
       category: "浏览器智能体开发指南",
       content: `浏览器智能体可能找到了图标，却没读到只在悬停或键盘聚焦时出现的说明。应检查触发控件，通过支持的交互显示帮助，再确认文字确实属于这个控件。本文处理在陌生页面中读取界面说明的具体任务，也解释快照的局限，以及让帮助内容易于发现的无障碍信息。`,
       sections: [
