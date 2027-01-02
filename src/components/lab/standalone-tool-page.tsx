@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
+import { ArrowRight, Check, Coins, Radio, ShieldCheck, ArrowLeftRight, Lock, KeyRound, Globe, Globe2, Radar, ShieldAlert, Gauge, Terminal, MapPin, Fingerprint } from "lucide-react";
 import { SectionBody } from "@/components/section-body";
 import { WebrtcLeakLab } from "@/components/lab/webrtc-leak-lab";
 import { IpPurityLab } from "@/components/lab/ip-purity-lab";
@@ -15,6 +15,7 @@ import { BrowserscanAlternativeLab } from "@/components/lab/browserscan-alternat
 import { CreepjsAlternativeLab } from "@/components/lab/creepjs-alternative-lab";
 import { CanvasFingerprintTestLab } from "@/components/lab/canvas-fingerprint-test-lab";
 import { TimezoneLanguageCheckerLab } from "@/components/lab/timezone-language-checker-lab";
+import { CurrencyConverterLab } from "@/components/lab/currency-converter-lab";
 import { CiteToolBox } from "@/components/lab/cite-tool-box";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { standaloneTools, type StandaloneToolDef } from "@/data/standalone-tools";
@@ -41,6 +42,7 @@ function ToolEyebrowIcon({ slug }: { slug: StandaloneToolDef["slug"] }) {
 		case "creepjs-alternative": return <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "canvas-fingerprint-test": return <Fingerprint className="h-3.5 w-3.5" aria-hidden="true" />;
 		case "timezone-language-checker": return <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />;
+		case "currency-converter": return <Coins className="h-3.5 w-3.5" aria-hidden="true" />;
 	}
 }
 
@@ -181,6 +183,10 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 		"timezone-language-checker": {
 			"zh-cn": { label: "速答 TL;DR", text: "实时比对 Intl 时区、UTC 偏移、navigator.languages 与出口 IP 归属及 HTTP Accept-Language，一键复制 Chrome --lang 与 TZ 启动参数。" },
 			en: { label: "Quick Answer", text: "Free timezone & language leak checker: compares Intl timeZone, UTC offset, and navigator.languages against exit GeoIP and Accept-Language headers with copyable Chrome --lang & TZ flags." }
+		},
+		"currency-converter": {
+			"zh-cn": { label: "速答 TL;DR", text: "纯本地 10 币种（USD/EUR/BRL/CNY/GBP/JPY/RUB/IDR/HKD/SGD）汇率与出海汇损计算器，支持自定义参考汇率与手续费 %，请以银行实时牌价为准。" },
+			en: { label: "Quick Answer", text: "Free local 10-currency converter & FX fee calculator with editable reference rates, card fee % impact, and copyable summary. Always verify live bank quotes before transacting." }
 		}
 	};
 	const tldr = tldrMap[tool.slug]?.[locale];
@@ -252,6 +258,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				{tool.slug === "creepjs-alternative" && <CreepjsAlternativeLab locale={locale} />}
 				{tool.slug === "canvas-fingerprint-test" && <CanvasFingerprintTestLab locale={locale} />}
 				{tool.slug === "timezone-language-checker" && <TimezoneLanguageCheckerLab locale={locale} />}
+				{tool.slug === "currency-converter" && <CurrencyConverterLab locale={locale} />}
 			</div>
 
 			<section className="mt-10">
@@ -327,7 +334,7 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 				</div>
 			</section>
 
-			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative") && (
+			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter") && (
 				<CiteToolBox slug={tool.slug} toolName={copy.name} locale={locale} />
 			)}
 

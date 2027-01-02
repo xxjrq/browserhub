@@ -32,6 +32,7 @@ BrowserHub is a multilingual static resource hub and free live browser-diagnosti
 | 2FA Authenticator | Pure-client RFC 6238 TOTP generator (zero upload) | [Open](https://browserhub.co/en/tools/2fa-authenticator/) |
 | Whoer Alternative | Anonymity & proxy consistency audit across IP, DNS, WebRTC & OS hints | [Open](https://browserhub.co/en/tools/whoer-alternative/) |
 | Iphey Alternative | Cross-context consistency audit across Window, Worker & Iframe | [Open](https://browserhub.co/en/tools/iphey-alternative/) |
+| Currency & FX Fee Converter | Local 10-currency converter with editable reference rates & FX fee % | [Open](https://browserhub.co/en/tools/currency-converter/) |
 
 ## Chromium & Fingerprint Browser Engineering Column (36 Bilingual Guides / 72 Pages)
 

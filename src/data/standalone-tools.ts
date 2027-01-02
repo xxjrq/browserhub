@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/locale-ui";
 import { standaloneToolsWave9 } from "./standalone-tools-wave9";
 import { standaloneToolsWave10 } from "./standalone-tools-wave10";
 import { standaloneToolsWave11 } from "./standalone-tools-wave11";
+import { standaloneToolsWave19 } from "./standalone-tools-wave19";
 
 export type StandaloneToolSlug =
 	| "webrtc-leak-test"
@@ -20,7 +21,8 @@ export type StandaloneToolSlug =
 	| "browserscan-alternative"
 	| "creepjs-alternative"
 	| "canvas-fingerprint-test"
-	| "timezone-language-checker";
+	| "timezone-language-checker"
+	| "currency-converter";
 
 export type StandaloneToolLocaleCopy = {
 	name: string;
@@ -62,6 +64,7 @@ export type StandaloneToolDef = {
 };
 
 export const standaloneTools: StandaloneToolDef[] = [
+	...standaloneToolsWave19,
 	...standaloneToolsWave11,
 	...standaloneToolsWave10,
 	...standaloneToolsWave9,
