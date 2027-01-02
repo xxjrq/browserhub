@@ -18,6 +18,7 @@ import { TimezoneLanguageCheckerLab } from "@/components/lab/timezone-language-c
 import { CurrencyConverterLab } from "@/components/lab/currency-converter-lab";
 import { SpeedTestLab } from "@/components/lab/speed-test-lab";
 import { IpcheckLab } from "@/components/lab/ipcheck-lab";
+import { FlagshipGuideBlock } from "@/components/lab/flagship-guide-block";
 import { CiteToolBox } from "@/components/lab/cite-tool-box";
 import { WorkbenchLab } from "@/components/lab/workbench-lab";
 import { standaloneTools, type StandaloneToolDef } from "@/data/standalone-tools";
@@ -419,6 +420,10 @@ export function StandaloneToolPage({ tool, locale }: { tool: StandaloneToolDef; 
 					))}
 				</div>
 			</section>
+
+			{(tool.slug === "browserscan-alternative" || tool.slug === "creepjs-alternative") && (
+				<FlagshipGuideBlock slug={tool.slug} locale={locale} />
+			)}
 
 			{(tool.slug === "browserscan-alternative" || tool.slug === "webrtc-leak-test" || tool.slug === "dns-leak-test" || tool.slug === "canvas-fingerprint-test" || tool.slug === "2fa-authenticator" || tool.slug === "whoer-alternative" || tool.slug === "currency-converter" || tool.slug === "speed-test" || tool.slug === "ipcheck") && (
 				<CiteToolBox slug={tool.slug} toolName={copy.name} locale={locale} />
